@@ -1,0 +1,213 @@
+﻿
+@{
+    ViewData["Title"] = "Lịch sử chấm công";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/desktopcss/mba_hr-attendance-history.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/mbcss/mba_hr-attendance-history_mobile.css"
+          asp-append-version="true" />
+}
+
+<div class="hrah-page" id="attendanceHistoryPage">
+
+    <div class="hrah-heading">
+        <div>
+            <span class="hrah-eyebrow">HUMAN RESOURCES</span>
+            <h1>Lịch sử chấm công</h1>
+            <p>Tra cứu và theo dõi quá trình chấm công của nhân viên theo thời gian.</p>
+        </div>
+
+        <button type="button" class="hrah-export" id="btnExport">
+            <i class="bi bi-download"></i>
+            Xuất lịch sử
+        </button>
+    </div>
+
+    <!-- STATISTICS -->
+    <section class="hrah-stats">
+
+        <article class="hrah-stat">
+            <div class="hrah-stat-icon blue">
+                <i class="bi bi-calendar-check"></i>
+            </div>
+            <div>
+                <span>Tổng lượt ca</span>
+                <strong id="statTotal">—</strong>
+                <small>Trong kỳ được chọn</small>
+            </div>
+        </article>
+
+        <article class="hrah-stat">
+            <div class="hrah-stat-icon green">
+                <i class="bi bi-person-check"></i>
+            </div>
+            <div>
+                <span>Lượt đúng giờ</span>
+                <strong id="statOntime">—</strong>
+                <small>Lượt chấm công đúng giờ</small>
+            </div>
+        </article>
+
+        <article class="hrah-stat">
+            <div class="hrah-stat-icon orange">
+                <i class="bi bi-clock-history"></i>
+            </div>
+            <div>
+                <span>Lượt đi muộn</span>
+                <strong id="statLate">—</strong>
+                <small>Lượt đi muộn</small>
+            </div>
+        </article>
+
+        <article class="hrah-stat">
+            <div class="hrah-stat-icon red">
+                <i class="bi bi-person-x"></i>
+            </div>
+            <div>
+                <span>Lượt vắng mặt</span>
+                <strong id="statAbsent">—</strong>
+                <small>Lượt vắng mặt</small>
+            </div>
+        </article>
+
+    </section>
+
+    <!-- FILTER PANEL -->
+    <section class="hrah-panel">
+
+        <div class="hrah-panel-heading">
+            <div>
+                <h2>Bộ lọc lịch sử</h2>
+                <p>Chọn khoảng thời gian và nhân viên cần tra cứu.</p>
+            </div>
+            <span class="hrah-panel-icon">
+                <i class="bi bi-funnel"></i>
+            </span>
+        </div>
+
+        <div class="hrah-filters">
+
+            <div class="hrah-filter">
+                <label for="hrahMonth">Tháng</label>
+                <input type="month"
+                       id="hrahMonth"
+                       value="@DateTime.Today.ToString("yyyy-MM")" />
+            </div>
+
+            <div class="hrah-filter">
+                <label for="hrahEmployee">Nhân viên</label>
+                <select id="hrahEmployee">
+                    <option value="">Tất cả nhân viên</option>
+                </select>
+            </div>
+
+            <div class="hrah-filter">
+                <label for="hrahDepartment">Phòng ban</label>
+                <select id="hrahDepartment">
+                    <option value="">Tất cả phòng ban</option>
+                </select>
+            </div>
+
+            <div class="hrah-filter">
+                <label for="hrahStatus">Trạng thái</label>
+                <select id="hrahStatus">
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="ontime">Đúng giờ</option>
+                    <option value="late">Đi muộn</option>
+                    <option value="absent">Vắng mặt</option>
+                    <option value="pending">Chưa chấm công</option>
+                    <option value="leave">Nghỉ phép</option>
+                    <option value="holiday">Ngày nghỉ lễ</option>
+                </select>
+            </div>
+
+            <button type="button"
+                    class="hrah-filter-button"
+                    id="btnSearch">
+                <i class="bi bi-search"></i>
+                Tra cứu
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- HISTORY TABLE -->
+    <section class="hrah-panel">
+
+        <div class="hrah-panel-heading">
+            <div>
+                <h2>Chi tiết lịch sử chấm công</h2>
+                <p>Danh sách bản ghi chấm công theo điều kiện tra cứu.</p>
+            </div>
+            <span class="hrah-record-label">
+                <i class="bi bi-clock-history"></i>
+                Attendance History
+            </span>
+        </div>
+
+        <div class="hrah-table-wrap">
+            <table class="hrah-table">
+                <thead>
+                    <tr>
+                        <th>NGÀY LÀM VIỆC</th>
+                        <th>NHÂN VIÊN</th>
+                        <th>MÃ NHÂN VIÊN</th>
+                        <th>PHÒNG BAN</th>
+                        <th>CA LÀM VIỆC</th>
+                        <th>GIỜ VÀO</th>
+                        <th>GIỜ RA</th>
+                        <th>TỔNG GIỜ</th>
+                        <th>TRẠNG THÁI</th>
+                    </tr>
+                </thead>
+
+                <tbody id="attendanceTableBody">
+                    <tr>
+                        <td colspan="9">
+                            <div class="hrah-empty">
+                                <i class="bi bi-arrow-repeat"></i>
+                                <strong>Đang tải dữ liệu...</strong>
+                                <span>Vui lòng chờ trong giây lát.</span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="hrah-footer">
+            <span id="paginationInfo">Đang tải dữ liệu...</span>
+
+            <div>
+                <button type="button" id="btnPrev" disabled>‹</button>
+                <span id="paginationPage">0 / 0</span>
+                <button type="button" id="btnNext" disabled>›</button>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- NOTE -->
+    <section class="hrah-note">
+        <i class="bi bi-info-circle"></i>
+        <div>
+            <strong>Thông tin lịch sử chấm công</strong>
+            <p>
+                Mỗi ca làm việc được tính là một lượt chấm công riêng.
+                Lịch sử được sử dụng để đối chiếu ngày công,
+                thời gian làm việc và dữ liệu phục vụ tính lương.
+            </p>
+        </div>
+    </section>
+
+</div>
+
+@section Scripts {
+<script src="~/js/mba_hr-attendancehistory.js" asp-append-version="true" data-endpoint-attendancehistorydata="@Url.Action("AttendanceHistoryData", "MBA_HR")" data-endpoint-exportattendancehistory="@Url.Action("ExportAttendanceHistory", "MBA_HR")"></script>
+}

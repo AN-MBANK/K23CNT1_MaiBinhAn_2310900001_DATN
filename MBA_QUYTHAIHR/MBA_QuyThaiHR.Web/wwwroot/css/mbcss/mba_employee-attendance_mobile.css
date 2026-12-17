@@ -1,0 +1,413 @@
+﻿
+/* ==========================================
+   EMPLOYEE ATTENDANCE - MOBILE
+   File: mba_employee-attendance_mobile.css
+   Desktop CSS remains separate.
+========================================== */
+
+@media (max-width: 767.98px) {
+
+    /* PAGE */
+    .ema-page {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 18px 14px 28px;
+        overflow-x: hidden;
+    }
+
+    /* HEADER */
+    .ema-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .ema-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+    }
+
+    .ema-header h1 {
+        font-size: 22px;
+        line-height: 1.3;
+        margin: 7px 0;
+    }
+
+    .ema-header p {
+        font-size: 11px;
+        line-height: 1.5;
+        max-width: 220px;
+    }
+
+    .ema-header-date {
+        flex-shrink: 0;
+        text-align: right;
+        padding-top: 16px;
+    }
+
+        .ema-header-date span {
+            display: block;
+            font-size: 9px;
+        }
+
+        .ema-header-date strong {
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+    /* SUMMARY */
+    .ema-summary {
+        padding: 16px 14px;
+        border-radius: 14px;
+        margin-bottom: 16px;
+    }
+
+    .ema-summary-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 13px;
+        margin-bottom: 16px;
+    }
+
+        .ema-summary-heading h2 {
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .ema-summary-heading p {
+            font-size: 11px;
+            line-height: 1.5;
+            max-width: 230px;
+        }
+
+    .ema-month-picker {
+        width: 100%;
+        min-width: 0;
+    }
+
+        .ema-month-picker input {
+            width: 100%;
+            min-width: 0;
+            min-height: 40px;
+            font-size: 12px;
+        }
+
+    /* STATISTICS */
+    .ema-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+    }
+
+    .ema-stat-card {
+        min-width: 0;
+        min-height: 145px;
+        padding: 13px 11px;
+        border-radius: 11px;
+        gap: 7px;
+    }
+
+    .ema-stat-icon {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        border-radius: 9px;
+        font-size: 14px;
+    }
+
+    .ema-stat-card > span {
+        font-size: 11px;
+        line-height: 1.4;
+        overflow-wrap: break-word;
+    }
+
+    .ema-stat-card > strong {
+        font-size: 23px;
+        line-height: 1.2;
+    }
+
+    .ema-stat-card > small {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    /* PANELS */
+    .ema-panel {
+        width: 100%;
+        min-width: 0;
+        padding: 16px 14px;
+        border-radius: 13px;
+        margin-bottom: 15px;
+    }
+
+    .ema-panel-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+        .ema-panel-heading h2 {
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .ema-panel-heading p {
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+    .ema-heading-icon {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* TODAY ATTENDANCE */
+    .ema-today-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .ema-today-status {
+        grid-column: 1 / -1;
+        min-width: 0;
+        padding: 13px;
+        border-radius: 10px;
+        gap: 10px;
+    }
+
+        .ema-today-status strong {
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .ema-today-status span {
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+    .ema-time-card {
+        min-width: 0;
+        padding: 13px 11px;
+        border-radius: 10px;
+        gap: 9px;
+    }
+
+    .ema-time-icon {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        border-radius: 9px;
+        font-size: 14px;
+    }
+
+    .ema-time-card span {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    .ema-time-card strong {
+        font-size: 17px;
+    }
+
+    /* HISTORY HEADER */
+    .ema-export {
+        flex-shrink: 0;
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    /* FILTERS */
+    .ema-filters {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        width: 100%;
+        margin-bottom: 16px;
+    }
+
+    .ema-filter {
+        width: 100%;
+        min-width: 0;
+    }
+
+        .ema-filter label {
+            display: block;
+            font-size: 11px;
+            margin-bottom: 6px;
+        }
+
+        .ema-filter input,
+        .ema-filter select {
+            width: 100%;
+            min-width: 0;
+            min-height: 42px;
+            font-size: 12px;
+        }
+
+    .ema-filter-button {
+        width: 100%;
+        min-height: 42px;
+        justify-content: center;
+        font-size: 12px;
+    }
+
+    /* TABLE */
+    .ema-table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 9px;
+    }
+
+    .ema-table {
+        min-width: 720px;
+        width: 100%;
+    }
+
+        .ema-table th,
+        .ema-table td {
+            white-space: nowrap;
+            padding: 11px 10px;
+            font-size: 10px;
+        }
+
+    .ema-empty {
+        min-width: 260px;
+        padding: 25px 12px;
+        white-space: normal;
+    }
+
+    .ema-empty-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 19px;
+    }
+
+    .ema-empty strong {
+        font-size: 12px;
+    }
+
+    .ema-empty span {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    /* PAGINATION */
+    .ema-pagination {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding-top: 13px;
+    }
+
+        .ema-pagination > span {
+            font-size: 10px;
+        }
+
+        .ema-pagination > div {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .ema-pagination button {
+            min-width: 34px;
+            min-height: 34px;
+        }
+
+    /* INFORMATION */
+    .ema-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 13px;
+        border-radius: 11px;
+        margin-top: 5px;
+    }
+
+        .ema-note > i {
+            flex-shrink: 0;
+            font-size: 16px;
+        }
+
+        .ema-note strong {
+            font-size: 11px;
+        }
+
+        .ema-note p {
+            font-size: 10px;
+            line-height: 1.6;
+            margin-top: 5px;
+        }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+
+    .ema-page {
+        padding-left: 11px;
+        padding-right: 11px;
+    }
+
+    .ema-header h1 {
+        font-size: 20px;
+    }
+
+    .ema-header p {
+        max-width: 180px;
+        font-size: 10px;
+    }
+
+    .ema-header-date strong {
+        font-size: 10px;
+    }
+
+    .ema-summary {
+        padding: 14px 11px;
+    }
+
+    .ema-stat-card {
+        min-height: 140px;
+        padding: 11px 9px;
+    }
+
+        .ema-stat-card > span {
+            font-size: 10px;
+        }
+
+        .ema-stat-card > small {
+            font-size: 9px;
+        }
+
+    .ema-panel {
+        padding: 14px 11px;
+    }
+
+    .ema-today-grid {
+        gap: 8px;
+    }
+
+    .ema-time-card {
+        padding: 11px 9px;
+    }
+
+    .ema-panel-heading h2 {
+        font-size: 14px;
+    }
+}

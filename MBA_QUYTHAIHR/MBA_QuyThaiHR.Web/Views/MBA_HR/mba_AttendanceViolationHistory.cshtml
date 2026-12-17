@@ -1,0 +1,210 @@
+
+@{
+    ViewData["Title"] = "Lịch sử vi phạm chấm công";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/desktopcss/mba_hr-attendance-violation-history.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/mbcss/mba_hr-attendance-violation-history_mobile.css"
+          asp-append-version="true" />
+}
+
+<div class="hvah-page">
+
+    <!-- HEADER -->
+    <div class="hvah-heading">
+        <div>
+            <span class="hvah-eyebrow">HUMAN RESOURCES</span>
+            <h1>Lịch sử vi phạm chấm công</h1>
+            <p>Theo dõi, tra cứu và xác nhận các vi phạm chấm công của nhân viên.</p>
+        </div>
+
+        <button type="button" class="hvah-refresh" onclick="loadViolationHistory()">
+            <i class="bi bi-arrow-clockwise"></i>
+            Làm mới
+        </button>
+    </div>
+
+    <!-- STATISTICS -->
+    <section class="hvah-stats">
+
+        <article class="hvah-stat">
+            <div class="hvah-stat-icon blue">
+                <i class="bi bi-clipboard-data"></i>
+            </div>
+            <div>
+                <span>Tổng vi phạm</span>
+                <strong id="totalViolations">—</strong>
+                <small>Tất cả bản ghi</small>
+            </div>
+        </article>
+
+        <article class="hvah-stat">
+            <div class="hvah-stat-icon orange">
+                <i class="bi bi-clock-history"></i>
+            </div>
+            <div>
+                <span>Đi muộn</span>
+                <strong id="lateViolations">—</strong>
+                <small>Vi phạm giờ vào</small>
+            </div>
+        </article>
+
+        <article class="hvah-stat">
+            <div class="hvah-stat-icon purple">
+                <i class="bi bi-box-arrow-right"></i>
+            </div>
+            <div>
+                <span>Về sớm</span>
+                <strong id="earlyViolations">—</strong>
+                <small>Vi phạm giờ ra</small>
+            </div>
+        </article>
+
+        <article class="hvah-stat">
+            <div class="hvah-stat-icon red">
+                <i class="bi bi-exclamation-circle"></i>
+            </div>
+            <div>
+                <span>Thiếu giờ ra</span>
+                <strong id="missingCheckoutViolations">—</strong>
+                <small>Chưa có giờ check-out</small>
+            </div>
+        </article>
+
+    </section>
+
+    <!-- FILTER -->
+    <section class="hvah-panel">
+
+        <div class="hvah-panel-heading">
+            <div>
+                <h2>Bộ lọc vi phạm</h2>
+                <p>Chọn điều kiện để tra cứu lịch sử vi phạm.</p>
+            </div>
+
+            <span class="hvah-panel-icon">
+                <i class="bi bi-funnel"></i>
+            </span>
+        </div>
+
+        <div class="hvah-filters">
+
+            <div class="hvah-filter">
+                <label for="hvahMonth">Tháng</label>
+                <input type="month" id="hvahMonth" />
+            </div>
+
+            <div class="hvah-filter">
+                <label for="hvahEmployee">Nhân viên</label>
+                <select id="hvahEmployee">
+                    <option value="">Tất cả nhân viên</option>
+                </select>
+            </div>
+
+            <div class="hvah-filter">
+                <label for="hvahViolationType">Loại vi phạm</label>
+                <select id="hvahViolationType">
+                    <option value="">Tất cả loại vi phạm</option>
+                    <option value="Late">Đi muộn</option>
+                    <option value="EarlyLeave">Về sớm</option>
+                    <option value="MissingCheckOut">Thiếu giờ ra</option>
+                </select>
+            </div>
+
+            <div class="hvah-filter">
+                <label for="hvahStatus">Trạng thái</label>
+                <select id="hvahStatus">
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="Pending">Chờ xác nhận</option>
+                    <option value="Confirmed">Đã xác nhận</option>
+                    <option value="Rejected">Đã từ chối</option>
+                </select>
+            </div>
+
+            <button type="button" class="hvah-filter-button"
+                    onclick="loadViolationHistory()">
+                <i class="bi bi-search"></i>
+                Tra cứu
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- HISTORY TABLE -->
+    <section class="hvah-panel">
+
+        <div class="hvah-panel-heading">
+            <div>
+                <h2>Danh sách vi phạm</h2>
+                <p>Thông tin chi tiết các lần vi phạm chấm công.</p>
+            </div>
+
+            <span class="hvah-record-label">
+                <i class="bi bi-list-ul"></i>
+                Violation History
+            </span>
+        </div>
+
+        <div class="hvah-table-wrap">
+            <table class="hvah-table">
+                <thead>
+                    <tr>
+                        <th>NGÀY VI PHẠM</th>
+                        <th>NHÂN VIÊN</th>
+                        <th>LOẠI VI PHẠM</th>
+                        <th>QUY TẮC ÁP DỤNG</th>
+                        <th>SỐ PHÚT</th>
+                        <th>MỨC ĐÁNH GIÁ</th>
+                        <th>TRẠNG THÁI</th>
+                        <th>THAO TÁC</th>
+                    </tr>
+                </thead>
+
+                <tbody id="violationHistoryBody">
+                    <tr>
+                        <td colspan="8">
+                            <div class="hvah-empty">
+                                <i class="bi bi-clipboard-x"></i>
+                                <strong>Chưa có dữ liệu vi phạm</strong>
+                                <span>Lịch sử sẽ xuất hiện khi hệ thống ghi nhận vi phạm chấm công.</span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="hvah-footer">
+            <span id="violationRecordCount">Chưa có bản ghi</span>
+            <div>
+                <button type="button" disabled>‹</button>
+                <span>0 / 0</span>
+                <button type="button" disabled>›</button>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- NOTE -->
+    <section class="hvah-note">
+        <i class="bi bi-info-circle"></i>
+        <div>
+            <strong>Thông tin quản lý vi phạm</strong>
+            <p>
+                Lịch sử vi phạm được lưu trữ để phục vụ đối chiếu và quản lý chấm công.
+                Mức đánh giá phản ánh mức độ vi phạm theo quy tắc tại thời điểm phát sinh,
+                không tự động đồng nghĩa với khoản khấu trừ lương.
+            </p>
+        </div>
+    </section>
+
+</div>
+@section Scripts{
+<script src="~/js/mba_hr-attendanceviolationhistory.js" asp-append-version="true" ></script>
+}

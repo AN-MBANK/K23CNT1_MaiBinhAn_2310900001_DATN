@@ -1,0 +1,923 @@
+﻿
+/* =========================================
+   HR EMPLOYEES - DESKTOP
+========================================= */
+
+.hre-page {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 28px 30px;
+    color: #1e293b;
+}
+
+/* PAGE HEADING */
+
+.hre-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.hre-eyebrow {
+    display: block;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    margin-bottom: 7px;
+}
+
+.hre-heading h1 {
+    margin: 0;
+    color: #172033;
+    font-size: 26px;
+    font-weight: 750;
+}
+
+.hre-heading p {
+    margin: 7px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.hre-primary-btn {
+    border: 0;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #fff;
+    padding: 11px 17px;
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+    .hre-primary-btn:hover {
+        background: #1d4ed8;
+    }
+
+    .hre-primary-btn span {
+        font-size: 18px;
+        line-height: 12px;
+    }
+
+/* STATISTICS */
+
+.hre-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.hre-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    background: #fff;
+    border: 1px solid #e5ebf3;
+    border-radius: 12px;
+    padding: 19px;
+    min-height: 112px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .025);
+}
+
+.hre-stat-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.hre-blue {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.hre-green {
+    color: #059669;
+    background: #ecfdf5;
+}
+
+.hre-orange {
+    color: #ea580c;
+    background: #fff7ed;
+}
+
+.hre-purple {
+    color: #7c3aed;
+    background: #f5f3ff;
+}
+
+.hre-stat-card > div:last-child {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.hre-stat-card span {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.hre-stat-card strong {
+    font-size: 25px;
+    line-height: 1.3;
+    margin: 4px 0;
+    color: #172033;
+}
+
+.hre-stat-card small {
+    font-size: 10px;
+    color: #94a3b8;
+}
+
+/* MAIN PANEL */
+
+.hre-panel {
+    background: #fff;
+    border: 1px solid #e5ebf3;
+    border-radius: 13px;
+    padding: 22px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .025);
+}
+
+.hre-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+    .hre-panel-heading h2 {
+        color: #1e293b;
+        font-size: 16px;
+        font-weight: 700;
+        margin: 0;
+    }
+
+    .hre-panel-heading p {
+        color: #94a3b8;
+        font-size: 11px;
+        margin: 5px 0 0;
+    }
+
+.hre-outline-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff;
+    border: 1px solid #dbe3ee;
+    color: #475569;
+    border-radius: 8px;
+    padding: 9px 13px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+    .hre-outline-btn:hover {
+        background: #f8fafc;
+    }
+
+/* TOOLBAR */
+
+.hre-toolbar {
+    display: grid;
+    grid-template-columns: minmax(250px, 1fr) 190px 190px;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.hre-search {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0 12px;
+    color: #94a3b8;
+    min-width: 0;
+}
+
+    .hre-search:focus-within {
+        border-color: #93c5fd;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, .07);
+    }
+
+    .hre-search i {
+        font-size: 14px;
+        flex-shrink: 0;
+    }
+
+    .hre-search input {
+        width: 100%;
+        min-width: 0;
+        border: 0;
+        outline: 0;
+        color: #334155;
+        font-size: 11px;
+        background: transparent;
+    }
+
+        .hre-search input::placeholder {
+            color: #a0aec0;
+        }
+
+.hre-toolbar select {
+    height: 40px;
+    width: 100%;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+    padding: 0 11px;
+    color: #64748b;
+    font-size: 11px;
+    outline: none;
+}
+
+/* TABLE */
+
+.hre-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #edf1f6;
+    border-radius: 9px;
+}
+
+.hre-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+}
+
+    .hre-table thead {
+        background: #f8fafc;
+    }
+
+    .hre-table th {
+        padding: 15px 13px;
+        color: #64748b;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: .45px;
+        text-align: left;
+        white-space: nowrap;
+        border-bottom: 1px solid #e9eef5;
+    }
+
+    .hre-table td {
+        padding: 0;
+    }
+
+/* EMPTY STATE */
+
+.hre-empty {
+    min-height: 270px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 25px;
+    gap: 9px;
+}
+
+.hre-empty-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 15px;
+    background: #eff6ff;
+    color: #60a5fa;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 23px;
+    margin-bottom: 4px;
+}
+
+.hre-empty strong {
+    color: #334155;
+    font-size: 13px;
+}
+
+.hre-empty span {
+    max-width: 400px;
+    color: #94a3b8;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* TABLE FOOTER */
+
+.hre-table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding-top: 17px;
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.hre-pagination {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+    .hre-pagination button {
+        width: 28px;
+        height: 28px;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        background: #fff;
+        color: #94a3b8;
+    }
+
+        .hre-pagination button:disabled {
+            opacity: .5;
+            cursor: not-allowed;
+        }
+
+    .hre-pagination span {
+        color: #64748b;
+    }
+
+
+/* =========================================
+   ADD EMPLOYEE MODAL + FRONTEND PREVIEW
+========================================= */
+
+.hre-empty-action {
+    margin-top: 8px;
+    border: 0;
+    border-radius: 7px;
+    padding: 9px 13px;
+    background: #eff6ff;
+    color: #2459b3;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+    .hre-empty-action:hover {
+        background: #dbeafe;
+    }
+
+.hre-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1500;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(15, 23, 42, .52);
+    backdrop-filter: blur(3px);
+}
+
+    .hre-modal-backdrop.is-open {
+        display: flex;
+    }
+
+body.hre-modal-open {
+    overflow: hidden;
+}
+
+.hre-modal {
+    width: min(760px, 100%);
+    max-height: min(90vh, 820px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, .24);
+    animation: hreModalIn .18s ease-out;
+}
+
+@keyframes hreModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px) scale(.99);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.hre-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 23px 26px 19px;
+    border-bottom: 1px solid #edf1f6;
+}
+
+.hre-modal-eyebrow {
+    color: #7185a4;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.hre-modal-header h2 {
+    margin: 5px 0;
+    color: #172033;
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.hre-modal-header p {
+    margin: 0;
+    color: #8793a5;
+    font-size: 11px;
+}
+
+.hre-modal-close {
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    border: 0;
+    border-radius: 8px;
+    background: #f3f5f8;
+    color: #64748b;
+    font-size: 23px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+    .hre-modal-close:hover {
+        background: #e8edf4;
+        color: #1e293b;
+    }
+
+.hre-modal form {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.hre-modal-body {
+    overflow-y: auto;
+    padding: 20px 26px 8px;
+}
+
+.hre-form-section {
+    margin-bottom: 21px;
+}
+
+.hre-form-section-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 14px;
+    color: #263b5b;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+    .hre-form-section-title i {
+        color: #3769bd;
+        font-size: 15px;
+    }
+
+.hre-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px 16px;
+}
+
+.hre-form-field {
+    min-width: 0;
+}
+
+    .hre-form-field label {
+        display: block;
+        margin-bottom: 6px;
+        color: #475569;
+        font-size: 10px;
+        font-weight: 700;
+    }
+
+        .hre-form-field label span {
+            color: #dc5555;
+        }
+
+    .hre-form-field input,
+    .hre-form-field select {
+        width: 100%;
+        height: 39px;
+        padding: 0 11px;
+        border: 1px solid #dfe6ef;
+        border-radius: 7px;
+        outline: none;
+        background: #fff;
+        color: #334155;
+        font: inherit;
+        font-size: 11px;
+    }
+
+        .hre-form-field input:focus,
+        .hre-form-field select:focus {
+            border-color: #8bb1ed;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, .08);
+        }
+
+        .hre-form-field input::placeholder {
+            color: #a5afbd;
+        }
+
+.hre-modal-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 0 0 13px;
+    padding: 10px 12px;
+    border-radius: 7px;
+    background: #f4f8ff;
+    color: #64748b;
+    font-size: 10px;
+    line-height: 1.55;
+}
+
+    .hre-modal-note i {
+        color: #4778c4;
+        font-size: 13px;
+    }
+
+.hre-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    padding: 15px 26px;
+    border-top: 1px solid #edf1f6;
+    background: #fff;
+}
+
+.hre-cancel-btn,
+.hre-submit-btn {
+    min-height: 37px;
+    padding: 0 15px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.hre-cancel-btn {
+    border: 1px solid #dfe6ef;
+    background: #fff;
+    color: #64748b;
+}
+
+    .hre-cancel-btn:hover {
+        background: #f8fafc;
+    }
+
+.hre-submit-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid #2459b3;
+    background: #2563eb;
+    color: #fff;
+}
+
+    .hre-submit-btn:hover {
+        background: #1d4ed8;
+    }
+
+.hre-employee-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 180px;
+}
+
+.hre-avatar {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #eaf1ff;
+    color: #315fbd;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.hre-employee-cell strong {
+    display: block;
+    color: #334155;
+    font-size: 11px;
+}
+
+.hre-employee-cell small {
+    display: block;
+    margin-top: 3px;
+    color: #94a3b8;
+    font-size: 9px;
+}
+
+.hre-code {
+    color: #52647d;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.hre-table tbody tr:not(:first-child) td,
+.hre-table tbody tr td:not([colspan]) {
+    padding: 12px 13px;
+    border-bottom: 1px solid #edf1f6;
+    color: #526075;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+.hre-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 700;
+}
+
+    .hre-status.active {
+        background: #eaf8f0;
+        color: #16804a;
+    }
+
+    .hre-status.inactive {
+        background: #fff1f0;
+        color: #c24b43;
+    }
+
+.hre-row-action {
+    width: 28px;
+    height: 28px;
+    border: 1px solid #f0dada;
+    border-radius: 6px;
+    background: #fff;
+    color: #c45b55;
+    cursor: pointer;
+}
+
+    .hre-row-action:hover {
+        background: #fff3f2;
+    }
+
+@media (max-width: 700px) {
+    .hre-modal-backdrop {
+        padding: 12px;
+    }
+
+    .hre-modal {
+        max-height: 94vh;
+    }
+
+    .hre-modal-header, .hre-modal-body {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .hre-modal-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hre-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hre-modal-header h2 {
+        font-size: 17px;
+    }
+}
+
+
+/* EMPLOYEE DETAILS / EDIT UI */
+.hre-record-modal {
+    width: min(720px, 100%);
+}
+
+.hre-record-identity {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 1px solid #e8eef7;
+    border-radius: 10px;
+    background: #f8faff;
+}
+
+.hre-record-avatar {
+    width: 46px;
+    height: 46px;
+    flex: 0 0 46px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #e7efff;
+    color: #315fbd;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.hre-record-identity > div {
+    min-width: 0;
+    flex: 1;
+}
+
+    .hre-record-identity > div strong, .hre-record-identity > div span {
+        display: block;
+    }
+
+    .hre-record-identity > div strong {
+        color: #26364f;
+        font-size: 13px;
+    }
+
+    .hre-record-identity > div span {
+        margin-top: 4px;
+        color: #8290a5;
+        font-size: 10px;
+    }
+
+.hre-record-section {
+    margin: 0 0 20px;
+}
+
+    .hre-record-section h3 {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 13px;
+        color: #263b5b;
+        font-size: 12px;
+        font-weight: 750;
+    }
+
+        .hre-record-section h3 i {
+            color: #3769bd;
+            font-size: 14px;
+        }
+
+.hre-record-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px 18px;
+}
+
+    .hre-record-grid > div {
+        min-width: 0;
+        padding: 10px 12px;
+        border: 1px solid #edf1f6;
+        border-radius: 8px;
+    }
+
+    .hre-record-grid small, .hre-record-grid strong {
+        display: block;
+    }
+
+    .hre-record-grid small {
+        margin-bottom: 5px;
+        color: #8a98ad;
+        font-size: 9px;
+    }
+
+    .hre-record-grid strong {
+        overflow-wrap: anywhere;
+        color: #334155;
+        font-size: 11px;
+        font-weight: 650;
+    }
+
+.hre-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.hre-row-action {
+    border-color: #dfe7f2;
+    color: #55719a;
+}
+
+.hre-view-action:hover {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.hre-edit-action:hover {
+    background: #f0fdf4;
+    color: #16804a;
+}
+
+.hre-submit-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.hre-record-modal > .hre-modal-body {
+    flex: 1 1 0%;
+    min-height: 0;
+}
+
+.hre-record-modal > form {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+}
+
+    .hre-record-modal > form > .hre-modal-body {
+        flex: 1 1 0%;
+        min-height: 0;
+    }
+
+    .hre-record-modal > .hre-modal-footer, .hre-record-modal > form > .hre-modal-footer {
+        flex: 0 0 auto;
+    }
+
+/* ================================
+   EMPLOYEE QR MODAL
+================================ */
+
+#hreQrModal .hre-modal {
+    width: min(92vw, 520px);
+    max-width: 520px;
+    max-height: 88vh;
+    overflow: hidden;
+}
+
+#hreQrModal .hre-modal-body {
+    overflow-x: hidden;
+    overflow-y: auto;
+    min-width: 0;
+    padding: 22px 26px;
+}
+
+#hreQrModal .hre-qr-employee {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 18px;
+    text-align: center;
+}
+
+    #hreQrModal .hre-qr-employee strong {
+        color: #172554;
+        font-size: 15px;
+        font-weight: 750;
+    }
+
+    #hreQrModal .hre-qr-employee span {
+        color: #64748b;
+        font-size: 12px;
+    }
+
+#hreQrModal .hre-qr-image-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    padding: 8px 0 16px;
+}
+
+    #hreQrModal .hre-qr-image-wrap img {
+        display: block;
+        width: min(100%, 340px);
+        max-width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        object-fit: contain;
+    }
+
+#hreQrModal .hre-modal-note {
+    margin-top: 12px;
+}

@@ -1,0 +1,291 @@
+﻿
+@{
+    ViewData["Title"] = "Quản lý chấm công";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/desktopcss/mba_hr-attendance.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/mbcss/mba_hr-attendance_mobile.css" asp-append-version="true" />
+}
+
+<div class="hra-page">
+
+    <div class="hra-heading">
+        <div>
+            <span class="hra-eyebrow">HUMAN RESOURCES</span>
+            <h1>Quản lý chấm công</h1>
+            <p>Theo dõi thời gian làm việc và tình trạng chấm công của nhân viên.</p>
+        </div>
+
+        <div class="hra-heading-actions">
+            <button type="button" class="hra-export-btn" id="hraExportBtn"><i class="bi bi-download"></i> Xuất báo cáo</button>
+            <a href="/HR/AttendanceViolationRules" class="hra-export-btn">
+    <i class="bi bi-sliders"></i> Quy tắc chấm công
+</a>
+            <button type="button" class="hra-primary-btn" id="hraOpenModalBtn"><i class="bi bi-pencil-square"></i> Điều chỉnh chấm công</button>
+        </div>
+    </div>
+
+    <!-- Statistics -->
+    <section class="hra-stats">
+
+        <article class="hra-stat-card">
+            <div class="hra-stat-icon blue">
+                <i class="bi bi-people"></i>
+            </div>
+            <div>
+                <span>Tổng nhân viên</span>
+                <strong data-hra-stat="employees">0</strong>
+                <small>Danh sách nhân sự</small>
+            </div>
+        </article>
+
+        <article class="hra-stat-card">
+            <div class="hra-stat-icon green">
+                <i class="bi bi-person-check"></i>
+            </div>
+            <div>
+                <span>Đã chấm công</span>
+                <strong data-hra-stat="recorded">0</strong>
+                <small>Trong ngày được chọn</small>
+            </div>
+        </article>
+
+        <article class="hra-stat-card">
+            <div class="hra-stat-icon orange">
+                <i class="bi bi-clock-history"></i>
+            </div>
+            <div>
+                <span>Đi muộn</span>
+                <strong data-hra-stat="late">0</strong>
+                <small>Trong ngày được chọn</small>
+            </div>
+        </article>
+
+        <article class="hra-stat-card">
+            <div class="hra-stat-icon red">
+                <i class="bi bi-person-x"></i>
+            </div>
+            <div>
+                <span>Vắng mặt</span>
+                <strong data-hra-stat="absent">0</strong>
+                <small>Trong ngày được chọn</small>
+            </div>
+        </article>
+
+    </section>
+    
+<!-- QR USB Scanner -->
+<section class="hra-scanner-panel">
+    @Html.AntiForgeryToken()
+    <div class="hra-scanner-heading">
+        <div>
+            <span class="hra-scanner-eyebrow">QR ATTENDANCE SYSTEM</span>
+            <h2>Máy quét điểm danh</h2>
+            <p>Đưa mã QR cá nhân vào máy quét để ghi nhận thời gian.</p>
+        </div>
+
+        <span class="hra-scanner-status" id="hraScannerStatus">
+            <span class="hra-scanner-status-dot"></span>
+            Đang chờ quét
+        </span>
+    </div>
+
+    <div class="hra-scanner-content">
+        <div class="hra-scanner-icon">
+            <i class="bi bi-qr-code-scan"></i>
+        </div>
+
+        <div class="hra-scanner-input-wrap">
+            <label for="hraQrScannerInput">Dữ liệu QR từ máy quét USB</label>
+            <input
+                type="text"
+                id="hraQrScannerInput"
+                placeholder="Sẵn sàng nhận mã QR..."
+                autocomplete="off"
+                spellcheck="false"
+            />
+            <small>Máy quét sẽ tự động gửi mã và nhấn Enter.</small>
+        </div>
+    </div>
+
+    <div class="hra-scanner-result" id="hraScannerResult" aria-live="polite">
+        <i class="bi bi-info-circle"></i>
+        <span>Hệ thống đang sẵn sàng nhận mã QR nhân viên.</span>
+    </div>
+</section>
+
+    <!-- Attendance panel -->
+    <section class="hra-panel">
+
+        <div class="hra-panel-heading">
+            <div>
+                <h2>Bảng chấm công</h2>
+                <p>Tra cứu và theo dõi lịch sử chấm công nhân viên.</p>
+            </div>
+
+            <span class="hra-record-label">
+                <i class="bi bi-calendar3"></i>
+                Dữ liệu chấm công
+            </span>
+        </div>
+
+        <!-- Filters -->
+        <div class="hra-filters">
+
+            <div class="hra-filter-group hra-date-filter">
+                <label for="hraDate">Ngày chấm công</label>
+                <input type="date" id="hraDate" />
+            </div>
+
+            <div class="hra-filter-group">
+                <label for="hraDepartment">Phòng ban</label>
+                <select id="hraDepartment">
+                    <option value="">Tất cả phòng ban</option>
+                </select>
+            </div>
+
+            <div class="hra-filter-group">
+                <label for="hraStatus">Trạng thái</label>
+                <select id="hraStatus">
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="ontime">Đúng giờ</option>
+                    <option value="late">Đi muộn</option>
+                    <option value="absent">Vắng mặt</option>
+                </select>
+            </div>
+
+            <div class="hra-filter-search">
+                <label for="hraSearch">Tìm kiếm</label>
+                <div class="hra-search-box">
+                    <i class="bi bi-search"></i>
+                    <input type="text"
+                           id="hraSearch"
+                           placeholder="Tên hoặc mã nhân viên..." />
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Table -->
+        <div class="hra-table-wrap">
+            <table class="hra-table">
+                <thead>
+                    <tr>
+                        <th>NHÂN VIÊN</th>
+                        <th>MÃ NHÂN VIÊN</th>
+                        <th>PHÒNG BAN</th>
+                        <th>NGÀY LÀM VIỆC</th>
+                        <th>GIỜ VÀO</th>
+                        <th>GIỜ RA</th>
+                        <th>TỔNG GIỜ</th>
+                        <th>TRẠNG THÁI</th>
+                        <th>THAO TÁC</th>
+                    </tr>
+                </thead>
+
+                <tbody id="hraAttendanceBody">
+                    <tr class="hra-empty-row"><td colspan="9"><div class="hra-empty">
+                        <div class="hra-empty-icon"><i class="bi bi-calendar2-check"></i></div>
+                        <strong>Chưa có dữ liệu chấm công</strong>
+                        <span>Chọn “Điều chỉnh chấm công” để thêm bản ghi minh họa vào danh sách xem trước.</span>
+                        <button type="button" class="hra-empty-action" id="hraEmptyOpenBtn">Điều chỉnh chấm công</button>
+                    </div></td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Footer -->
+        <div class="hra-table-footer">
+            <span id="hraRecordCount">Chưa có bản ghi chấm công</span>
+            <div class="hra-pagination"><button type="button" disabled>‹</button><span id="hraPageLabel">0 / 0</span><button type="button" disabled>›</button></div>
+        </div>
+
+    </section>
+
+    <!-- Attendance notes -->
+    <section class="hra-note">
+        <div class="hra-note-icon">
+            <i class="bi bi-info-circle"></i>
+        </div>
+        <div>
+            <strong>Lưu ý về dữ liệu chấm công</strong>
+            <p>
+                Thông tin giờ vào, giờ ra và tổng thời gian làm việc
+                sẽ được hiển thị sau khi hệ thống kết nối dữ liệu chấm công.
+            </p>
+        </div>
+    </section>
+
+</div>
+
+
+<!-- Attendance adjustment modal: frontend preview only -->
+<div class="hra-modal-backdrop" id="hraModal" aria-hidden="true">
+    <div class="hra-modal" role="dialog" aria-modal="true" aria-labelledby="hraModalTitle">
+        <div class="hra-modal-header">
+            <div>
+                <span class="hra-modal-eyebrow">ATTENDANCE MANAGEMENT</span>
+                <h2 id="hraModalTitle">Điều chỉnh chấm công</h2>
+                <p>Nhập thông tin bản ghi chấm công cần bổ sung hoặc điều chỉnh.</p>
+            </div>
+            <button type="button" class="hra-modal-close" id="hraCloseModalBtn" aria-label="Đóng">&times;</button>
+        </div>
+        <form id="hraAttendanceForm" novalidate>
+            <input type="hidden" id="hraRecordId" />
+            <div class="hra-modal-body">
+                <div class="hra-form-section-title"><i class="bi bi-person-vcard"></i> Thông tin nhân viên</div>
+                <div class="hra-form-grid">
+                    <div class="hra-form-field">
+                        <label for="hraEmployeeName">Họ và tên <span>*</span></label>
+                        <input id="hraEmployeeName" type="text" maxlength="100" placeholder="Nhập họ tên nhân viên" required />
+                    </div>
+                    <div class="hra-form-field">
+                        <label for="hraEmployeeCode">Mã nhân viên <span>*</span></label>
+                        <input id="hraEmployeeCode" type="text" maxlength="30" placeholder="Ví dụ: NV001" required />
+                    </div>
+                    <div class="hra-form-field">
+                        <label for="hraEmployeeDepartment">Phòng ban <span>*</span></label>
+                        <input id="hraEmployeeDepartment" type="text" maxlength="80" placeholder="Nhập phòng ban" required />
+                    </div>
+                    <div class="hra-form-field">
+                        <label for="hraWorkDate">Ngày làm việc <span>*</span></label>
+                        <input id="hraWorkDate" type="date" required />
+                    </div>
+                </div>
+                <div class="hra-form-section-title"><i class="bi bi-clock"></i> Thời gian chấm công</div>
+                <div class="hra-form-grid hra-form-grid-3">
+                    <div class="hra-form-field">
+                        <label for="hraCheckIn">Giờ vào</label>
+                        <input id="hraCheckIn" type="time" />
+                    </div>
+                    <div class="hra-form-field">
+                        <label for="hraCheckOut">Giờ ra</label>
+                        <input id="hraCheckOut" type="time" />
+                    </div>
+                    <div class="hra-form-field">
+                        <label for="hraRecordStatus">Trạng thái <span>*</span></label>
+                        <select id="hraRecordStatus" required>
+                            <option value="ontime">Đúng giờ</option>
+                            <option value="late">Đi muộn</option>
+                            <option value="absent">Vắng mặt</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="hra-form-field hra-form-note-field">
+                    <label for="hraAdjustmentNote">Lý do / ghi chú</label>
+                    <textarea id="hraAdjustmentNote" rows="3" maxlength="300" placeholder="Nhập lý do điều chỉnh (nếu có)..."></textarea>
+                </div>
+                <p class="hra-form-error" id="hraFormError" role="alert"></p>
+                <p class="hra-modal-hint"><i class="bi bi-info-circle"></i> Đây là chức năng mô phỏng Frontend. Dữ liệu chỉ được giữ trong phiên trình duyệt hiện tại.</p>
+            </div>
+            <div class="hra-modal-footer">
+                <button type="button" class="hra-secondary-btn" id="hraCancelModalBtn">Hủy</button>
+                <button type="submit" class="hra-primary-btn"><i class="bi bi-check2"></i> Lưu bản xem trước</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+<script src="~/js/mba_hr-attendance.js" asp-append-version="true" data-endpoint-processattendanceqr="@Url.Action("ProcessAttendanceQr", "MBA_HR")"></script>
+}

@@ -1,0 +1,626 @@
+﻿
+/* =========================================
+   EMPLOYEE ATTENDANCE - DESKTOP
+========================================= */
+
+.ema-page {
+    width: 100%;
+    min-width: 0;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    color: #1e293b;
+}
+
+/* HEADER */
+
+.ema-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ema-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.ema-header h1 {
+    margin: 0;
+    color: #172033;
+    font-size: 27px;
+    font-weight: 750;
+}
+
+.ema-header p {
+    margin: 7px 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.ema-header-date {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: right;
+}
+
+    .ema-header-date span {
+        color: #94a3b8;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .ema-header-date strong {
+        color: #334155;
+        font-size: 14px;
+    }
+
+/* COMMON PANEL */
+
+.ema-panel,
+.ema-summary {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .025);
+}
+
+.ema-summary-heading,
+.ema-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+    .ema-summary-heading h2,
+    .ema-panel-heading h2 {
+        margin: 0;
+        color: #1e293b;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .ema-summary-heading p,
+    .ema-panel-heading p {
+        margin: 5px 0 0;
+        color: #94a3b8;
+        font-size: 12px;
+    }
+
+.ema-heading-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 17px;
+}
+
+/* MONTH PICKER */
+
+.ema-month-picker {
+    height: 39px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 11px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    color: #64748b;
+}
+
+    .ema-month-picker input {
+        border: none;
+        outline: none;
+        background: transparent;
+        color: #475569;
+        font-size: 12px;
+    }
+
+/* STATS */
+
+.ema-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.ema-stat-card {
+    min-height: 145px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border: 1px solid #edf1f6;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.ema-stat-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+    .ema-stat-icon.blue {
+        color: #2563eb;
+        background: #eff6ff;
+    }
+
+    .ema-stat-icon.orange {
+        color: #ea580c;
+        background: #fff7ed;
+    }
+
+    .ema-stat-icon.red {
+        color: #dc2626;
+        background: #fef2f2;
+    }
+
+    .ema-stat-icon.green {
+        color: #059669;
+        background: #ecfdf5;
+    }
+
+.ema-stat-card > span {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ema-stat-card > strong {
+    margin-top: 8px;
+    color: #1e293b;
+    font-size: 25px;
+    font-weight: 750;
+}
+
+.ema-stat-card > small {
+    margin-top: 3px;
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+/* TODAY */
+
+.ema-today-grid {
+    display: grid;
+    grid-template-columns: 1.35fr repeat(3, 1fr);
+    gap: 13px;
+}
+
+.ema-today-status {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.ema-status-dot {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #94a3b8;
+}
+
+.ema-today-status > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ema-today-status strong {
+    color: #334155;
+    font-size: 12px;
+}
+
+.ema-today-status span {
+    color: #94a3b8;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+.ema-time-card {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 0;
+    padding: 14px;
+    border: 1px solid #edf1f6;
+    border-radius: 10px;
+}
+
+.ema-time-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 16px;
+}
+
+.ema-time-card > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.ema-time-card span {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+.ema-time-card strong {
+    color: #334155;
+    font-size: 17px;
+}
+
+/* EXPORT */
+
+.ema-export {
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 650;
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+/* FILTERS */
+
+.ema-filters {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.2fr auto;
+    align-items: end;
+    gap: 13px;
+    margin-bottom: 20px;
+    padding: 16px;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.ema-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+    .ema-filter label {
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .ema-filter input,
+    .ema-filter select {
+        width: 100%;
+        height: 38px;
+        padding: 0 10px;
+        border: 1px solid #e2e8f0;
+        border-radius: 7px;
+        background: #fff;
+        color: #94a3b8;
+        font-size: 11px;
+    }
+
+.ema-filter-button {
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 15px;
+    border: none;
+    border-radius: 7px;
+    background: #eaf0ff;
+    color: #315fbd;
+    font-size: 11px;
+    font-weight: 650;
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+/* TABLE */
+
+.ema-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ema-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+    .ema-table thead {
+        background: #f8fafc;
+    }
+
+    .ema-table th {
+        padding: 14px 12px;
+        border-bottom: 1px solid #e8edf4;
+        color: #64748b;
+        font-size: 10px;
+        font-weight: 700;
+        text-align: left;
+    }
+
+    .ema-table td {
+        padding: 12px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+/* EMPTY STATE */
+
+.ema-empty {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    text-align: center;
+    white-space: normal;
+}
+
+.ema-empty-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+    border-radius: 13px;
+    background: #f1f5f9;
+    color: #94a3b8;
+    font-size: 21px;
+}
+
+.ema-empty strong {
+    color: #475569;
+    font-size: 13px;
+}
+
+.ema-empty span {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* PAGINATION */
+
+.ema-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 16px;
+    padding-top: 15px;
+    border-top: 1px solid #f1f5f9;
+}
+
+    .ema-pagination > span,
+    .ema-pagination > div {
+        color: #94a3b8;
+        font-size: 11px;
+    }
+
+    .ema-pagination > div {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+    }
+
+    .ema-pagination button {
+        width: 32px;
+        height: 32px;
+        border: 1px solid #e2e8f0;
+        border-radius: 7px;
+        background: #fff;
+        color: #94a3b8;
+        cursor: not-allowed;
+    }
+
+/* NOTE */
+
+.ema-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px 17px;
+    border-radius: 10px;
+    background: #f5f7fb;
+    color: #64748b;
+}
+
+    .ema-note > i {
+        color: #5274b5;
+        font-size: 17px;
+    }
+
+    .ema-note strong {
+        display: block;
+        margin-bottom: 5px;
+        color: #334155;
+        font-size: 12px;
+    }
+
+    .ema-note p {
+        margin: 0;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+/* DESKTOP WIDTH */
+
+@media (min-width: 1200px) {
+    .ema-page {
+        max-width: 1600px;
+    }
+}
+/* ==========================================
+   ATTENDANCE - BACKEND INTERACTION
+========================================== */
+
+/* ENABLE EXPORT */
+
+.ema-export {
+    opacity: 1;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+    .ema-export:hover {
+        background: #1d4ed8;
+    }
+
+/* ENABLE FILTER INPUTS */
+
+.ema-filter input,
+.ema-filter select {
+    color: #334155;
+    cursor: pointer;
+    outline: none;
+    transition: border-color .2s ease;
+}
+
+    .ema-filter input:focus,
+    .ema-filter select:focus {
+        border-color: #2563eb;
+    }
+
+/* ENABLE SEARCH */
+
+.ema-filter-button {
+    opacity: 1;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+    .ema-filter-button:hover {
+        background: #dbeafe;
+    }
+
+/* ENABLE PAGINATION */
+
+.ema-pagination button {
+    cursor: pointer;
+    color: #475569;
+    transition: background .2s ease;
+}
+
+    .ema-pagination button:not(:disabled):hover {
+        background: #eff6ff;
+        border-color: #2563eb;
+        color: #2563eb;
+    }
+
+    .ema-pagination button:disabled {
+        opacity: .45;
+        cursor: not-allowed;
+    }
+
+/* ATTENDANCE STATUS */
+
+.ema-attendance-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+    .ema-attendance-status.ontime {
+        color: #047857;
+        background: #ecfdf5;
+    }
+
+    .ema-attendance-status.late {
+        color: #c2410c;
+        background: #fff7ed;
+    }
+
+    .ema-attendance-status.absent {
+        color: #b91c1c;
+        background: #fef2f2;
+    }
+
+    .ema-attendance-status.leave {
+        color: #1d4ed8;
+        background: #eff6ff;
+    }
+
+    .ema-attendance-status.holiday {
+        color: #7e22ce;
+        background: #faf5ff;
+    }
+
+    .ema-attendance-status.pending {
+        color: #64748b;
+        background: #f1f5f9;
+    }
+
+/* TODAY STATUS INDICATOR */
+
+.ema-status-dot.ontime {
+    background: #10b981;
+}
+
+.ema-status-dot.late {
+    background: #f97316;
+}
+
+.ema-status-dot.absent {
+    background: #ef4444;
+}
+
+.ema-status-dot.leave {
+    background: #3b82f6;
+}
+
+.ema-status-dot.holiday {
+    background: #a855f7;
+}
+
+.ema-status-dot.pending {
+    background: #94a3b8;
+}

@@ -1,0 +1,224 @@
+﻿
+@{
+    ViewData["Title"] = "Nghỉ phép của tôi";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/desktopcss/mba_employee-leave.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/mbcss/mba_employee-leave_mobile.css" asp-append-version="true" />
+}
+
+<div class="eml-page">
+
+    <header class="eml-header">
+        <div>
+            <span class="eml-eyebrow">EMPLOYEE PORTAL</span>
+            <h1>My Leave</h1>
+            <p>Manage your leave balance and track your leave requests.</p>
+        </div>
+        <div class="eml-header-date">
+            <span>TODAY</span>
+            <strong>@DateTime.Now.ToString("dd/MM/yyyy")</strong>
+        </div>
+    </header>
+
+    <!-- LEAVE BALANCE -->
+    <section class="eml-panel">
+        <div class="eml-panel-heading">
+            <div>
+                <h2>Leave Balance</h2>
+                <p>Your leave entitlement and usage overview.</p>
+            </div>
+            <span class="eml-heading-icon"><i class="bi bi-calendar2-check"></i></span>
+        </div>
+
+        <div class="eml-balance-grid">
+            <article class="eml-balance-card">
+                <div class="eml-balance-icon blue"><i class="bi bi-calendar2-check"></i></div>
+                <span>Approved Leave Days</span>
+                <strong id="emlApprovedDays">—</strong>
+                <small>Approved days in selected year</small>
+            </article>
+
+            <article class="eml-balance-card">
+                <div class="eml-balance-icon purple"><i class="bi bi-hourglass-split"></i></div>
+                <span>Pending Requests</span>
+                <strong id="emlPendingRequests">—</strong>
+                <small>Waiting for approval</small>
+            </article>
+
+            <article class="eml-balance-card">
+                <div class="eml-balance-icon green"><i class="bi bi-check2-circle"></i></div>
+                <span>Approved Requests</span>
+                <strong id="emlApprovedRequests">—</strong>
+                <small>Requests approved in selected year</small>
+            </article>
+
+            <article class="eml-balance-card">
+                <div class="eml-balance-icon orange"><i class="bi bi-x-circle"></i></div>
+                <span>Rejected Requests</span>
+                <strong id="emlRejectedRequests">—</strong>
+                <small>Requests rejected in selected year</small>
+            </article>
+        </div>
+    </section>
+
+    <!-- NEW LEAVE REQUEST -->
+    <section class="eml-panel">
+        <div class="eml-panel-heading">
+            <div>
+                <h2>Submit a Leave Request</h2>
+                <p>Provide the details of your requested leave.</p>
+            </div>
+            <span class="eml-heading-icon"><i class="bi bi-file-earmark-plus"></i></span>
+        </div>
+
+        <form class="eml-request-form" id="emlLeaveForm">
+            @Html.AntiForgeryToken()
+
+            <div class="eml-form-grid">
+                <div class="eml-field">
+                    <label for="emlLeaveType">Leave Type</label>
+                    <select id="emlLeaveType" name="leaveType" required>
+                        <option value="">Select leave type</option>
+                        <option value="Annual Leave">Annual Leave</option>
+                        <option value="Sick Leave">Sick Leave</option>
+                        <option value="Personal Leave">Personal Leave</option>
+                        <option value="Unpaid Leave">Unpaid Leave</option>
+                    </select>
+                </div>
+
+                <div class="eml-field">
+                    <label for="emlStartDate">Start Date</label>
+                    <input type="date" id="emlStartDate" name="startDate" required />
+                </div>
+
+                <div class="eml-field">
+                    <label for="emlEndDate">End Date</label>
+                    <input type="date" id="emlEndDate" name="endDate" required />
+                </div>
+
+                <div class="eml-field">
+                    <label for="emlDuration">Duration</label>
+                    <input type="text" id="emlDuration" placeholder="Calculated automatically" readonly />
+                </div>
+
+                <div class="eml-field eml-field-full">
+                    <label for="emlReason">Reason for Leave</label>
+                    <textarea id="emlReason" name="reason" rows="4" maxlength="1000" required
+                              placeholder="Enter the reason for your leave request..."></textarea>
+                </div>
+            </div>
+
+            <div class="eml-form-footer">
+                <span id="emlFormMessage" role="status">
+                    <i class="bi bi-info-circle"></i>
+                    Complete the form to submit your leave request.
+                </span>
+                <button type="submit" id="emlSubmitButton">
+                    <i class="bi bi-send"></i>
+                    Submit Request
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- REQUEST HISTORY -->
+    <section class="eml-panel">
+        <div class="eml-panel-heading">
+            <div>
+                <h2>My Leave Requests</h2>
+                <p>Review the status of your submitted leave requests.</p>
+            </div>
+            <span class="eml-heading-icon"><i class="bi bi-clock-history"></i></span>
+        </div>
+
+        <div class="eml-filters">
+            <div class="eml-field">
+                <label for="emlFilterYear">Year</label>
+                <select id="emlFilterYear">
+                    <option value="">All years</option>
+                </select>
+            </div>
+
+            <div class="eml-field">
+                <label for="emlFilterType">Leave Type</label>
+                <select id="emlFilterType">
+                    <option value="">All leave types</option>
+                </select>
+            </div>
+
+            <div class="eml-field">
+                <label for="emlFilterStatus">Status</label>
+                <select id="emlFilterStatus">
+                    <option value="">All statuses</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Rejected">Rejected</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+
+            <button type="button" class="eml-search-button" id="emlSearchButton">
+                <i class="bi bi-search"></i>
+                Search
+            </button>
+        </div>
+
+        <div class="eml-table-wrap">
+            <table class="eml-table">
+                <thead>
+                    <tr>
+                        <th>REQUEST DATE</th>
+                        <th>LEAVE TYPE</th>
+                        <th>FROM DATE</th>
+                        <th>TO DATE</th>
+                        <th>DURATION</th>
+                        <th>REASON</th>
+                        <th>STATUS</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+                <tbody id="emlLeaveTableBody">
+                    <tr>
+                        <td colspan="8">Loading leave requests...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="eml-pagination">
+            <span id="emlPaginationInfo">Loading...</span>
+            <div>
+                <button type="button" id="emlPrevPage" disabled aria-label="Previous page">
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+                <span id="emlPageNumber">0 / 0</span>
+                <button type="button" id="emlNextPage" disabled aria-label="Next page">
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFORMATION -->
+    <section class="eml-note">
+        <i class="bi bi-info-circle"></i>
+        <div>
+            <strong>Leave Request Information</strong>
+            <p>
+                Leave requests are subject to review and approval by the HR department.
+                Please check your request status regularly.
+            </p>
+        </div>
+    </section>
+
+</div>
+
+@section Scripts {
+<script src="~/js/mba_employee-leave.js" asp-append-version="true"
+        data-endpoint-leave-data="@Url.Action("LeaveData", "MBA_Employee")"
+        data-endpoint-submit-leave-request="@Url.Action("SubmitLeaveRequest", "MBA_Employee")"
+        data-endpoint-cancel-leave-request="@Url.Action("CancelLeaveRequest", "MBA_Employee")"></script>
+}
+

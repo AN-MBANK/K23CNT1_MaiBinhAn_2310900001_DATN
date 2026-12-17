@@ -1,0 +1,135 @@
+﻿
+@{
+    ViewData["Title"] = "Nhật ký hoạt động";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/desktopcss/mba_admin-auditlogs.css"
+          asp-append-version="true" />
+    <link rel="stylesheet"
+          href="~/css/mbcss/mba_admin-auditlogs_mobile.css"
+          media="(max-width: 767.98px)"
+          asp-append-version="true" />
+}
+
+<div class="maal-page">
+
+    <div class="maal-heading">
+        <div>
+            <span class="maal-eyebrow">SYSTEM MONITORING</span>
+            <h1>Nhật ký hoạt động</h1>
+            <p>Theo dõi và kiểm tra lịch sử thao tác trong hệ thống.</p>
+        </div>
+
+        <button type="button" id="maalRefresh">
+            <i class="bi bi-arrow-clockwise"></i>
+            Làm mới
+        </button>
+    </div>
+
+    <div class="maal-stats">
+        <div class="maal-stat-card">
+            <span>Tổng nhật ký</span>
+            <strong id="maalTotal">0</strong>
+            <i class="bi bi-journal-text"></i>
+        </div>
+
+        <div class="maal-stat-card">
+            <span>Tạo tài khoản</span>
+            <strong id="maalCreate">0</strong>
+            <i class="bi bi-person-plus"></i>
+        </div>
+
+        <div class="maal-stat-card">
+            <span>Cập nhật</span>
+            <strong id="maalUpdate">0</strong>
+            <i class="bi bi-pencil-square"></i>
+        </div>
+
+        <div class="maal-stat-card">
+            <span>Khóa / Mở khóa</span>
+            <strong id="maalLock">0</strong>
+            <i class="bi bi-shield-lock"></i>
+        </div>
+    </div>
+
+    <div class="maal-panel">
+
+        <div class="maal-toolbar">
+            <div class="maal-search">
+                <i class="bi bi-search"></i>
+                <input type="text"
+                       id="maalKeyword"
+                       placeholder="Tìm người thực hiện, hành động, đối tượng..." />
+            </div>
+
+            <select id="maalAction">
+                <option value="">Tất cả hành động</option>
+                <option value="Create">Tạo mới</option>
+                <option value="Update">Cập nhật</option>
+                <option value="Lock">Khóa tài khoản</option>
+                <option value="Unlock">Mở khóa</option>
+                <option value="Login">Đăng nhập</option>
+                <option value="Logout">Đăng xuất</option>
+            </select>
+
+            <input type="date" id="maalFromDate" title="Từ ngày" />
+            <input type="date" id="maalToDate" title="Đến ngày" />
+        </div>
+
+        <div class="maal-table-wrap">
+            <table class="maal-table">
+                <thead>
+                    <tr>
+                        <th>Người thực hiện</th>
+                        <th>Hành động</th>
+                        <th>Đối tượng</th>
+                        <th>Chi tiết</th>
+                        <th>Thời gian</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="maalTableBody">
+                    <tr>
+                        <td colspan="6" class="maal-empty">
+                            Đang tải dữ liệu...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div id="maalMobileList" class="maal-mobile-list"></div>
+
+        <div class="maal-footer">
+            <span id="maalResultCount">0 bản ghi</span>
+            <span>Hiển thị tối đa 500 bản ghi gần nhất</span>
+        </div>
+
+    </div>
+</div>
+
+<!-- MODAL CHI TIẾT NHẬT KÝ -->
+<div class="maal-modal-overlay" id="maalDetailModal">
+    <div class="maal-modal">
+        <div class="maal-modal-heading">
+            <div>
+                <span>ACTIVITY DETAIL</span>
+                <h2>Chi tiết hoạt động</h2>
+            </div>
+            <button type="button" id="maalClose">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div id="maalDetailContent"></div>
+    </div>
+</div>
+
+@section Scripts {
+
+    
+    <script src="~/js/mba_admin-auditlogs.js" data-endpoint-audit-logs-data="@Url.Action("AuditLogsData", "MBA_Admin")" asp-append-version="true"></script>
+
+}

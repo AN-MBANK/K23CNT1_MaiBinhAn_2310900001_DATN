@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="MBA_QuyThaiHR.Application/MBA_QuyThaiHR.Application.csproj" Id="1a80630b-62d6-4c16-b098-f5605d24ca67" />
+  <Project Path="MBA_QuyThaiHR.Domain/MBA_QuyThaiHR.Domain.csproj" Id="247a3285-1815-43d5-9d31-7c523b392003" />
+  <Project Path="MBA_QuyThaiHR.Infrastructure/MBA_QuyThaiHR.Infrastructure.csproj" Id="64d6a794-d724-4472-ab26-43862f5f052f" />
+  <Project Path="MBA_QuyThaiHR.Web/MBA_QuyThaiHR.Web.csproj" />
+</Solution>

@@ -1,0 +1,171 @@
+﻿
+/* ==========================================
+   ADMIN - ACCOUNT MANAGEMENT
+   MOBILE
+========================================== */
+
+@media (max-width: 768px) {
+
+    .maa-page {
+        padding: 14px;
+    }
+
+    .maa-heading {
+        align-items: flex-start;
+        margin-bottom: 17px;
+    }
+
+        .maa-heading h1 {
+            font-size: 20px;
+        }
+
+        .maa-heading p {
+            max-width: 260px;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+    .maa-refresh-btn {
+        padding: 9px 11px;
+        font-size: 0;
+    }
+
+        .maa-refresh-btn i {
+            font-size: 15px;
+        }
+
+    .maa-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .maa-stat-card {
+        padding: 13px;
+        gap: 7px;
+    }
+
+        .maa-stat-card > span {
+            font-size: 10px;
+        }
+
+        .maa-stat-card > strong {
+            font-size: 23px;
+        }
+
+    .maa-stat-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+    }
+
+    .maa-filter-panel,
+    .maa-list-panel {
+        padding: 14px;
+        margin-bottom: 14px;
+    }
+
+    .maa-filter-heading {
+        font-size: 12px;
+        margin-bottom: 14px;
+    }
+
+    .maa-filter-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .maa-search-field {
+        grid-column: auto;
+    }
+
+    .maa-filter-reset {
+        width: 100%;
+        height: 40px;
+    }
+
+    .maa-list-heading {
+        align-items: flex-start;
+    }
+
+        .maa-list-heading h2 {
+            font-size: 14px;
+        }
+
+    .maa-list-label {
+        font-size: 9px;
+    }
+
+    .maa-table-wrap {
+        display: none;
+    }
+
+    .maa-mobile-list {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+    }
+
+    .maa-mobile-card {
+        padding: 14px;
+        border: 1px solid #e2e8f0;
+        border-radius: 10px;
+        background: #fff;
+    }
+
+    .maa-mobile-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+    }
+
+        .maa-mobile-card-top > strong {
+            color: #1e293b;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+    .maa-mobile-card > p {
+        margin: 10px 0;
+        color: #64748b;
+        font-size: 11px;
+        overflow-wrap: anywhere;
+    }
+
+    .maa-mobile-actions {
+        display: flex;
+        gap: 8px;
+        margin-top: 13px;
+        padding-top: 11px;
+        border-top: 1px solid #edf1f7;
+    }
+
+        .maa-mobile-actions button {
+            flex: 1;
+            height: 37px;
+        }
+
+    .maa-modal {
+        padding: 17px;
+    }
+
+    .maa-detail-row {
+        align-items: flex-start;
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .maa-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .maa-heading h1 {
+        font-size: 18px;
+    }
+
+    .maa-list-label {
+        display: none;
+    }
+}

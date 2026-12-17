@@ -1,0 +1,120 @@
+﻿
+@media (max-width: 767.98px) {
+    .contact-page {
+        padding-bottom: 25px;
+    }
+
+    .contact-hero {
+        min-height: auto;
+        padding: 25px 20px;
+        border-radius: 14px;
+    }
+
+    .contact-hero-content {
+        max-width: 100%;
+    }
+
+    .contact-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .contact-hero h1 {
+        margin: 10px 0;
+        font-size: 27px;
+        line-height: 1.25;
+    }
+
+    .contact-hero p {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .contact-hero-icon {
+        display: none;
+    }
+
+    .contact-section {
+        margin-top: 25px;
+    }
+
+    .contact-section-heading {
+        margin-bottom: 13px;
+    }
+
+        .contact-section-heading h2 {
+            font-size: 18px;
+            line-height: 1.35;
+        }
+
+        .contact-section-heading p {
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+    .contact-card-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .contact-card {
+        min-height: auto;
+        padding: 16px;
+        border-radius: 11px;
+    }
+
+    .contact-card-icon {
+        width: 36px;
+        height: 36px;
+        margin-bottom: 10px;
+        font-size: 16px;
+    }
+
+    .contact-card h3 {
+        font-size: 13px;
+    }
+
+    .contact-card p {
+        font-size: 11px;
+        line-height: 1.65;
+    }
+
+    .contact-support-panel {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 11px;
+        margin-top: 13px;
+        padding: 16px;
+        border-radius: 11px;
+    }
+
+    .contact-support-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 17px;
+    }
+
+    .contact-support-content h2 {
+        font-size: 13px;
+    }
+
+    .contact-support-content p {
+        font-size: 11px;
+        line-height: 1.65;
+    }
+
+    .contact-help-button {
+        width: 100%;
+        min-height: 41px;
+        margin: 3px 0 0;
+        font-size: 10px;
+    }
+
+    .contact-back {
+        margin-top: 17px;
+    }
+
+        .contact-back a {
+            font-size: 11px;
+        }
+}

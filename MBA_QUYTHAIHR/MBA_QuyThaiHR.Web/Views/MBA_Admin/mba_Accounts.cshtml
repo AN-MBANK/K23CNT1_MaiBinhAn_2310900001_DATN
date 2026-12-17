@@ -1,0 +1,398 @@
+﻿@{
+    ViewData["Title"] = "Quản lý tài khoản";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/desktopcss/mba_admin-accounts.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/mbcss/mba_admin-accounts_mobile.css"
+          asp-append-version="true" />
+}
+
+<div class="maa-page">
+
+    <div class="maa-heading">
+        <div>
+            <span class="maa-eyebrow">ACCOUNT MANAGEMENT</span>
+            <h1>Quản lý tài khoản</h1>
+            <p>Quản lý tài khoản đăng nhập và trạng thái truy cập hệ thống.</p>
+        </div>
+
+        <div class="maa-heading-actions">
+            <button type="button" class="maa-create-btn" id="maaCreateBtn">
+                <i class="bi bi-person-plus"></i>
+                Tạo tài khoản
+            </button>
+
+            <button type="button" class="maa-refresh-btn" id="maaRefreshBtn">
+                <i class="bi bi-arrow-clockwise"></i>
+                Làm mới
+            </button>
+        </div>
+    </div>
+
+    @Html.AntiForgeryToken()
+
+    <!-- THỐNG KÊ -->
+    <section class="maa-stats">
+
+        <article class="maa-stat-card">
+            <div class="maa-stat-icon blue">
+                <i class="bi bi-people"></i>
+            </div>
+            <span>Tổng tài khoản</span>
+            <strong id="maaTotal">—</strong>
+        </article>
+
+        <article class="maa-stat-card">
+            <div class="maa-stat-icon green">
+                <i class="bi bi-person-check"></i>
+            </div>
+            <span>Đang hoạt động</span>
+            <strong id="maaActive">—</strong>
+        </article>
+
+        <article class="maa-stat-card">
+            <div class="maa-stat-icon orange">
+                <i class="bi bi-person-lock"></i>
+            </div>
+            <span>Tài khoản bị khóa</span>
+            <strong id="maaLocked">—</strong>
+        </article>
+
+    </section>
+
+    <!-- BỘ LỌC -->
+    <section class="maa-filter-panel">
+
+        <div class="maa-filter-heading">
+            <i class="bi bi-funnel"></i>
+            <strong>Tìm kiếm và lọc tài khoản</strong>
+        </div>
+
+        <div class="maa-filter-grid">
+
+            <div class="maa-filter-field maa-search-field">
+                <label for="maaSearch">Tìm kiếm</label>
+                <div class="maa-search-box">
+                    <i class="bi bi-search"></i>
+                    <input type="text"
+                           id="maaSearch"
+                           placeholder="Username hoặc email..." />
+                </div>
+            </div>
+
+            <div class="maa-filter-field">
+                <label for="maaRoleFilter">Vai trò</label>
+                <select id="maaRoleFilter">
+                    <option value="">Tất cả vai trò</option>
+                    <option value="Admin">Admin</option>
+                    <option value="HR">HR</option>
+                    <option value="Accountant">Accountant</option>
+                    <option value="Employee">Employee</option>
+                </select>
+            </div>
+
+            <div class="maa-filter-field">
+                <label for="maaStatusFilter">Trạng thái</label>
+                <select id="maaStatusFilter">
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="active">Đang hoạt động</option>
+                    <option value="locked">Đang bị khóa</option>
+                </select>
+            </div>
+
+            <button type="button" class="maa-filter-reset" id="maaResetBtn">
+                <i class="bi bi-arrow-counterclockwise"></i>
+                Đặt lại
+            </button>
+
+        </div>
+    </section>
+
+    <!-- DANH SÁCH -->
+    <section class="maa-list-panel">
+
+        <div class="maa-list-heading">
+            <div>
+                <h2>Danh sách tài khoản</h2>
+                <p>
+                    Hiển thị
+                    <strong id="maaVisibleCount">0</strong>
+                    tài khoản
+                </p>
+            </div>
+
+            <span class="maa-list-label">
+                <i class="bi bi-shield-check"></i>
+                Identity Accounts
+            </span>
+        </div>
+
+        <div class="maa-table-wrap">
+            <table class="maa-table">
+
+                <thead>
+                    <tr>
+                        <th>TÀI KHOẢN</th>
+                        <th>EMAIL</th>
+                        <th>SỐ ĐIỆN THOẠI</th>
+                        <th>VAI TRÒ</th>
+                        <th>TRẠNG THÁI</th>
+                        <th>THAO TÁC</th>
+                    </tr>
+                </thead>
+
+                <tbody id="maaAccountBody">
+                    <tr>
+                        <td colspan="6">
+                            <div class="maa-empty">
+                                <i class="bi bi-hourglass-split"></i>
+                                Đang tải danh sách tài khoản...
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+        </div>
+
+        <div class="maa-mobile-list" id="maaMobileList"></div>
+
+    </section>
+
+</div>
+<!-- MODAL TẠO TÀI KHOẢN -->
+<div class="maa-modal-overlay" id="maaCreateModal">
+    <div class="maa-modal">
+
+        <div class="maa-modal-heading">
+            <div>
+                <span>NEW ACCOUNT</span>
+                <h2>Tạo tài khoản mới</h2>
+            </div>
+
+            <button type="button"
+                    class="maa-modal-close"
+                    id="maaCreateClose">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <form id="maaCreateForm">
+
+            <div class="maa-create-form">
+
+                <div class="maa-create-field">
+                    <label for="maaCreateUsername">
+                        Tên đăng nhập <span>*</span>
+                    </label>
+                    <input type="text"
+                           id="maaCreateUsername"
+                           name="userName"
+                           maxlength="50"
+                           placeholder="Nhập tên đăng nhập"
+                           required />
+                </div>
+
+                <div class="maa-create-field">
+                    <label for="maaCreateEmail">
+                        Email <span>*</span>
+                    </label>
+                    <input type="email"
+                           id="maaCreateEmail"
+                           name="email"
+                           maxlength="256"
+                           placeholder="example@email.com"
+                           required />
+                </div>
+
+                <div class="maa-create-field">
+                    <label for="maaCreatePhone">
+                        Số điện thoại
+                    </label>
+                    <input type="tel"
+                           id="maaCreatePhone"
+                           name="phoneNumber"
+                           maxlength="20"
+                           placeholder="Nhập số điện thoại" />
+                </div>
+
+                <div class="maa-create-field">
+                    <label for="maaCreateRole">
+                        Vai trò <span>*</span>
+                    </label>
+                    <select id="maaCreateRole"
+                            name="role"
+                            required>
+                        <option value="">-- Chọn vai trò --</option>
+                        <option value="HR">HR</option>
+                        <option value="Accountant">Accountant</option>
+                        <option value="Employee">Employee</option>
+                 
+                    </select>
+                </div>
+
+                <div class="maa-default-password">
+                    <i class="bi bi-shield-lock"></i>
+                    <div>
+                        <strong>Mật khẩu mặc định: 1</strong>
+                        <p>Nhân viên có thể đổi mật khẩu sau khi đăng nhập.</p>
+                    </div>
+                </div>
+
+                <div class="maa-create-error"
+                     id="maaCreateError"
+                     style="display:none;">
+                </div>
+
+            </div>
+
+            <div class="maa-modal-footer">
+                <button type="button"
+                        class="maa-secondary-btn"
+                        id="maaCreateCancel">
+                    Hủy
+                </button>
+
+                <button type="submit"
+                        class="maa-create-btn"
+                        id="maaCreateSubmit">
+                    <i class="bi bi-person-plus"></i>
+                    Tạo tài khoản
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+</div>
+<!-- MODAL CHỈNH SỬA TÀI KHOẢN -->
+<div class="maa-modal-overlay" id="maaEditModal">
+    <div class="maa-modal">
+
+        <div class="maa-modal-heading">
+            <div>
+                <span>EDIT ACCOUNT</span>
+                <h2>Chỉnh sửa tài khoản</h2>
+            </div>
+
+            <button type="button"
+                    class="maa-modal-close"
+                    id="maaEditClose">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <form id="maaEditForm">
+
+            <input type="hidden" id="maaEditUserId" />
+
+            <div class="maa-create-form">
+
+                <div class="maa-create-field">
+                    <label>Tên đăng nhập</label>
+                    <input type="text"
+                           id="maaEditUsername"
+                           readonly />
+                </div>
+
+                <div class="maa-create-field">
+                    <label for="maaEditEmail">
+                        Email <span>*</span>
+                    </label>
+                    <input type="email"
+                           id="maaEditEmail"
+                           maxlength="256"
+                           required />
+                </div>
+
+                <div class="maa-create-field">
+                    <label for="maaEditPhone">
+                        Số điện thoại
+                    </label>
+                    <input type="tel"
+                           id="maaEditPhone"
+                           maxlength="20"
+                           placeholder="Nhập số điện thoại" />
+                </div>
+
+                <div class="maa-create-field">
+                    <label for="maaEditRole">
+                        Vai trò <span>*</span>
+                    </label>
+                    <select id="maaEditRole" required>
+                        <option value="">-- Chọn vai trò --</option>
+                        <option value="HR">HR</option>
+                        <option value="Accountant">Accountant</option>
+                        <option value="Employee">Employee</option>
+                    </select>
+                </div>
+
+                <div class="maa-create-error"
+                     id="maaEditError"
+                     style="display:none;">
+                </div>
+
+            </div>
+
+            <div class="maa-modal-footer">
+
+                <button type="button"
+                        class="maa-secondary-btn"
+                        id="maaEditCancel">
+                    Hủy
+                </button>
+
+                <button type="submit"
+                        class="maa-create-btn"
+                        id="maaEditSubmit">
+                    <i class="bi bi-check-lg"></i>
+                    Lưu thay đổi
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+</div>
+<!-- MODAL CHI TIẾT -->
+<div class="maa-modal-overlay" id="maaDetailModal">
+    <div class="maa-modal">
+
+        <div class="maa-modal-heading">
+            <div>
+                <span>ACCOUNT INFORMATION</span>
+                <h2>Chi tiết tài khoản</h2>
+            </div>
+
+            <button type="button"
+                    class="maa-modal-close"
+                    data-close-modal>
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div class="maa-detail-content" id="maaDetailContent"></div>
+
+        <div class="maa-modal-footer">
+            <button type="button"
+                    class="maa-secondary-btn"
+                    data-close-modal>
+                Đóng
+            </button>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    
+    
+    <script src="~/js/mba_admin-accounts.js" data-endpoint-accounts-data="@Url.Action("AccountsData", "MBA_Admin")" data-endpoint-set-account-lock="@Url.Action("SetAccountLock", "MBA_Admin")" data-endpoint-create-account="@Url.Action("CreateAccount", "MBA_Admin")" data-endpoint-edit-account="@Url.Action("EditAccount", "MBA_Admin")" asp-append-version="true"></script>
+
+}

@@ -1,0 +1,205 @@
+﻿@{
+    ViewData["Title"] = "Lịch sử phê duyệt";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/desktopcss/mba_hr-approvals-history.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/mbcss/mba_hr-approvals-history_mobile.css"
+          asp-append-version="true" />
+}
+
+<div class="hrahp-page">
+
+    <!-- HEADER -->
+    <div class="hrahp-heading">
+        <div>
+            <span class="hrahp-eyebrow">HUMAN RESOURCES</span>
+            <h1>Lịch sử phê duyệt</h1>
+            <p>Tra cứu kết quả và quá trình xử lý các yêu cầu từ nhân viên.</p>
+        </div>
+
+        <button type="button" class="hrahp-export" id="hrahpExport">
+            <i class="bi bi-download"></i>
+            Xuất lịch sử
+        </button>
+    </div>
+
+    <!-- STATISTICS -->
+    <section class="hrahp-stats">
+
+        <article class="hrahp-stat">
+            <div class="hrahp-stat-icon blue">
+                <i class="bi bi-files"></i>
+            </div>
+            <div>
+                <span>Tổng yêu cầu đã xử lý</span>
+                <strong id="hrahpTotal">—</strong>
+                <small>Tất cả yêu cầu</small>
+            </div>
+        </article>
+
+        <article class="hrahp-stat">
+            <div class="hrahp-stat-icon green">
+                <i class="bi bi-check-circle"></i>
+            </div>
+            <div>
+                <span>Đã phê duyệt</span>
+                <strong id="hrahpApproved">—</strong>
+                <small>Yêu cầu được chấp thuận</small>
+            </div>
+        </article>
+
+        <article class="hrahp-stat">
+            <div class="hrahp-stat-icon red">
+                <i class="bi bi-x-circle"></i>
+            </div>
+            <div>
+                <span>Đã từ chối</span>
+                <strong id="hrahpRejected">—</strong>
+                <small>Yêu cầu không được chấp thuận</small>
+            </div>
+        </article>
+
+    </section>
+
+    <!-- FILTER PANEL -->
+    <section class="hrahp-panel">
+
+        <div class="hrahp-panel-heading">
+            <div>
+                <h2>Bộ lọc lịch sử</h2>
+                <p>Tìm kiếm yêu cầu theo nhân viên, loại yêu cầu và thời gian xử lý.</p>
+            </div>
+
+            <span class="hrahp-panel-icon">
+                <i class="bi bi-funnel"></i>
+            </span>
+        </div>
+
+        <div class="hrahp-filters">
+
+            <div class="hrahp-filter hrahp-search">
+                <label for="hrahpSearch">Tìm kiếm</label>
+                <div>
+                    <i class="bi bi-search"></i>
+                    <input type="text"
+                           id="hrahpSearch"
+                           placeholder="Tên hoặc mã nhân viên..." />
+                </div>
+            </div>
+
+            <div class="hrahp-filter">
+                <label for="hrahpType">Loại yêu cầu</label>
+                <select id="hrahpType">
+                    <option value="">Tất cả yêu cầu</option>
+                    <option value="leave">Nghỉ phép</option>
+                    <option value="attendance">Điều chỉnh chấm công</option>
+                </select>
+            </div>
+
+            <div class="hrahp-filter">
+                <label for="hrahpStatus">Kết quả</label>
+                <select id="hrahpStatus">
+                    <option value="">Tất cả kết quả</option>
+                    <option value="approved">Đã phê duyệt</option>
+                    <option value="rejected">Đã từ chối</option>
+                </select>
+            </div>
+
+            <div class="hrahp-filter">
+                <label for="hrahpMonth">Tháng xử lý</label>
+                <input type="month" id="hrahpMonth" />
+            </div>
+
+            <button type="button"
+                    class="hrahp-filter-button"
+                    id="hrahpSearchButton">
+                <i class="bi bi-search"></i>
+                Tra cứu
+            </button>
+
+        </div>
+    </section>
+
+    <!-- HISTORY TABLE -->
+    <section class="hrahp-panel">
+
+        <div class="hrahp-panel-heading">
+            <div>
+                <h2>Danh sách lịch sử xử lý</h2>
+                <p>Chi tiết các yêu cầu đã có kết quả phê duyệt.</p>
+            </div>
+
+            <span class="hrahp-record-label">
+                <i class="bi bi-clipboard-check"></i>
+                Approval History
+            </span>
+        </div>
+
+        <div class="hrahp-table-wrap">
+
+            <table class="hrahp-table">
+
+                <thead>
+                    <tr>
+                        <th>NHÂN VIÊN</th>
+                        <th>MÃ NHÂN VIÊN</th>
+                        <th>LOẠI YÊU CẦU</th>
+                        <th>NGÀY GỬI</th>
+                        <th>NGƯỜI XỬ LÝ</th>
+                        <th>NGÀY XỬ LÝ</th>
+                        <th>KẾT QUẢ</th>
+                        <th>CHI TIẾT</th>
+                    </tr>
+                </thead>
+
+                <tbody id="hrahpTableBody">
+                    <tr>
+                        <td colspan="8">
+                            <div class="hrahp-empty">
+                                <i class="bi bi-hourglass-split"></i>
+                                <strong>Đang tải lịch sử phê duyệt...</strong>
+                                <span>Vui lòng chờ trong giây lát.</span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="hrahp-footer">
+            <span id="hrahpResultCount">Đang tải dữ liệu...</span>
+
+            <div>
+                <span id="hrahpPageInfo">—</span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- NOTE -->
+    <section class="hrahp-note">
+        <i class="bi bi-info-circle"></i>
+
+        <div>
+            <strong>Thông tin lịch sử phê duyệt</strong>
+            <p>
+                Lịch sử xử lý giúp theo dõi kết quả yêu cầu,
+                người chịu trách nhiệm và thời điểm phê duyệt hoặc từ chối.
+            </p>
+        </div>
+    </section>
+
+</div>
+
+@section Scripts {
+
+    <script src="~/js/mba_hr-approvalhistory.js" asp-append-version="true" data-endpoint-approvalhistorydata="@Url.Action("ApprovalHistoryData", "MBA_HR")" data-endpoint-exportapprovalhistory="@Url.Action("ExportApprovalHistory", "MBA_HR")"></script>
+
+}

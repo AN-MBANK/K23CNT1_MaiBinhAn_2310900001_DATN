@@ -1,0 +1,359 @@
+﻿
+/* =========================================
+   MBA-QUYTHAIHR - HR APPROVAL HISTORY MOBILE
+   File: mba_hr-approvals-history_mobile.css
+========================================= */
+
+/* TABLET */
+@media (max-width: 850px) {
+
+    .hrahp-page {
+        width: 100%;
+        min-width: 0;
+        padding: 22px 18px;
+        gap: 18px;
+    }
+
+    .hrahp-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .hrahp-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .hrahp-search {
+        grid-column: 1 / -1;
+    }
+
+    .hrahp-filter-button {
+        width: 100%;
+    }
+
+    .hrahp-panel {
+        min-width: 0;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+
+    .hrahp-page {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 20px 14px;
+        gap: 15px;
+        overflow-x: clip;
+    }
+
+    /* PAGE HEADER */
+    .hrahp-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        margin-bottom: 2px;
+    }
+
+    .hrahp-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.3px;
+        margin-bottom: 7px;
+    }
+
+    .hrahp-heading h1 {
+        font-size: 23px;
+        line-height: 1.3;
+        margin-bottom: 7px;
+    }
+
+    .hrahp-heading p {
+        max-width: 340px;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .hrahp-export {
+        width: 100%;
+        min-height: 42px;
+        justify-content: center;
+        font-size: 11px;
+    }
+
+    /* STATISTICS */
+    .hrahp-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .hrahp-stat {
+        min-width: 0;
+        min-height: 112px;
+        padding: 12px;
+        gap: 9px;
+        align-items: flex-start;
+        flex-direction: column;
+        border-radius: 12px;
+    }
+
+    .hrahp-stat-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        font-size: 16px;
+    }
+
+    .hrahp-stat > div:last-child {
+        width: 100%;
+        min-width: 0;
+        gap: 4px;
+    }
+
+    .hrahp-stat span {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    .hrahp-stat strong {
+        font-size: 21px;
+        line-height: 1.25;
+    }
+
+    .hrahp-stat small {
+        font-size: 9px;
+        line-height: 1.4;
+        overflow-wrap: anywhere;
+    }
+
+    /* PANELS */
+    .hrahp-panel {
+        width: 100%;
+        min-width: 0;
+        padding: 15px 12px;
+        border-radius: 12px;
+    }
+
+    .hrahp-panel-heading {
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+        .hrahp-panel-heading h2 {
+            font-size: 14px;
+            line-height: 1.4;
+            margin-bottom: 5px;
+        }
+
+        .hrahp-panel-heading p {
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+    .hrahp-panel-icon,
+    .hrahp-record-label {
+        flex-shrink: 0;
+        padding: 8px;
+        border-radius: 8px;
+        font-size: 10px;
+    }
+
+    /* FILTERS */
+    .hrahp-filters {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .hrahp-filter {
+        width: 100%;
+        min-width: 0;
+        gap: 6px;
+    }
+
+        .hrahp-filter label {
+            font-size: 10px;
+        }
+
+        .hrahp-filter input,
+        .hrahp-filter select {
+            width: 100%;
+            min-width: 0;
+            height: 42px;
+            padding: 0 11px;
+            border-radius: 8px;
+            font-size: 11px;
+        }
+
+    .hrahp-search > div {
+        width: 100%;
+        min-width: 0;
+        height: 42px;
+        padding: 0 11px;
+    }
+
+    .hrahp-search input {
+        width: 100%;
+        min-width: 0;
+        height: 100%;
+        font-size: 11px;
+    }
+
+        .hrahp-search input::placeholder {
+            font-size: 10px;
+        }
+
+    .hrahp-filter-button {
+        width: 100%;
+        min-height: 42px;
+        font-size: 11px;
+    }
+
+    /* HISTORY TABLE */
+    .hrahp-table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        border-radius: 8px;
+    }
+
+    .hrahp-table {
+        width: 950px;
+        min-width: 950px;
+        table-layout: auto;
+    }
+
+        .hrahp-table th {
+            padding: 12px 10px;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .hrahp-table td {
+            padding: 12px 10px;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+    /* EMPTY STATE */
+    .hrahp-empty {
+        min-height: 180px;
+        padding: 20px 12px;
+        gap: 10px;
+        white-space: normal;
+        text-align: center;
+    }
+
+        .hrahp-empty i {
+            font-size: 28px;
+        }
+
+        .hrahp-empty strong {
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .hrahp-empty span {
+            max-width: 260px;
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+    /* TABLE FOOTER */
+    .hrahp-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 13px;
+        padding-top: 13px;
+    }
+
+        .hrahp-footer > span {
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .hrahp-footer > div {
+            width: 100%;
+            justify-content: flex-end;
+            gap: 9px;
+            font-size: 10px;
+        }
+
+        .hrahp-footer button {
+            width: 34px;
+            height: 34px;
+        }
+
+    /* INFORMATION NOTE */
+    .hrahp-note {
+        align-items: flex-start;
+        gap: 10px;
+        padding: 13px;
+        border-radius: 10px;
+    }
+
+        .hrahp-note > i {
+            flex-shrink: 0;
+            font-size: 16px;
+        }
+
+        .hrahp-note strong {
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .hrahp-note p {
+            font-size: 10px;
+            line-height: 1.6;
+        }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+
+    .hrahp-page {
+        padding: 16px 11px;
+        gap: 13px;
+    }
+
+    .hrahp-heading h1 {
+        font-size: 21px;
+    }
+
+    .hrahp-stat {
+        min-height: 106px;
+        padding: 10px;
+    }
+
+        .hrahp-stat strong {
+            font-size: 19px;
+        }
+
+        .hrahp-stat span {
+            font-size: 9px;
+        }
+
+    .hrahp-panel {
+        padding: 13px 10px;
+    }
+
+    .hrahp-panel-heading h2 {
+        font-size: 13px;
+    }
+
+    .hrahp-record-label {
+        font-size: 9px;
+        padding: 7px;
+    }
+
+    .hrahp-note {
+        padding: 11px;
+    }
+}

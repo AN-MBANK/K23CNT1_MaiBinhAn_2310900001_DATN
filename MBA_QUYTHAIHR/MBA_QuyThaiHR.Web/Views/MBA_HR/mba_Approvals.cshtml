@@ -1,0 +1,85 @@
+@{
+    ViewData["Title"] = "Phê duyệt yêu cầu";
+}
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/desktopcss/mba_hr-approvals.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/mbcss/mba_hr-approvals_mobile.css"
+          asp-append-version="true" />
+}
+
+<div class="hrap-page" id="hrapPage">
+    <div class="hrap-heading">
+        <div>
+            <span class="hrap-eyebrow">HUMAN RESOURCES</span>
+            <h1>Phê duyệt yêu cầu</h1>
+            <p>Tiếp nhận, theo dõi và xử lý các yêu cầu từ nhân viên.</p>
+        </div>
+        <button type="button" class="hrap-export-btn" id="hrapExport">
+            <i class="bi bi-download"></i> Xuất danh sách
+        </button>
+    </div>
+
+    <section class="hrap-stats">
+        <article class="hrap-stat-card"><div class="hrap-stat-icon orange"><i class="bi bi-hourglass-split"></i></div><div><span>Chờ phê duyệt</span><strong id="hrapPendingCount">0</strong><small>Yêu cầu đang chờ xử lý</small></div></article>
+        <article class="hrap-stat-card"><div class="hrap-stat-icon green"><i class="bi bi-check-circle"></i></div><div><span>Đã phê duyệt</span><strong id="hrapApprovedCount">0</strong><small>Yêu cầu được chấp thuận</small></div></article>
+        <article class="hrap-stat-card"><div class="hrap-stat-icon red"><i class="bi bi-x-circle"></i></div><div><span>Đã từ chối</span><strong id="hrapRejectedCount">0</strong><small>Yêu cầu không được chấp thuận</small></div></article>
+        <article class="hrap-stat-card"><div class="hrap-stat-icon blue"><i class="bi bi-files"></i></div><div><span>Tổng yêu cầu</span><strong id="hrapTotalCount">0</strong><small>Tất cả yêu cầu</small></div></article>
+    </section>
+
+    <section class="hrap-panel">
+        <div class="hrap-panel-heading">
+            <div><h2>Danh sách yêu cầu</h2><p>Quản lý các yêu cầu nghỉ phép và điều chỉnh chấm công.</p></div>
+            <span class="hrap-panel-label"><i class="bi bi-clipboard-check"></i> Approval Center</span>
+        </div>
+
+        <div class="hrap-tabs" role="tablist" aria-label="Lọc loại yêu cầu">
+            <button type="button" class="hrap-tab active" data-tab="all">Tất cả yêu cầu</button>
+            <button type="button" class="hrap-tab" data-tab="leave">Nghỉ phép</button>
+            <button type="button" class="hrap-tab" data-tab="attendance">Điều chỉnh chấm công</button>
+        </div>
+
+        <div class="hrap-filters">
+            <div class="hrap-filter-item"><label for="hrapSearch">Tìm kiếm</label><div class="hrap-search"><i class="bi bi-search"></i><input id="hrapSearch" type="text" placeholder="Tên hoặc mã nhân viên..." /></div></div>
+            <div class="hrap-filter-item"><label for="hrapType">Loại yêu cầu</label><select id="hrapType"><option value="">Tất cả loại yêu cầu</option><option value="leave">Nghỉ phép</option><option value="attendance">Điều chỉnh chấm công</option></select></div>
+            <div class="hrap-filter-item"><label for="hrapStatus">Trạng thái</label><select id="hrapStatus"><option value="">Tất cả trạng thái</option><option value="pending">Chờ phê duyệt</option><option value="approved">Đã phê duyệt</option><option value="rejected">Đã từ chối</option></select></div>
+            <div class="hrap-filter-item"><label for="hrapDate">Ngày gửi</label><input type="date" id="hrapDate" /></div>
+        </div>
+
+        <div class="hrap-table-wrap">
+            <table class="hrap-table">
+                <thead><tr><th>NHÂN VIÊN</th><th>MÃ NHÂN VIÊN</th><th>LOẠI YÊU CẦU</th><th>NỘI DUNG</th><th>NGÀY GỬI</th><th>TRẠNG THÁI</th><th>THAO TÁC</th></tr></thead>
+                <tbody id="hrapTableBody"></tbody>
+            </table>
+        </div>
+        <div class="hrap-table-footer"><span id="hrapResultCount">0 yêu cầu</span><div class="hrap-pagination"><button type="button" disabled>‹</button><span id="hrapPageCount">1 / 1</span><button type="button" disabled>›</button></div></div>
+    </section>
+
+    <section class="hrap-info"><div class="hrap-info-icon"><i class="bi bi-info-circle"></i></div><div><strong>Chế độ xem trước giao diện</strong><p>Các yêu cầu mẫu và thao tác phê duyệt chỉ lưu trong phiên trình duyệt hiện tại. Dữ liệu chưa được kết nối với hệ thống hoặc cơ sở dữ liệu.</p></div></section>
+</div>
+
+<div class="hrap-modal-backdrop" id="hrapModal" aria-hidden="true">
+    <section class="hrap-modal" role="dialog" aria-modal="true" aria-labelledby="hrapModalTitle">
+        <div class="hrap-modal-header"><div><span class="hrap-modal-eyebrow">APPROVAL CENTER</span><h2 id="hrapModalTitle">Chi tiết yêu cầu</h2></div><button type="button" class="hrap-modal-close" id="hrapModalClose" aria-label="Đóng"><i class="bi bi-x-lg"></i></button></div>
+        <div class="hrap-modal-body">
+            <div class="hrap-detail-grid">
+                <div class="hrap-detail-item"><span>Nhân viên</span><strong id="hrapDetailName">—</strong></div>
+                <div class="hrap-detail-item"><span>Mã nhân viên</span><strong id="hrapDetailCode">—</strong></div>
+                <div class="hrap-detail-item"><span>Loại yêu cầu</span><strong id="hrapDetailType">—</strong></div>
+                <div class="hrap-detail-item"><span>Ngày gửi</span><strong id="hrapDetailDate">—</strong></div>
+                <div class="hrap-detail-item hrap-detail-full"><span>Nội dung yêu cầu</span><strong id="hrapDetailContent">—</strong></div>
+                <div class="hrap-detail-item hrap-detail-full"><span>Ghi chú của nhân viên</span><strong id="hrapDetailNote">—</strong></div>
+                <div class="hrap-detail-item"><span>Trạng thái hiện tại</span><strong id="hrapDetailStatus">—</strong></div>
+            </div>
+            <div class="hrap-decision-note" id="hrapDecisionWrap"><label for="hrapDecisionNote">Ghi chú xử lý <small>(bắt buộc khi từ chối)</small></label><textarea id="hrapDecisionNote" rows="3" placeholder="Nhập lý do hoặc ghi chú xử lý..."></textarea><span class="hrap-validation" id="hrapValidation"></span></div>
+        </div>
+        <div class="hrap-modal-footer"><button type="button" class="hrap-btn hrap-btn-light" id="hrapCancel">Đóng</button><div class="hrap-decision-actions" id="hrapDecisionActions"><button type="button" class="hrap-btn hrap-btn-danger" id="hrapReject"><i class="bi bi-x-circle"></i> Từ chối</button><button type="button" class="hrap-btn hrap-btn-primary" id="hrapApprove"><i class="bi bi-check-circle"></i> Phê duyệt</button></div></div>
+    </section>
+</div>
+
+@section Scripts {
+<script src="~/js/mba_hr-approvals.js" asp-append-version="true" ></script>
+}

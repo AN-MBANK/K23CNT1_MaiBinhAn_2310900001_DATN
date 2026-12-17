@@ -1,0 +1,353 @@
+﻿
+/* =========================================
+   EMPLOYEE DASHBOARD - MOBILE
+   File: mba_employee_mobile.css
+   Desktop CSS is kept separate.
+========================================= */
+
+@media (max-width: 767.98px) {
+
+    /* PAGE */
+    .emp-dashboard {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 18px 14px 28px;
+        overflow-x: hidden;
+    }
+
+    /* HEADER */
+    .emp-page-header {
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .emp-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+        margin-bottom: 6px;
+    }
+
+    .emp-page-header h1 {
+        font-size: 21px;
+        line-height: 1.3;
+    }
+
+    .emp-page-header p {
+        font-size: 12px;
+        line-height: 1.5;
+        margin-top: 5px;
+        max-width: 240px;
+    }
+
+    .emp-header-right {
+        gap: 9px;
+        flex-shrink: 0;
+    }
+
+    .emp-date {
+        gap: 3px;
+    }
+
+    .emp-date-label {
+        font-size: 9px;
+    }
+
+    .emp-date strong {
+        font-size: 11px;
+    }
+
+    .emp-avatar {
+        width: 35px;
+        height: 35px;
+        font-size: 14px;
+    }
+
+    /* WELCOME BANNER */
+    .emp-welcome {
+        min-height: auto;
+        padding: 21px 18px;
+        border-radius: 14px;
+        margin-bottom: 18px;
+        gap: 10px;
+    }
+
+    .emp-welcome-content {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .emp-welcome-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .emp-welcome h2 {
+        font-size: 18px;
+        line-height: 1.35;
+        margin: 8px 0 7px;
+    }
+
+    .emp-welcome p {
+        font-size: 11px;
+        line-height: 1.55;
+    }
+
+    .emp-welcome-icon {
+        width: 55px;
+        height: 55px;
+        min-width: 55px;
+        border-radius: 15px;
+        font-size: 26px;
+        margin-right: 0;
+    }
+
+    /* STATISTICS */
+    .emp-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+        margin-bottom: 18px;
+    }
+
+    .emp-stat-card {
+        min-width: 0;
+        min-height: 125px;
+        padding: 14px 13px;
+        border-radius: 12px;
+    }
+
+    .emp-stat-top {
+        align-items: flex-start;
+        gap: 7px;
+    }
+
+        .emp-stat-top > span {
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+    .emp-stat-icon {
+        width: 31px;
+        height: 31px;
+        min-width: 31px;
+        border-radius: 9px;
+        font-size: 14px;
+    }
+
+    .emp-stat-value {
+        font-size: 25px;
+        margin-top: 12px;
+    }
+
+    .emp-stat-note {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    /* MAIN CONTENT */
+    .emp-main-grid,
+    .emp-bottom-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        margin-bottom: 14px;
+    }
+
+    .emp-panel {
+        min-width: 0;
+        padding: 17px 15px;
+        border-radius: 13px;
+    }
+
+    .emp-panel-header {
+        margin-bottom: 17px;
+        gap: 10px;
+    }
+
+        .emp-panel-header h3 {
+            font-size: 15px;
+        }
+
+        .emp-panel-header p {
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+    .emp-panel-icon {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        border-radius: 9px;
+        font-size: 15px;
+    }
+
+    /* ATTENDANCE */
+    .emp-attendance-status {
+        padding: 12px;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+
+        .emp-attendance-status strong {
+            font-size: 12px;
+        }
+
+        .emp-attendance-status span {
+            font-size: 10px;
+            line-height: 1.4;
+        }
+
+    .emp-attendance-details {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .emp-attendance-item {
+        min-width: 0;
+        padding: 11px 8px;
+        border-radius: 9px;
+        gap: 7px;
+    }
+
+        .emp-attendance-item span {
+            font-size: 10px;
+            line-height: 1.35;
+        }
+
+        .emp-attendance-item strong {
+            font-size: 15px;
+        }
+
+    .emp-panel-footer {
+        margin-top: 14px;
+        padding-top: 12px;
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    /* PROFILE */
+    .emp-profile-placeholder {
+        padding: 3px 0 15px;
+        gap: 6px;
+    }
+
+    .emp-profile-avatar {
+        width: 56px;
+        height: 56px;
+        font-size: 25px;
+    }
+
+    .emp-profile-placeholder strong {
+        font-size: 13px;
+    }
+
+    .emp-profile-placeholder span {
+        font-size: 10px;
+        text-align: center;
+    }
+
+    .emp-profile-info div {
+        padding: 11px 2px;
+        gap: 10px;
+    }
+
+    .emp-profile-info span,
+    .emp-profile-info strong {
+        font-size: 11px;
+    }
+
+    .emp-profile-info strong {
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    /* EMPTY STATES */
+    .emp-empty-state {
+        min-height: 145px;
+        padding: 12px 5px;
+        gap: 7px;
+    }
+
+    .emp-empty-icon {
+        width: 43px;
+        height: 43px;
+        border-radius: 12px;
+        font-size: 19px;
+    }
+
+    .emp-empty-state strong {
+        font-size: 12px;
+    }
+
+    .emp-empty-state span {
+        max-width: 250px;
+        font-size: 10px;
+        line-height: 1.5;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+
+    .emp-dashboard {
+        padding-left: 11px;
+        padding-right: 11px;
+    }
+
+    .emp-page-header h1 {
+        font-size: 19px;
+    }
+
+    .emp-page-header p {
+        max-width: 190px;
+        font-size: 11px;
+    }
+
+    .emp-header-right {
+        gap: 7px;
+    }
+
+    .emp-date strong {
+        font-size: 10px;
+    }
+
+    .emp-avatar {
+        width: 31px;
+        height: 31px;
+    }
+
+    .emp-welcome {
+        padding: 18px 14px;
+    }
+
+        .emp-welcome h2 {
+            font-size: 16px;
+        }
+
+    .emp-welcome-icon {
+        width: 45px;
+        height: 45px;
+        min-width: 45px;
+        font-size: 22px;
+    }
+
+    .emp-stat-card {
+        padding: 12px 10px;
+    }
+
+    .emp-stat-top > span {
+        font-size: 10px;
+    }
+
+    .emp-attendance-details {
+        gap: 5px;
+    }
+
+    .emp-attendance-item {
+        padding: 10px 6px;
+    }
+
+        .emp-attendance-item span {
+            font-size: 9px;
+        }
+}

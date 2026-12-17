@@ -1,0 +1,113 @@
+﻿
+.maal-page {
+    gap: 16px;
+}
+
+.maal-heading {
+    align-items: flex-start;
+    flex-direction: column;
+}
+
+    .maal-heading h1 {
+        font-size: 22px;
+    }
+
+    .maal-heading > button {
+        width: 100%;
+    }
+
+.maal-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.maal-stat-card {
+    padding: 14px;
+}
+
+    .maal-stat-card strong {
+        font-size: 23px;
+    }
+
+    .maal-stat-card > i {
+        right: 12px;
+        top: 15px;
+        font-size: 19px;
+    }
+
+.maal-panel {
+    padding: 13px;
+}
+
+.maal-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+}
+
+.maal-search {
+    flex-basis: auto;
+    min-width: 0;
+    width: 100%;
+}
+
+.maal-toolbar select,
+.maal-toolbar input[type="date"] {
+    width: 100%;
+}
+
+.maal-table-wrap {
+    display: none;
+}
+
+.maal-mobile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.maal-mobile-card {
+    padding: 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.maal-mobile-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.maal-mobile-card p {
+    margin: 12px 0 7px;
+    color: #475569;
+    font-size: 13px;
+}
+
+.maal-mobile-card small {
+    display: block;
+    margin-bottom: 12px;
+    color: #64748b;
+}
+
+.maal-mobile-card .maal-view-btn {
+    width: 100%;
+}
+
+.maal-footer {
+    flex-direction: column;
+}
+
+.maal-modal {
+    padding: 17px;
+}
+
+.maal-detail-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.maal-detail-full {
+    grid-column: auto;
+}

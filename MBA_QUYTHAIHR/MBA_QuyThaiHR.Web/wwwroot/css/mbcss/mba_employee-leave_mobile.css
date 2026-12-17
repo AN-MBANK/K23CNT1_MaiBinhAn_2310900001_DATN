@@ -1,0 +1,370 @@
+﻿
+/* ==========================================
+   EMPLOYEE LEAVE - MOBILE
+   File: mba_employee-leave_mobile.css
+   Desktop CSS remains separate.
+========================================== */
+
+@media (max-width: 767.98px) {
+
+    /* PAGE */
+    .eml-page {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 18px 14px 28px;
+        overflow-x: hidden;
+    }
+
+    /* HEADER */
+    .eml-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .eml-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+    }
+
+    .eml-header h1 {
+        font-size: 22px;
+        line-height: 1.3;
+        margin: 7px 0;
+    }
+
+    .eml-header p {
+        font-size: 11px;
+        line-height: 1.5;
+        max-width: 220px;
+    }
+
+    .eml-header-date {
+        flex-shrink: 0;
+        text-align: right;
+        padding-top: 16px;
+    }
+
+        .eml-header-date span {
+            display: block;
+            font-size: 9px;
+        }
+
+        .eml-header-date strong {
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+    /* PANELS */
+    .eml-panel {
+        width: 100%;
+        min-width: 0;
+        padding: 17px 14px;
+        border-radius: 14px;
+        margin-bottom: 15px;
+    }
+
+    .eml-panel-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+        .eml-panel-heading h2 {
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .eml-panel-heading p {
+            font-size: 11px;
+            line-height: 1.5;
+            max-width: 230px;
+        }
+
+    .eml-heading-icon {
+        width: 35px;
+        height: 35px;
+        min-width: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+    }
+
+    /* LEAVE BALANCE */
+    .eml-balance-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+        width: 100%;
+    }
+
+    .eml-balance-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 0;
+        min-height: 145px;
+        padding: 13px 11px;
+        border-radius: 11px;
+        gap: 8px;
+    }
+
+    .eml-balance-icon {
+        width: 33px;
+        height: 33px;
+        min-width: 33px;
+        border-radius: 9px;
+        font-size: 14px;
+    }
+
+    .eml-balance-card > span {
+        font-size: 11px;
+        line-height: 1.4;
+        overflow-wrap: break-word;
+    }
+
+    .eml-balance-card > strong {
+        font-size: 23px;
+        line-height: 1.2;
+    }
+
+    .eml-balance-card > small {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    /* REQUEST FORM */
+    .eml-request-form {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .eml-form-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+        width: 100%;
+    }
+
+    .eml-field {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .eml-field-full {
+        grid-column: auto;
+    }
+
+    .eml-field label {
+        display: block;
+        font-size: 11px;
+        margin-bottom: 7px;
+    }
+
+    .eml-field input,
+    .eml-field select,
+    .eml-field textarea {
+        width: 100%;
+        min-width: 0;
+        min-height: 43px;
+        font-size: 12px;
+        box-sizing: border-box;
+    }
+
+    .eml-field textarea {
+        min-height: 105px;
+        resize: vertical;
+        padding: 11px;
+    }
+
+    .eml-form-footer {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 13px;
+        margin-top: 17px;
+    }
+
+        .eml-form-footer > span {
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+        .eml-form-footer button {
+            width: 100%;
+            min-height: 43px;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+    /* REQUEST FILTERS */
+    .eml-filters {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        width: 100%;
+        margin-bottom: 16px;
+    }
+
+        .eml-filters .eml-field {
+            width: 100%;
+        }
+
+            .eml-filters .eml-field select {
+                width: 100%;
+                min-height: 42px;
+            }
+
+    .eml-search-button {
+        width: 100%;
+        min-height: 42px;
+        justify-content: center;
+        font-size: 12px;
+    }
+
+    /* HISTORY TABLE */
+    .eml-table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 9px;
+    }
+
+    .eml-table {
+        width: 100%;
+        min-width: 780px;
+    }
+
+        .eml-table th,
+        .eml-table td {
+            padding: 11px 10px;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+    .eml-empty {
+        min-width: 260px;
+        padding: 25px 12px;
+        white-space: normal;
+    }
+
+    .eml-empty-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 19px;
+    }
+
+    .eml-empty strong {
+        font-size: 12px;
+    }
+
+    .eml-empty span {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    /* PAGINATION */
+    .eml-pagination {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding-top: 13px;
+    }
+
+        .eml-pagination > span {
+            font-size: 10px;
+        }
+
+        .eml-pagination > div {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .eml-pagination button {
+            min-width: 34px;
+            min-height: 34px;
+        }
+
+    /* INFORMATION */
+    .eml-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 13px;
+        border-radius: 11px;
+        margin-top: 5px;
+    }
+
+        .eml-note > i {
+            flex-shrink: 0;
+            font-size: 16px;
+        }
+
+        .eml-note strong {
+            font-size: 11px;
+        }
+
+        .eml-note p {
+            font-size: 10px;
+            line-height: 1.6;
+            margin-top: 5px;
+        }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+
+    .eml-page {
+        padding-left: 11px;
+        padding-right: 11px;
+    }
+
+    .eml-header h1 {
+        font-size: 20px;
+    }
+
+    .eml-header p {
+        max-width: 180px;
+        font-size: 10px;
+    }
+
+    .eml-header-date strong {
+        font-size: 10px;
+    }
+
+    .eml-panel {
+        padding: 14px 11px;
+    }
+
+    .eml-balance-grid {
+        gap: 8px;
+    }
+
+    .eml-balance-card {
+        min-height: 140px;
+        padding: 11px 9px;
+    }
+
+        .eml-balance-card > span {
+            font-size: 10px;
+        }
+
+        .eml-balance-card > small {
+            font-size: 9px;
+        }
+
+    .eml-panel-heading h2 {
+        font-size: 14px;
+    }
+}

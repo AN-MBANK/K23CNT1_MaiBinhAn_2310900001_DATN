@@ -1,0 +1,144 @@
+﻿/* =========================================
+   MBA ABOUT - MOBILE
+========================================= */
+
+@media (max-width: 767.98px) {
+
+    .mba-about-page {
+        padding-bottom: 25px;
+    }
+
+    /* HERO */
+    .mba-about-hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+        gap: 20px;
+        padding: 25px 20px;
+        border-radius: 14px;
+    }
+
+    .mba-about-kicker,
+    .mba-about-label {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .mba-about-hero h1 {
+        margin: 10px 0;
+        font-size: 28px;
+        line-height: 1.25;
+    }
+
+    .mba-about-hero p {
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+    .mba-about-actions {
+        gap: 8px;
+        margin-top: 17px;
+    }
+
+    .mba-about-btn {
+        min-height: 39px;
+        padding: 0 11px;
+        font-size: 10px;
+    }
+
+    .mba-about-mark {
+        justify-self: start;
+        width: 75px;
+        height: 75px;
+        border-radius: 19px;
+        font-size: 34px;
+    }
+
+    /* CONTENT SECTIONS */
+    .mba-about-section {
+        margin-top: 25px;
+    }
+
+        .mba-about-section h2 {
+            margin: 7px 0;
+            font-size: 18px;
+            line-height: 1.35;
+        }
+
+        .mba-about-section > p {
+            margin-bottom: 13px;
+            font-size: 11px;
+            line-height: 1.7;
+        }
+
+    /* OVERVIEW CARDS */
+    .mba-about-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .mba-about-card {
+        padding: 16px;
+        border-radius: 11px;
+    }
+
+    .mba-about-card-icon {
+        width: 36px;
+        height: 36px;
+        margin-bottom: 10px;
+        font-size: 16px;
+    }
+
+    .mba-about-card h3 {
+        font-size: 13px;
+    }
+
+    .mba-about-card p {
+        font-size: 11px;
+        line-height: 1.65;
+    }
+
+    /* TECHNOLOGY */
+    .mba-about-tech {
+        gap: 7px;
+        margin-top: 13px;
+    }
+
+        .mba-about-tech span {
+            min-height: 30px;
+            padding: 0 9px;
+            font-size: 10px;
+        }
+
+    /* INFORMATION NOTE */
+    .mba-about-note {
+        gap: 8px;
+        margin-top: 13px;
+        padding: 11px;
+        font-size: 10px;
+        line-height: 1.6;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+
+    .mba-about-hero {
+        padding: 22px 16px;
+    }
+
+        .mba-about-hero h1 {
+            font-size: 25px;
+        }
+
+    .mba-about-actions {
+        flex-direction: column;
+    }
+
+    .mba-about-btn {
+        width: 100%;
+    }
+
+    .mba-about-card {
+        padding: 14px;
+    }
+}

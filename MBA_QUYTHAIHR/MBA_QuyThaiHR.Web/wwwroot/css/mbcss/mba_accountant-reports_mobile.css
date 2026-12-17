@@ -1,0 +1,403 @@
+﻿
+/* =========================================
+   MBA-QuThaiHR
+   ACCOUNTANT - PAYROLL REPORT MOBILE
+   File: mba_accountant-reports_mobile.css
+========================================= */
+
+/* TABLET */
+@media (max-width: 850px) {
+
+    .acp-page {
+        width: 100%;
+        min-width: 0;
+        padding: 22px;
+    }
+
+    .acp-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .acp-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .acp-report-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .acp-table-wrap {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+
+    /* =====================================
+       PAGE
+    ===================================== */
+
+    .acp-page {
+        width: 100%;
+        min-width: 0;
+        padding: 14px;
+        gap: 15px;
+    }
+
+    /* =====================================
+       HEADER
+    ===================================== */
+
+    .acp-heading {
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 2px;
+    }
+
+    .acp-eyebrow {
+        margin-bottom: 6px;
+        font-size: 9px;
+        letter-spacing: 1.1px;
+    }
+
+    .acp-heading h1 {
+        font-size: 21px;
+        line-height: 1.35;
+    }
+
+    .acp-heading p {
+        max-width: 235px;
+        margin-top: 6px;
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    .acp-primary-btn {
+        min-height: 38px;
+        flex-shrink: 0;
+        gap: 6px;
+        padding: 0 10px;
+        border-radius: 8px;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    /* =====================================
+       REPORT FILTER
+    ===================================== */
+
+    .acp-filter {
+        width: 100%;
+        min-width: 0;
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+    .acp-filter-title {
+        gap: 8px;
+        margin-bottom: 13px;
+        font-size: 11px;
+    }
+
+    .acp-filter-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: end;
+        gap: 12px 10px;
+    }
+
+        .acp-filter-grid > div {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            gap: 6px;
+        }
+
+        .acp-filter-grid label {
+            font-size: 9px;
+            line-height: 1.4;
+        }
+
+        .acp-filter-grid select {
+            width: 100%;
+            min-width: 0;
+            height: 38px;
+            padding: 0 8px;
+            font-size: 10px;
+            border-radius: 7px;
+        }
+
+    .acp-filter-btn {
+        width: 100%;
+        min-width: 0;
+        min-height: 38px;
+        padding: 0 8px;
+        gap: 6px;
+        font-size: 10px;
+        white-space: nowrap;
+    }
+
+    /* =====================================
+       STATISTICS
+    ===================================== */
+
+    .acp-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 0;
+    }
+
+    .acp-stat {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        min-width: 0;
+        min-height: 145px;
+        padding: 13px;
+        border-radius: 12px;
+    }
+
+    .acp-stat-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 7px;
+    }
+
+        .acp-stat-top span {
+            min-width: 0;
+            font-size: 10px;
+            line-height: 1.45;
+            overflow-wrap: anywhere;
+        }
+
+        .acp-stat-top i {
+            flex-shrink: 0;
+            font-size: 15px;
+        }
+
+    .acp-stat > strong {
+        margin-top: 14px;
+        font-size: 22px;
+        line-height: 1.2;
+    }
+
+    .acp-stat > small {
+        margin-top: 7px;
+        font-size: 9px;
+        line-height: 1.5;
+    }
+
+    /* =====================================
+       REPORT CHARTS
+    ===================================== */
+
+    .acp-report-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+        margin-bottom: 0;
+    }
+
+        .acp-report-grid > .acp-panel {
+            width: 100%;
+            min-width: 0;
+            min-height: 260px;
+            padding: 15px;
+            border-radius: 12px;
+        }
+
+        .acp-report-grid .acp-panel-heading {
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+            .acp-report-grid .acp-panel-heading h2 {
+                font-size: 13px;
+                line-height: 1.45;
+            }
+
+            .acp-report-grid .acp-panel-heading p {
+                font-size: 9px;
+                line-height: 1.5;
+            }
+
+    .acp-panel-icon {
+        flex-shrink: 0;
+        font-size: 20px;
+    }
+
+    .acp-chart-empty {
+        width: 100%;
+        min-width: 0;
+        min-height: 175px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 15px 10px;
+        text-align: center;
+    }
+
+        .acp-chart-empty > i {
+            font-size: 32px;
+        }
+
+        .acp-chart-empty strong {
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .acp-chart-empty span {
+            max-width: 230px;
+            font-size: 9px;
+            line-height: 1.6;
+        }
+
+    /* =====================================
+       DEPARTMENT REPORT TABLE
+    ===================================== */
+
+    .acp-page > .acp-panel {
+        width: 100%;
+        min-width: 0;
+        padding: 15px;
+        border-radius: 12px;
+    }
+
+        .acp-page > .acp-panel .acp-panel-heading {
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+            .acp-page > .acp-panel .acp-panel-heading h2 {
+                font-size: 13px;
+                line-height: 1.45;
+            }
+
+            .acp-page > .acp-panel .acp-panel-heading p {
+                font-size: 9px;
+                line-height: 1.55;
+            }
+
+    .acp-table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 8px;
+    }
+
+    .acp-table {
+        width: 100%;
+        min-width: 800px;
+        border-collapse: collapse;
+    }
+
+        .acp-table th {
+            padding: 12px 10px;
+            font-size: 9px;
+            white-space: nowrap;
+        }
+
+        .acp-table td {
+            padding: 0;
+        }
+
+    .acp-empty {
+        min-height: 170px;
+        padding: 18px 12px;
+        gap: 9px;
+        text-align: center;
+    }
+
+        .acp-empty > i {
+            font-size: 28px;
+        }
+
+        .acp-empty strong {
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .acp-empty span {
+            font-size: 9px;
+            line-height: 1.5;
+        }
+
+    /* =====================================
+       NOTE
+    ===================================== */
+
+    .acp-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 9px;
+        padding: 12px;
+        border-radius: 10px;
+        font-size: 9px;
+        line-height: 1.6;
+    }
+
+        .acp-note > i {
+            flex-shrink: 0;
+            margin-top: 1px;
+            font-size: 14px;
+        }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+
+    .acp-page {
+        padding: 11px;
+    }
+
+    .acp-heading h1 {
+        font-size: 19px;
+    }
+
+    .acp-heading p {
+        max-width: 195px;
+        font-size: 9px;
+    }
+
+    .acp-primary-btn {
+        padding: 0 8px;
+        font-size: 9px;
+    }
+
+    .acp-filter {
+        padding: 12px;
+    }
+
+    .acp-stat {
+        min-height: 135px;
+        padding: 11px;
+    }
+
+    .acp-stat-top span {
+        font-size: 9px;
+    }
+
+    .acp-stat > strong {
+        font-size: 20px;
+    }
+
+    .acp-report-grid > .acp-panel,
+    .acp-page > .acp-panel {
+        padding: 12px;
+    }
+}

@@ -1,0 +1,677 @@
+﻿
+/* =========================================
+   MBA-QUYTHAIHR - HR SHIFTS MOBILE
+   File: mba_hr-shifts_mobile.css
+   ========================================= */
+
+/* TABLET */
+@media (max-width: 850px) {
+    .hrs-page {
+        width: 100%;
+        min-width: 0;
+        padding: 22px 18px;
+        overflow-x: clip;
+    }
+
+    .hrs-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .hrs-filter-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .hrs-search {
+        min-width: 0;
+        width: 100%;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+
+    .hrs-page {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 20px 14px;
+        overflow-x: clip;
+    }
+
+    /* PAGE HEADING */
+    .hrs-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .hrs-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.3px;
+        margin-bottom: 7px;
+    }
+
+    .hrs-heading h1 {
+        font-size: 23px;
+        line-height: 1.3;
+    }
+
+    .hrs-heading p {
+        max-width: 340px;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .hrs-add-button {
+        width: 100%;
+        min-height: 43px;
+        justify-content: center;
+        font-size: 12px;
+        white-space: normal;
+    }
+
+    /* STATISTICS */
+    .hrs-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    .hrs-stat-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        width: 100%;
+        min-width: 0;
+        min-height: 125px;
+        padding: 13px;
+        border-radius: 12px;
+    }
+
+    .hrs-stat-icon {
+        width: 35px;
+        height: 35px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        font-size: 16px;
+    }
+
+    .hrs-stat-card > div:last-child {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .hrs-stat-card span {
+        display: block;
+        font-size: 10px;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+    }
+
+    .hrs-stat-card strong {
+        display: block;
+        margin: 4px 0;
+        font-size: 22px;
+        line-height: 1.3;
+        overflow-wrap: anywhere;
+    }
+
+    .hrs-stat-card small {
+        display: block;
+        font-size: 9px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    /* SHIFT PANEL */
+    .hrs-panel {
+        width: 100%;
+        min-width: 0;
+        padding: 15px 13px;
+        margin-bottom: 14px;
+        border-radius: 13px;
+    }
+
+    .hrs-panel-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+        .hrs-panel-heading > div {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .hrs-panel-heading h2 {
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .hrs-panel-heading p {
+            font-size: 10px;
+            line-height: 1.55;
+        }
+
+    .hrs-panel-label {
+        max-width: 105px;
+        min-width: 0;
+        flex-shrink: 0;
+        padding: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        font-size: 9px;
+        line-height: 1.4;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    /* SEARCH AND FILTER */
+    .hrs-filter-row {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        width: 100%;
+        margin-bottom: 14px;
+    }
+
+    .hrs-search {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-width: 0;
+        height: 42px;
+        padding: 0 11px;
+    }
+
+        .hrs-search input {
+            width: 100%;
+            min-width: 0;
+            font-size: 11px;
+        }
+
+            .hrs-search input::placeholder {
+                font-size: 10px;
+            }
+
+    .hrs-filter-row select {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        height: 42px;
+        font-size: 11px;
+    }
+
+    /* TABLE - INDEPENDENT HORIZONTAL SCROLL */
+    .hrs-table-wrap {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        border-radius: 9px;
+    }
+
+    .hrs-table {
+        width: 850px;
+        min-width: 850px;
+        table-layout: auto;
+    }
+
+        .hrs-table th {
+            padding: 12px 10px;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .hrs-table td {
+            padding: 12px 10px;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+    /* EMPTY STATE */
+    .hrs-empty {
+        min-height: 210px;
+        padding: 22px 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        white-space: normal;
+        text-align: center;
+    }
+
+        .hrs-empty > i {
+            font-size: 28px;
+            margin-bottom: 3px;
+        }
+
+        .hrs-empty strong {
+            font-size: 12px;
+            line-height: 1.5;
+            white-space: normal;
+        }
+
+        .hrs-empty span {
+            max-width: 260px;
+            font-size: 10px;
+            line-height: 1.6;
+            white-space: normal;
+        }
+
+    .hrs-empty-add {
+        max-width: 100%;
+        min-height: 40px;
+        margin-top: 8px;
+        padding: 0 15px;
+        font-size: 11px;
+    }
+
+    /* TABLE FOOTER */
+    .hrs-table-footer {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding-top: 13px;
+    }
+
+        .hrs-table-footer > span {
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .hrs-table-footer > div {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 9px;
+        }
+
+        .hrs-table-footer button {
+            min-width: 36px;
+            min-height: 36px;
+            border-radius: 9px;
+            font-size: 12px;
+        }
+
+        .hrs-table-footer > div > span {
+            font-size: 11px;
+        }
+
+    /* INFORMATION */
+    .hrs-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        width: 100%;
+        min-width: 0;
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+        .hrs-note > i {
+            flex-shrink: 0;
+            font-size: 17px;
+            margin-top: 2px;
+        }
+
+        .hrs-note strong {
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .hrs-note p {
+            font-size: 10px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+
+
+    /* =========================================
+   ADD / EDIT MODAL - MOBILE FIX
+========================================= */
+
+    /* Modal mặc định phải đóng */
+    .hrs-modal-backdrop {
+        display: none;
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        align-items: center;
+        justify-content: center;
+        padding: 12px;
+        background: rgba(15, 23, 42, .60);
+        backdrop-filter: blur(3px);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+        /* Chỉ hiển thị khi JavaScript thêm class show */
+        .hrs-modal-backdrop.show {
+            display: flex;
+        }
+
+    body.hrs-modal-open {
+        overflow: hidden;
+    }
+
+    /* Modal container */
+    .hrs-modal {
+        display: block;
+        position: relative;
+        width: 100%;
+        max-width: 480px;
+        max-height: calc(100dvh - 24px);
+        margin: auto;
+        padding: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        border: 1px solid #e8edf5;
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 20px 55px rgba(15, 23, 42, .25);
+    }
+
+    /* Modal header */
+    .hrs-modal-head {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 17px 16px;
+        margin: 0;
+        background: #fff;
+        border-bottom: 1px solid #eef2f7;
+    }
+
+        .hrs-modal-head > div {
+            flex: 1;
+            min-width: 0;
+        }
+
+    .hrs-modal-eyebrow {
+        display: block;
+        margin-bottom: 5px;
+        color: #2563eb;
+        font-size: 9px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+    }
+
+    .hrs-modal-head h2 {
+        margin: 0 0 6px;
+        color: #172554;
+        font-size: 17px;
+        line-height: 1.4;
+        font-weight: 750;
+    }
+
+    .hrs-modal-head p {
+        margin: 0;
+        color: #64748b;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .hrs-modal-close {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        width: 35px;
+        height: 35px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        background: #fff;
+        color: #64748b;
+        font-size: 22px;
+        cursor: pointer;
+    }
+
+    /* Form */
+    .hrs-modal form {
+        display: block;
+        width: 100%;
+        padding: 16px;
+        margin: 0;
+    }
+
+    .hrs-form-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+    }
+
+    .hrs-field {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        width: 100%;
+        min-width: 0;
+        color: #475569;
+        font-size: 11px;
+        font-weight: 650;
+    }
+
+        .hrs-field > span {
+            display: block;
+            margin: 0;
+            line-height: 1.5;
+        }
+
+            .hrs-field > span b {
+                color: #dc2626;
+            }
+
+        .hrs-field input,
+        .hrs-field select {
+            display: block;
+            width: 100%;
+            min-width: 0;
+            height: 44px;
+            padding: 0 12px;
+            border: 1px solid #dbe3ee;
+            border-radius: 9px;
+            outline: none;
+            background: #fff;
+            color: #334155;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 400;
+        }
+
+            .hrs-field input:focus,
+            .hrs-field select:focus {
+                border-color: #60a5fa;
+                box-shadow: 0 0 0 3px rgba(37, 99, 235, .09);
+            }
+
+    /* Duration preview */
+    .hrs-duration-preview {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 7px;
+        margin-top: 16px;
+        padding: 12px;
+        border: 1px solid #dbeafe;
+        border-radius: 9px;
+        background: #f8fbff;
+        color: #64748b;
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+        .hrs-duration-preview i {
+            color: #2563eb;
+            font-size: 15px;
+        }
+
+        .hrs-duration-preview strong {
+            color: #1d4ed8;
+            font-size: 12px;
+        }
+
+        .hrs-duration-preview small {
+            color: #94a3b8;
+            font-size: 9px;
+        }
+
+    .hrs-form-error {
+        min-height: 18px;
+        margin-top: 10px;
+        color: #dc2626;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    /* Footer */
+    .hrs-modal-footer {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-top: 8px;
+        padding-top: 14px;
+        border-top: 1px solid #eef2f7;
+    }
+
+        .hrs-modal-footer > span {
+            color: #94a3b8;
+            font-size: 10px;
+        }
+
+        .hrs-modal-footer > div {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px;
+            width: 100%;
+        }
+
+    .hrs-btn-secondary,
+    .hrs-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-width: 0;
+        min-height: 43px;
+        padding: 8px;
+        border-radius: 9px;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .hrs-btn-secondary {
+        border: 1px solid #dbe3ee;
+        background: #fff;
+        color: #475569;
+    }
+
+    .hrs-btn-primary {
+        border: 1px solid #2563eb;
+        background: #2563eb;
+        color: #fff;
+    }
+
+    @media (max-width: 380px) {
+        .hrs-modal-backdrop {
+            padding: 8px;
+        }
+
+        .hrs-modal {
+            max-height: calc(100dvh - 16px);
+        }
+
+        .hrs-modal-head {
+            padding: 14px;
+        }
+
+        .hrs-modal form {
+            padding: 13px;
+        }
+    }
+
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+
+    .hrs-page {
+        padding: 16px 11px;
+    }
+
+    .hrs-heading h1 {
+        font-size: 21px;
+    }
+
+    .hrs-stat-card {
+        min-height: 115px;
+        padding: 10px;
+    }
+
+        .hrs-stat-card span {
+            font-size: 9px;
+        }
+
+        .hrs-stat-card strong {
+            font-size: 20px;
+        }
+
+        .hrs-stat-card small {
+            font-size: 8px;
+        }
+
+    .hrs-panel {
+        padding: 13px 10px;
+    }
+
+    .hrs-panel-heading h2 {
+        font-size: 14px;
+    }
+
+    .hrs-panel-label {
+        max-width: 90px;
+        font-size: 8px;
+    }
+
+    .hrs-empty {
+        min-height: 190px;
+        padding: 18px 10px;
+    }
+
+    .hrs-modal-head {
+        padding: 13px;
+    }
+
+    .hrs-modal form {
+        padding: 12px;
+    }
+}

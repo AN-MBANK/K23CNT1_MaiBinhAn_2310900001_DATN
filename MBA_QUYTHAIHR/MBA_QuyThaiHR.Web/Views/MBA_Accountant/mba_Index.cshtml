@@ -1,0 +1,258 @@
+﻿@{
+    ViewData["Title"] = "Tổng quan kế toán";
+    var today = DateTime.Now;
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/desktopcss/mba_accountant.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/mbcss/mba_accountant_mobile.css"
+          asp-append-version="true" />
+}
+
+<div class="accountant-dashboard" data-dashboard-url="@Url.Action("DashboardData", "MBA_Accountant")">
+
+    <!-- HEADER -->
+    <div class="acc-page-header">
+        <div>
+            <span class="acc-subtitle">ACCOUNTING MANAGEMENT</span>
+            <h1>Tổng quan kế toán</h1>
+            <p>Quản lý tiền lương, thanh toán và chi phí nhân sự.</p>
+        </div>
+
+        <div class="acc-header-right">
+            <div class="acc-date">
+                <span>Hôm nay</span>
+                <strong>@today.ToString("dd/MM/yyyy")</strong>
+            </div>
+
+            <div class="acc-user">
+                <div class="acc-avatar">AC</div>
+                <div>
+                    <strong>@(User.Identity?.Name ?? "Kế toán")</strong>
+                    <span>Phòng kế toán</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- OVERVIEW -->
+    <div class="acc-section-heading">
+        <div>
+            <h2>Tổng quan tài chính</h2>
+            <p>Các chỉ số quản lý tiền lương</p>
+        </div>
+    </div>
+
+    <div class="acc-stat-grid">
+
+        <div class="acc-stat-card">
+            <div class="acc-stat-icon acc-blue">💰</div>
+            <div class="acc-stat-content">
+                <span>Tổng quỹ lương</span>
+                <strong id="accTotalGrossSalary">—</strong>
+                <small>Giá trị theo kỳ lương</small>
+            </div>
+        </div>
+
+        <div class="acc-stat-card">
+            <div class="acc-stat-icon acc-green">✓</div>
+            <div class="acc-stat-content">
+                <span>Đã thanh toán</span>
+                <strong id="accPaidAmount">—</strong>
+                <small>Tổng tiền đã chi trả</small>
+            </div>
+        </div>
+
+        <div class="acc-stat-card">
+            <div class="acc-stat-icon acc-orange">⌛</div>
+            <div class="acc-stat-content">
+                <span>Chờ thanh toán</span>
+                <strong id="accPendingAmount">—</strong>
+                <small>Khoản lương chưa chi trả</small>
+            </div>
+        </div>
+
+        <div class="acc-stat-card">
+            <div class="acc-stat-icon acc-purple">📄</div>
+            <div class="acc-stat-content">
+                <span>Bảng lương</span>
+                <strong id="accPayrollCount">—</strong>
+                <small>Số bảng lương trong hệ thống</small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="acc-main-grid">
+
+        <!-- PAYROLL STATUS -->
+        <section class="acc-panel">
+            <div class="acc-panel-header">
+                <div>
+                    <h2>Tình hình bảng lương</h2>
+                    <p>Theo dõi trạng thái xử lý bảng lương</p>
+                </div>
+                <span class="acc-panel-icon">📊</span>
+            </div>
+
+            <div class="acc-payroll-overview">
+
+                <div class="acc-payroll-item">
+                    <div class="acc-payroll-dot acc-dot-gray"></div>
+                    <span>Chưa xử lý</span>
+                    <strong id="accUnprocessedCount">—</strong>
+                </div>
+
+                <div class="acc-payroll-item">
+                    <div class="acc-payroll-dot acc-dot-orange"></div>
+                    <span>Đang xử lý</span>
+                    <strong id="accProcessingCount">—</strong>
+                </div>
+
+                <div class="acc-payroll-item">
+                    <div class="acc-payroll-dot acc-dot-green"></div>
+                    <span>Đã hoàn thành</span>
+                    <strong id="accCompletedCount">—</strong>
+                </div>
+
+            </div>
+
+            <div class="acc-chart-area" id="accPayrollChart">
+
+                <div class="acc-chart-row">
+                    <span>Chưa xử lý</span>
+                    <div class="acc-chart-track">
+                        <div class="acc-chart-bar acc-bar-gray"
+                             id="accChartUnprocessed"></div>
+                    </div>
+                    <strong id="accChartUnprocessedValue">0</strong>
+                </div>
+
+                <div class="acc-chart-row">
+                    <span>Đang xử lý</span>
+                    <div class="acc-chart-track">
+                        <div class="acc-chart-bar acc-bar-orange"
+                             id="accChartProcessing"></div>
+                    </div>
+                    <strong id="accChartProcessingValue">0</strong>
+                </div>
+
+                <div class="acc-chart-row">
+                    <span>Đã hoàn thành</span>
+                    <div class="acc-chart-track">
+                        <div class="acc-chart-bar acc-bar-green"
+                             id="accChartCompleted"></div>
+                    </div>
+                    <strong id="accChartCompletedValue">0</strong>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PAYMENT OVERVIEW -->
+        <section class="acc-panel">
+            <div class="acc-panel-header">
+                <div>
+                    <h2>Thông tin thanh toán</h2>
+                    <p>Tổng quan tình trạng chi trả</p>
+                </div>
+                <span class="acc-panel-icon">💳</span>
+            </div>
+
+            <div class="acc-payment-list">
+
+                <div class="acc-payment-item">
+                    <div class="acc-payment-icon acc-payment-green">✓</div>
+                    <div class="acc-payment-info">
+                        <strong>Đã thanh toán</strong>
+                        <span>Các khoản đã chi trả</span>
+                    </div>
+                    <strong class="acc-payment-value" id="accPaidTransactionAmount">—</strong>
+                </div>
+
+                <div class="acc-payment-item">
+                    <div class="acc-payment-icon acc-payment-orange">⌛</div>
+                    <div class="acc-payment-info">
+                        <strong>Chờ thanh toán</strong>
+                        <span>Các khoản chưa hoàn tất</span>
+                    </div>
+                    <strong class="acc-payment-value" id="accPendingTransactionAmount">—</strong>
+                </div>
+
+                <div class="acc-payment-item">
+                    <div class="acc-payment-icon acc-payment-blue">📋</div>
+                    <div class="acc-payment-info">
+                        <strong>Tổng giao dịch</strong>
+                        <span>Giao dịch trong hệ thống</span>
+                    </div>
+                    <strong class="acc-payment-value" id="accTransactionCount">—</strong>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <!-- BOTTOM CONTENT -->
+    <div class="acc-bottom-grid">
+
+        <section class="acc-panel">
+            <div class="acc-panel-header">
+                <div>
+                    <h2>Bảng lương gần đây</h2>
+                    <p>Danh sách bảng lương mới nhất</p>
+                </div>
+            </div>
+
+            <div class="acc-table-wrapper">
+                <table class="acc-table">
+                    <thead>
+                        <tr>
+                            <th>Kỳ lương</th>
+                            <th>Số nhân viên</th>
+                            <th>Tổng tiền</th>
+                            <th>Trạng thái</th>
+                        </tr>
+                    </thead>
+                    <tbody id="accRecentPayrollBody">
+                        <tr>
+                            <td colspan="4">
+                                <div class="acc-table-empty">
+                                    <span>📄</span>
+                                    <strong>Đang tải dữ liệu...</strong>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section class="acc-panel">
+            <div class="acc-panel-header">
+                <div>
+                    <h2>Hoạt động kế toán</h2>
+                    <p>Các hoạt động gần đây</p>
+                </div>
+            </div>
+
+            <div class="acc-activity-list" id="accRecentActivities">
+                <div class="acc-empty-state">
+                    <strong>Đang tải hoạt động...</strong>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+    <script src="~/js/mba_accountant-dashboard.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["Title"] = "Giới thiệu MBA-QuyThaiHR";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/desktopcss/mba_about.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/mbcss/mba_about_mobile.css" asp-append-version="true" />
+}
+
+<div class="mba-about-page">
+    <section class="mba-about-hero">
+        <div>
+            <span class="mba-about-kicker">HUMAN RESOURCE MANAGEMENT</span>
+            <h1>Giới thiệu về<br /><span>MBA-QuyThaiHR</span></h1>
+            <p>MBA-QuyThaiHR là hệ thống hỗ trợ quản lý nhân sự, chấm công và tiền lương, được xây dựng nhằm tập trung dữ liệu và kết nối các nghiệp vụ nhân sự trong cùng một không gian làm việc.</p>
+            <div class="mba-about-actions">
+                <a class="mba-about-btn primary" asp-controller="Account" asp-action="Login">Truy cập hệ thống <i class="bi bi-arrow-right"></i></a>
+                <a class="mba-about-btn" asp-controller="Home" asp-action="Help">Trung tâm trợ giúp <i class="bi bi-question-circle"></i></a>
+            </div>
+        </div>
+        <div class="mba-about-mark" aria-hidden="true"><i class="bi bi-buildings"></i></div>
+    </section>
+
+    <section class="mba-about-section">
+        <span class="mba-about-label">TỔNG QUAN</span>
+        <h2>Một nền tảng cho các nghiệp vụ nhân sự</h2>
+        <p>Hệ thống tổ chức các chức năng theo nhóm nghiệp vụ và vai trò tài khoản. Dữ liệu nhân viên là cơ sở liên kết với phòng ban, hợp đồng, lịch làm việc, chấm công, nghỉ phép và tiền lương.</p>
+        <div class="mba-about-grid">
+            <article class="mba-about-card"><span class="mba-about-card-icon"><i class="bi bi-people"></i></span><h3>Quản lý nhân sự</h3><p>Quản lý hồ sơ nhân viên, phòng ban, chức vụ và thông tin hợp đồng lao động.</p></article>
+            <article class="mba-about-card"><span class="mba-about-card-icon"><i class="bi bi-calendar2-check"></i></span><h3>Thời gian làm việc</h3><p>Hỗ trợ quản lý ca làm, lịch phân ca, chấm công và các yêu cầu liên quan.</p></article>
+            <article class="mba-about-card"><span class="mba-about-card-icon"><i class="bi bi-wallet2"></i></span><h3>Lương và thanh toán</h3><p>Tổ chức dữ liệu bảng lương, chi tiết lương và thông tin thanh toán.</p></article>
+        </div>
+        <a asp-controller="MBA_Home" asp-action="MBA_Index" class="help-contact-button">về trang chủ<i class="bi bi-arrow-right"></i></a>
+
+    </section>
+
+   
+</div>

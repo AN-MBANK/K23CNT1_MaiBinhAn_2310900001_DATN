@@ -1,0 +1,116 @@
+﻿
+@{
+    ViewData["Title"] = "Liên hệ hỗ trợ";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/desktopcss/mba_contact.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/mbcss/mba_contact_mobile.css" asp-append-version="true" />
+}
+
+<div class="contact-page">
+
+    <section class="contact-hero">
+        <div class="contact-hero-content">
+            <span class="contact-eyebrow">MBA-QUYTHAIHR SUPPORT</span>
+
+            <h1>Liên hệ hỗ trợ</h1>
+
+            <p>
+                Chúng tôi luôn sẵn sàng hỗ trợ bạn trong quá trình
+                tìm hiểu và sử dụng hệ thống MBA-QuyThaiHR.
+            </p>
+        </div>
+
+        <div class="contact-hero-icon">
+            <i class="bi bi-headset"></i>
+        </div>
+    </section>
+
+    <section class="contact-section">
+
+        <div class="contact-section-heading">
+            <span>HỖ TRỢ NGƯỜI DÙNG</span>
+            <h2>Bạn cần hỗ trợ vấn đề gì?</h2>
+            <p>
+                Chọn nhóm nội dung phù hợp để tìm hướng giải quyết.
+            </p>
+        </div>
+
+        <div class="contact-card-grid">
+
+            <article class="contact-card">
+                <div class="contact-card-icon blue">
+                    <i class="bi bi-person-lock"></i>
+                </div>
+
+                <h3>Tài khoản và đăng nhập</h3>
+
+                <p>
+                    Hỗ trợ các vấn đề liên quan đến tài khoản,
+                    đăng nhập và thông tin cá nhân.
+                </p>
+            </article>
+
+            <article class="contact-card">
+                <div class="contact-card-icon green">
+                    <i class="bi bi-calendar-check"></i>
+                </div>
+
+                <h3>Chấm công và nghỉ phép</h3>
+
+                <p>
+                    Hỗ trợ tra cứu thông tin chấm công,
+                    lịch làm việc và yêu cầu nghỉ phép.
+                </p>
+            </article>
+
+            <article class="contact-card">
+                <div class="contact-card-icon purple">
+                    <i class="bi bi-wallet2"></i>
+                </div>
+
+                <h3>Lương và thanh toán</h3>
+
+                <p>
+                    Hỗ trợ tra cứu bảng lương, khoản thu nhập
+                    và thông tin thanh toán.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+    <section class="contact-support-panel">
+
+        <div class="contact-support-icon">
+            <i class="bi bi-question-circle"></i>
+        </div>
+
+        <div class="contact-support-content">
+            <h2>Chưa tìm thấy câu trả lời?</h2>
+
+            <p>
+                Truy cập Trung tâm hướng dẫn để xem các câu hỏi
+                thường gặp và hướng dẫn sử dụng hệ thống.
+            </p>
+        </div>
+
+        <a asp-controller="MBA_Home"
+           asp-action="mba_Help"
+           class="contact-help-button">
+            Trung tâm hướng dẫn
+            <i class="bi bi-arrow-right"></i>
+        </a>
+
+    </section>
+
+    <div class="contact-back">
+        <a asp-controller="MBA_Home" asp-action="mba_Index">
+            <i class="bi bi-arrow-left"></i>
+            Quay lại trang chủ
+        </a>
+    </div>
+
+</div>

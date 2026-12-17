@@ -1,0 +1,215 @@
+@{
+    ViewData["Title"] = "Tổng quan nhân sự";
+    var today = DateTime.Now;
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/desktopcss/mba_hr.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/mbcss/mba_hr_mobile.css" asp-append-version="true" />
+}
+
+<div class="hr-dashboard">
+
+    <!-- PAGE HEADER -->
+    <div class="hr-page-header">
+        <div>
+            <span class="hr-page-subtitle">HUMAN RESOURCES</span>
+            <h1>Tổng quan nhân sự</h1>
+            <p>Quản lý hồ sơ, chấm công và các hoạt động nhân sự.</p>
+        </div>
+
+        <div class="hr-header-right">
+            <div class="hr-date">
+                <span>Hôm nay</span>
+                <strong>@today.ToString("dd/MM/yyyy")</strong>
+            </div>
+            <div class="hr-user">
+                <div class="hr-avatar">HR</div>
+                <div>
+                    <strong>@(User.Identity?.Name ?? "Nhân sự")</strong>
+                    <span>Phòng nhân sự</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="hr-section-heading">
+        <div>
+            <h2>Tổng quan</h2>
+            <p>Các chỉ số nhân sự chính</p>
+        </div>
+    </div>
+
+    <div class="hr-stat-grid">
+
+        <div class="hr-stat-card">
+            <div class="hr-stat-icon hr-icon-blue">
+                <span>👥</span>
+            </div>
+            <div class="hr-stat-content">
+                <span>Tổng nhân sự</span>
+                <strong>—</strong>
+                <small>Toàn bộ nhân viên</small>
+            </div>
+        </div>
+
+        <div class="hr-stat-card">
+            <div class="hr-stat-icon hr-icon-green">
+                <span>✓</span>
+            </div>
+            <div class="hr-stat-content">
+                <span>Đang làm việc</span>
+                <strong>—</strong>
+                <small>Nhân sự hiện tại</small>
+            </div>
+        </div>
+
+        <div class="hr-stat-card">
+            <div class="hr-stat-icon hr-icon-orange">
+                <span>📋</span>
+            </div>
+            <div class="hr-stat-content">
+                <span>Đơn chờ duyệt</span>
+                <strong>—</strong>
+                <small>Yêu cầu cần xử lý</small>
+            </div>
+        </div>
+
+        <div class="hr-stat-card">
+            <div class="hr-stat-icon hr-icon-purple">
+                <span>🕒</span>
+            </div>
+            <div class="hr-stat-content">
+                <span>Chấm công hôm nay</span>
+                <strong>—</strong>
+                <small>Tình trạng chấm công</small>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="hr-main-grid">
+
+        <!-- EMPLOYEE OVERVIEW -->
+        <section class="hr-panel">
+            <div class="hr-panel-header">
+                <div>
+                    <h2>Thông tin nhân sự</h2>
+                    <p>Tổng quan hồ sơ nhân viên</p>
+                </div>
+                <span class="hr-panel-icon">👤</span>
+            </div>
+
+            <div class="hr-info-list">
+                <div class="hr-info-item">
+                    <span>Nhân viên chính thức</span>
+                    <strong>—</strong>
+                </div>
+                <div class="hr-info-item">
+                    <span>Nhân viên thử việc</span>
+                    <strong>—</strong>
+                </div>
+                <div class="hr-info-item">
+                    <span>Nhân viên mới</span>
+                    <strong>—</strong>
+                </div>
+                <div class="hr-info-item">
+                    <span>Nhân viên nghỉ việc</span>
+                    <strong>—</strong>
+                </div>
+            </div>
+        </section>
+
+        <!-- HR TASKS -->
+        <section class="hr-panel">
+            <div class="hr-panel-header">
+                <div>
+                    <h2>Công việc nhân sự</h2>
+                    <p>Các nghiệp vụ cần theo dõi</p>
+                </div>
+                <span class="hr-panel-icon">📌</span>
+            </div>
+
+            <div class="hr-task-list">
+                <div class="hr-task-item">
+                    <div class="hr-task-icon hr-task-blue">📁</div>
+                    <div class="hr-task-info">
+                        <strong>Quản lý hồ sơ</strong>
+                        <span>Thông tin và hồ sơ nhân viên</span>
+                    </div>
+                    <span class="hr-task-status">—</span>
+                </div>
+
+                <div class="hr-task-item">
+                    <div class="hr-task-icon hr-task-green">📅</div>
+                    <div class="hr-task-info">
+                        <strong>Quản lý chấm công</strong>
+                        <span>Theo dõi thời gian làm việc</span>
+                    </div>
+                    <span class="hr-task-status">—</span>
+                </div>
+
+                <div class="hr-task-item">
+                    <div class="hr-task-icon hr-task-orange">📝</div>
+                    <div class="hr-task-info">
+                        <strong>Quản lý nghỉ phép</strong>
+                        <span>Theo dõi đơn xin nghỉ</span>
+                    </div>
+                    <span class="hr-task-status">—</span>
+                </div>
+
+                <div class="hr-task-item">
+                    <div class="hr-task-icon hr-task-purple">📄</div>
+                    <div class="hr-task-info">
+                        <strong>Quản lý hợp đồng</strong>
+                        <span>Theo dõi thông tin hợp đồng</span>
+                    </div>
+                    <span class="hr-task-status">—</span>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- BOTTOM CONTENT -->
+    <div class="hr-bottom-grid">
+
+        <section class="hr-panel">
+            <div class="hr-panel-header">
+                <div>
+                    <h2>Hoạt động nhân sự</h2>
+                    <p>Các hoạt động gần đây</p>
+                </div>
+            </div>
+
+            <div class="hr-empty-state">
+                <div class="hr-empty-icon">📊</div>
+                <strong>Chưa có dữ liệu hoạt động</strong>
+                <p>Thông tin hoạt động sẽ được hiển thị tại đây.</p>
+            </div>
+        </section>
+
+        <section class="hr-panel">
+            <div class="hr-panel-header">
+                <div>
+                    <h2>Thông báo</h2>
+                    <p>Cập nhật và nhắc nhở</p>
+                </div>
+            </div>
+
+            <div class="hr-empty-state">
+                <div class="hr-empty-icon">🔔</div>
+                <strong>Chưa có thông báo mới</strong>
+                <p>Các thông báo sẽ được hiển thị tại đây.</p>
+            </div>
+        </section>
+
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/mba_hr-dashboard.js" asp-append-version="true"></script>
+}

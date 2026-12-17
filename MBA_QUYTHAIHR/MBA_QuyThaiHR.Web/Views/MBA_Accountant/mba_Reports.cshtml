@@ -1,0 +1,173 @@
+
+@{
+    ViewData["Title"] = "Báo cáo lương";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/desktopcss/mba_accountant-pages.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/mbcss/mba_accountant-reports_mobile.css"
+          asp-append-version="true" />
+}
+
+<div class="acp-page">
+
+    <div class="acp-heading">
+        <div>
+            <span class="acp-eyebrow">PAYROLL ANALYTICS</span>
+            <h1>Báo cáo tiền lương</h1>
+            <p>Phân tích quỹ lương, chi phí nhân sự và tình hình thanh toán.</p>
+        </div>
+        <button type="button"
+                class="acp-primary-btn"
+                id="reportExportButton">
+            <i class="bi bi-download"></i> Xuất báo cáo
+        </button>
+    </div>
+
+    <section class="acp-filter">
+        <div class="acp-filter-title">
+            <i class="bi bi-funnel"></i>
+            <strong>Bộ lọc báo cáo</strong>
+        </div>
+        <div class="acp-filter-grid">
+            <div>
+                <label for="reportPeriod">Khoảng thời gian</label>
+                <select id="reportPeriod">
+                    <option value="">Chọn thời gian</option>
+                    <option>Tháng này</option>
+                    <option>Quý này</option>
+                    <option>Năm nay</option>
+                </select>
+            </div>
+            <div>
+                <label for="reportYear">Năm báo cáo</label>
+                <select id="reportYear">
+                    <option value="">Chọn năm</option>
+                    <option>2026</option>
+                    <option>2025</option>
+                    <option>2024</option>
+                </select>
+            </div>
+            <div>
+                <label for="reportDepartment">Phòng ban</label>
+                <select id="reportDepartment">
+                    <option value="">Tất cả phòng ban</option>
+                </select>
+            </div>
+            <button type="button" class="acp-filter-btn" id="reportApplyFilter">
+                <i class="bi bi-search"></i> Áp dụng
+            </button>
+        </div>
+    </section>
+
+    <section class="acp-stats">
+        <article class="acp-stat">
+            <div class="acp-stat-top">
+                <span>Tổng quỹ lương</span>
+                <i class="bi bi-wallet2 blue"></i>
+            </div>
+            <strong id="reportTotalGross">—</strong>
+            <small>Tổng chi phí tiền lương</small>
+        </article>
+        <article class="acp-stat">
+            <div class="acp-stat-top">
+                <span>Lương thực nhận</span>
+                <i class="bi bi-cash-coin green"></i>
+            </div>
+            <strong id="reportTotalNet">—</strong>
+            <small>Tổng tiền sau khấu trừ</small>
+        </article>
+        <article class="acp-stat">
+            <div class="acp-stat-top">
+                <span>Khoản khấu trừ</span>
+                <i class="bi bi-dash-circle orange"></i>
+            </div>
+            <strong id="reportTotalDeduction">—</strong>
+            <small>Bảo hiểm, thuế và khoản khác</small>
+        </article>
+        <article class="acp-stat">
+            <div class="acp-stat-top">
+                <span>Chi phí phụ cấp</span>
+                <i class="bi bi-plus-circle purple"></i>
+            </div>
+            <strong id="reportTotalAllowance">—</strong>
+            <small>Tổng phụ cấp và thưởng</small>
+        </article>
+    </section>
+
+    <section class="acp-report-grid">
+        <article class="acp-panel">
+            <div class="acp-panel-heading">
+                <div>
+                    <h2>Biến động quỹ lương</h2>
+                    <p>So sánh chi phí tiền lương theo kỳ.</p>
+                </div>
+                <i class="bi bi-graph-up-arrow acp-panel-icon"></i>
+            </div>
+            <div id="payrollTrendChart" class="acp-chart-container">
+                <div class="acp-chart-empty">
+                    <i class="bi bi-hourglass-split"></i>
+                    <strong>Đang tải biểu đồ...</strong>
+                </div>
+            </div>
+        </article>
+
+        <article class="acp-panel">
+            <div class="acp-panel-heading">
+                <div>
+                    <h2>Cơ cấu chi phí lương</h2>
+                  <p>Tỷ trọng lương thực nhận và các khoản khấu trừ.</p>
+                </div>
+                <i class="bi bi-pie-chart acp-panel-icon"></i>
+            </div>
+           <div id="payrollCompositionChart" class="acp-chart-container">
+                <div class="acp-chart-empty">
+                    <i class="bi bi-hourglass-split"></i>
+                    <strong>Đang tải biểu đồ...</strong>
+                </div>
+            </div>
+        </article>
+    </section>
+
+    <section class="acp-panel">
+        <div class="acp-panel-heading">
+            <div>
+                <h2>Báo cáo theo phòng ban</h2>
+                <p>Tổng hợp chi phí tiền lương theo từng bộ phận.</p>
+            </div>
+        </div>
+
+        <div class="acp-table-wrap">
+            <table class="acp-table">
+                <thead>
+                    <tr>
+                        <th>PHÒNG BAN</th>
+                        <th>SỐ NHÂN VIÊN</th>
+                        <th>LƯƠNG CƠ BẢN</th>
+                        <th>PHỤ CẤP & THƯỞNG</th>
+                        <th>KHẤU TRỪ</th>
+                        <th>TỔNG THỰC NHẬN</th>
+                    </tr>
+                </thead>
+                <tbody id="reportDepartmentRows">
+                    <tr>
+                        <td colspan="6">
+                            <div class="acp-empty">
+                                <i class="bi bi-hourglass-split"></i>
+                                <strong>Đang tải dữ liệu...</strong>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/js/mba_accountant-reports.js" asp-append-version="true" ></script>
+}

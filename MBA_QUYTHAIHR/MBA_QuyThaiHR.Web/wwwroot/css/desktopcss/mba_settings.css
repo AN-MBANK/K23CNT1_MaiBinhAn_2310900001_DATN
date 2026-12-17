@@ -1,0 +1,246 @@
+﻿
+.settings-page {
+    max-width: 1200px;
+    margin: 0 auto;
+    color: #17243b;
+}
+
+.settings-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 24px;
+}
+
+.settings-eyebrow {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.settings-heading h1 {
+    margin: 7px 0;
+    font-size: 27px;
+    font-weight: 750;
+    color: #17243b;
+}
+
+.settings-heading p,
+.settings-card-heading p,
+.settings-option p {
+    margin: 0;
+    color: #7b8798;
+    font-size: 13px;
+}
+
+.settings-heading-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: #eaf1ff;
+    color: #315fbd;
+    font-size: 23px;
+}
+
+.settings-notice {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 16px;
+    margin-bottom: 22px;
+    border: 1px solid #dce7fa;
+    border-radius: 10px;
+    background: #f4f8ff;
+    color: #526783;
+    font-size: 13px;
+}
+
+    .settings-notice i {
+        color: #3971c8;
+        font-size: 17px;
+    }
+
+.settings-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.settings-navigation {
+    position: sticky;
+    top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid #e8edf3;
+    border-radius: 13px;
+}
+
+.settings-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px;
+    border-radius: 8px;
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+    .settings-nav-item:hover,
+    .settings-nav-item.active {
+        color: #2457a7;
+        background: #edf3ff;
+    }
+
+.settings-content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+.settings-card {
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e8edf3;
+    border-radius: 13px;
+    scroll-margin-top: 20px;
+}
+
+.settings-card-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 19px;
+    margin-bottom: 7px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.settings-card-icon {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 10px;
+    background: #edf3ff;
+    color: #315fbd;
+    font-size: 17px;
+}
+
+.settings-card-heading h2 {
+    margin: 0 0 4px;
+    color: #1d2c43;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.settings-field {
+    padding: 13px 0;
+}
+
+    .settings-field label {
+        display: block;
+        margin-bottom: 8px;
+        color: #34445b;
+        font-size: 13px;
+        font-weight: 650;
+    }
+
+    .settings-field .form-select {
+        max-width: 480px;
+        min-height: 42px;
+        font-size: 13px;
+        border-color: #e1e7ef;
+        background-color: #f9fafc;
+    }
+
+.settings-option,
+.settings-info-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 15px 0;
+    border-bottom: 1px solid #f0f2f5;
+}
+
+    .settings-option:last-child,
+    .settings-info-row:last-child {
+        border-bottom: 0;
+    }
+
+    .settings-option strong,
+    .settings-info-row strong {
+        display: block;
+        margin-bottom: 5px;
+        color: #29384e;
+        font-size: 13px;
+        font-weight: 650;
+    }
+
+.settings-value {
+    color: #64748b;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.settings-color-preview {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #172b4d;
+    border: 3px solid #e8edf5;
+}
+
+.settings-text-link {
+    color: #315fbd;
+    font-size: 13px;
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.settings-info-row span {
+    color: #718096;
+    font-size: 13px;
+}
+
+.settings-info-row strong {
+    margin: 0;
+}
+
+@media (max-width: 800px) {
+    .settings-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-navigation {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 520px) {
+    .settings-card {
+        padding: 16px;
+    }
+
+    .settings-option {
+        align-items: flex-start;
+    }
+
+    .settings-value {
+        white-space: normal;
+        text-align: right;
+    }
+}

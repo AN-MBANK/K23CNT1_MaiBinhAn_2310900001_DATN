@@ -1,0 +1,318 @@
+@{
+
+    var dashboardAction = "mba_Index";
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    var pageTitle = ViewData["Title"]?.ToString() ?? "Tổng quan";
+    var isAuthenticated = User.Identity?.IsAuthenticated ?? false;
+    var isAdmin = User.IsInRole("Admin");
+    var isHr = User.IsInRole("HR");
+    var isAccountant = User.IsInRole("Accountant");
+    var isEmployee = User.IsInRole("Employee");
+    var loginName = User.Identity?.Name ?? "Người dùng";
+   
+    var displayName = loginName.Contains('@')
+        ? loginName.Split('@')[0]
+        : loginName;
+
+    displayName = System.Globalization.CultureInfo
+        .CurrentCulture.TextInfo
+        .ToTitleCase(displayName);
+
+    var avatarText = !string.IsNullOrWhiteSpace(displayName)
+        ? displayName[..1].ToUpper()
+        : "U"; var roleName = isAdmin ? "Quản trị hệ thống" : isHr ? "Nhân sự" : isAccountant ? "Kế toán" : isEmployee ? "Nhân viên" : "Người dùng";
+    var dashboardController = isAdmin ? "MBA_Admin"
+   : isHr ? "MBA_HR"
+   : isAccountant ? "MBA_Accountant"
+   : isEmployee ? "MBA_Employee"
+   : "MBA_Home";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@pageTitle - MBA-QuyThaiHR</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/mba_site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/MBA_QuyThaiHR.Web.styles.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+    <link rel="stylesheet" href="~/css/mbcss/mba_mobile.css" media="(max-width: 767.98px)" asp-append-version="true" />
+</head>
+<body class="app-body">
+    @if (isAuthenticated)
+    {
+        <div class="app-shell" id="appShell">
+            <aside class="app-sidebar" id="appSidebar">
+                <a class="brand-lockup"
+                   asp-controller="@dashboardController"
+                   asp-action="@dashboardAction">
+
+                    <span class="brand-mark">Q</span>
+                    <span class="brand-copy">
+                        <strong>MBA-QuyThaiHR</strong>
+                        <small>Quản lý nhân sự</small>
+                    </span>
+                </a>
+
+                <div class="company-switcher">
+                    <span class="company-avatar">QT</span>
+                    <span><strong>Công ty QuyThai</strong><small>Hệ thống quản lý nhân sự</small></span>
+                    <span class="company-chevron">⌄</span>
+                </div>
+
+               
+                <nav class="sidebar-nav" aria-label="Điều hướng chính">
+
+                    @if (isAdmin)
+                    {
+                        
+                         <section class="sidebar-menu-group">
+                            <div class="sidebar-group-title">QUẢN TRỊ HỆ THỐNG</div>
+                        <a class="sidebar-link @(currentController == "Admin" && currentAction == "Index" ? "active" : "")"
+                           asp-controller="MBA_Admin"
+                           asp-action="mba_Index">
+                            <span class="nav-icon">▦</span>
+                            <span>Tổng quan hệ thống</span>
+                        </a>
+                        
+                        <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Admin" && ViewContext.RouteData.Values["action"]?.ToString() == "Accounts" ? "active" : "")"
+                               asp-controller="MBA_Admin"
+                               asp-action="mba_Accounts">
+                                <span class="nav-icon">
+                                    <i class="bi bi-people"></i>
+                                </span>
+                                <span>Quản lý tài khoản</span>
+                         </a>
+                      
+
+                            <a class="sidebar-link @(currentController == "Admin" && currentAction == "Reports" ? "active" : "")"
+                               asp-controller="MBA_Admin"
+                               asp-action="mba_Reports">
+                                <span class="nav-icon">▤</span>
+                                <span>Báo cáo hệ thống</span>
+                            </a>
+                            <a class="sidebar-link @(currentController == "Admin" && currentAction == "AuditLogs" ? "active" : "")"
+                               asp-controller="MBA_Admin"
+                               asp-action="mba_Auditlogs">
+                                <span class="nav-icon">
+                                    <i class="bi bi-clock-history"></i>
+                                </span>
+                                <span>Nhật ký hoạt động</span>
+                            </a>
+                          </section>
+                         <section class="sidebar-menu-group">
+                            <div class="sidebar-group-title">CÀI ĐẶT HỆ THỐNG</div>
+                            <a class="sidebar-link @(currentController == "Home" && currentAction == "Settings" ? "active" : "")"
+                               asp-controller="MBA_Home"
+                               asp-action="mba_Settings">
+                                <span class="nav-icon"><i class="bi bi-gear"></i></span>
+                                <span>Cài đặt</span>
+                            </a>
+
+                            <a class="sidebar-link @(currentController == "Home" && currentAction == "Help" ? "active" : "")"
+                               asp-controller="MBA_Home"
+                               asp-action="mba_Help">
+                                <span class="nav-icon"><i class="bi bi-question-circle"></i></span>
+                                <span>Trung tâm trợ giúp</span>
+                            </a>
+                           
+                      
+
+                        </section>
+                    }
+
+                    else if (isHr)
+                    {
+                        <a class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")"
+                           asp-controller="MBA_HR" asp-action="mba_Index">
+                            <span class="nav-icon">▦</span>
+                            <span>Tổng quan</span>
+                        </a>
+
+                        <div class="sidebar-group-label">NHÂN SỰ</div>
+
+                        <a class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Employees" ? "active" : "")"
+                           asp-controller="MBA_HR" asp-action="mba_Employees">
+                            <span class="nav-icon">♙</span>
+                            <span>Quản lý nhân sự</span>
+                        </a>
+                        <a class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Organization" ? "active" : "")"
+                           asp-controller="MBA_HR"
+                           asp-action="mba_Organization">
+                            <span class="nav-icon">▦</span>
+                            <span>Phòng ban & Chức vụ</span>
+                        </a>
+                        <a class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Contracts" ? "active" : "")"
+                           asp-controller="MBA_HR"
+                           asp-action="mba_Contracts">
+                            <span class="nav-icon">▤</span>
+                            <span>Hợp đồng lao động</span>
+                        </a>
+                        <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "HR" && ViewContext.RouteData.Values["action"]?.ToString() == "Attendance" ? "active" : "")"
+                           asp-controller="MBA_HR"
+                           asp-action="mba_Attendance">
+                            <span class="nav-icon">◷</span>
+                            <span>Chấm công</span>
+                        </a>
+
+                        <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "HR" && ViewContext.RouteData.Values["action"]?.ToString() == "AttendanceViolationRules" ? "active" : "")"
+                           asp-controller="MBA_HR"
+                           asp-action="mba_AttendanceViolationRules">
+                            <span class="nav-icon">⚙</span>
+                            <span>Quy tắc chấm công</span>
+                        </a>
+
+                        <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "HR" && ViewContext.RouteData.Values["action"]?.ToString() == "AttendanceViolationHistory" ? "active" : "")"
+                           asp-controller="MBA_HR"
+                           asp-action="mba_AttendanceViolationHistory">
+                            <span class="nav-icon">📋</span>
+                            <span>Lịch sử vi phạm</span>
+                        </a>
+
+                        <a class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "AttendanceHistory" ? "active" : "")"
+                           asp-controller="MBA_HR"
+                           asp-action="mba_AttendanceHistory">
+                            <span class="nav-icon">◷</span>
+                            <span>Lịch sử chấm công</span>
+                        </a>
+                        <a class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Shifts" ? "active" : "")"
+                           asp-controller="MBA_HR"
+                           asp-action="mba_Shifts">
+                            <span class="nav-icon">◷</span>
+                            <span>Ca làm việc</span>
+                        </a>
+                        <a class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Schedules" ? "active" : "")"
+                           asp-controller="MBA_HR"
+                           asp-action="mba_Schedules">
+                            <span class="nav-icon">▦</span>
+                            <span>Lịch phân ca</span>
+                        </a>
+                        <a class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Approvals" ? "active" : "")"
+                           asp-controller="MBA_HR" asp-action="mba_Approvals">
+                            <span class="nav-icon">☑</span>
+                            <span>Phê duyệt</span>
+                        </a>
+                        <a class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "ApprovalHistory" ? "active" : "")"
+                           asp-controller="MBA_HR"
+                           asp-action="mba_ApprovalHistory">
+                            <span class="nav-icon">▤</span>
+                            <span>Lịch sử phê duyệt</span>
+                        </a>
+                        <a class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "LeaveManagement" ? "active" : "")"
+                           asp-controller="MBA_HR"
+                           asp-action="mba_LeaveManagement">
+                            <span class="nav-icon">▧</span>
+                            <span>Quản lý nghỉ phép</span>
+                        </a>
+                    }
+                    else if (isAccountant)
+                    {
+                        <a class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")"
+                           asp-controller="MBA_Accountant" asp-action="mba_Index">
+                            <span class="nav-icon">▦</span>
+                            <span>Tổng quan</span>
+                        </a>
+
+                        <div class="sidebar-group-label">KẾ TOÁN</div>
+
+                        <a class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Payroll" ? "active" : "")"
+                           asp-controller="MBA_Accountant" asp-action="mba_Payroll">
+                            <span class="nav-icon">▣</span>
+                            <span>Bảng lương</span>
+                        </a>
+
+                        <a class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Payments" ? "active" : "")"
+                           asp-controller="MBA_Accountant" asp-action="mba_Payments">
+                            <span class="nav-icon">↗</span>
+                            <span>Thanh toán</span>
+                        </a>
+
+                        <a class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Reports" ? "active" : "")"
+                           asp-controller="MBA_Accountant" asp-action="mba_Reports">
+                            <span class="nav-icon">▤</span>
+                            <span>Báo cáo lương</span>
+                        </a>
+                    }
+                    else if (isEmployee)
+                    {
+                        <!-- NHÂN VIÊN -->
+                        <div class="sidebar-group-title">NHÂN VIÊN</div>
+
+                        <a class="sidebar-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Employee" && ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")"
+                           asp-controller="MBA_Employee"
+                           asp-action="mba_Index">
+                            <span class="nav-icon"><i class="bi bi-person-workspace"></i></span>
+                            <span>Khu vực nhân viên</span>
+                        </a>
+
+                        <a class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Attendance" ? "active" : "")"
+                           asp-controller="MBA_Employee"
+                           asp-action="mba_Attendance">
+                            <span class="nav-icon"><i class="bi bi-clock-history"></i></span>
+                            <span>Chấm công của tôi</span>
+                        </a>
+
+                        <a class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Leave" ? "active" : "")"
+                           asp-controller="MBA_Employee"
+                           asp-action="mba_Leave">
+                            <span class="nav-icon"><i class="bi bi-calendar2-minus"></i></span>
+                            <span>Nghỉ phép của tôi</span>
+                        </a>
+
+                        <a class="sidebar-link @(ViewContext.RouteData.Values["action"]?.ToString() == "Salary" ? "active" : "")"
+                           asp-controller="MBA_Employee"
+                           asp-action="mba_Salary">
+                            <span class="nav-icon"><i class="bi bi-wallet2"></i></span>
+                            <span>Lương của tôi</span>
+                        </a>
+                    }
+
+                </nav>
+
+       }
+                
+            </aside>
+
+            <div class="app-main">
+                <header class="app-topbar">
+                    <button class="mobile-menu-button" id="sidebarToggle" type="button" aria-label="Mở menu" aria-expanded="false">☰</button>
+                    <div class="breadcrumb-line"><span>Không gian làm việc</span><span class="breadcrumb-separator">›</span><strong>@pageTitle</strong></div>
+                    <div class="topbar-actions">
+                        <a asp-controller="MBA_Account"
+                           asp-action="mba_Profile"
+                           class="topbar-profile-link"
+                           title="Xem hồ sơ cá nhân">
+                            <span class="topbar-avatar">@avatarText</span>
+                            <span class="topbar-user-copy">
+                                <strong>@displayName</strong>
+                                <small>@roleName</small>
+                            </span>
+                        </a>
+                        <form asp-controller="MBA_Account" asp-action="mbaLogout" method="post" class="topbar-logout-form">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="icon-button logout-button" title="Đăng xuất" aria-label="Đăng xuất">⇥</button>
+                        </form>
+                    </div>
+                </header>
+                <main class="app-content" role="main">
+                    @RenderBody()
+                </main>
+                <footer class="app-footer">© @DateTime.Now.Year MBA-QuyThaiHR <span>·</span> Hệ thống quản lý nhân sự</footer>
+            </div>
+        </div>
+    }
+    else
+    {
+        <main role="main">@RenderBody()</main>
+    }
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/mba_site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    @await RenderSectionAsync("Script", required: false)
+</body>
+</html>

@@ -1,0 +1,246 @@
+
+@using System.Security.Claims
+
+@{
+    ViewData["Title"] = "Hồ sơ cá nhân";
+
+    var displayName = User.Identity?.Name ?? "Người dùng";
+    var email = User.FindFirstValue(ClaimTypes.Email) ?? "Chưa cập nhật";
+
+    var isAdmin = User.IsInRole("Admin");
+    var isHr = User.IsInRole("HR");
+    var isAccountant = User.IsInRole("Accountant");
+    var isEmployee = User.IsInRole("Employee");
+
+    var roleName = isAdmin ? "Quản trị hệ thống"
+        : isHr ? "Nhân sự"
+        : isAccountant ? "Kế toán"
+        : isEmployee ? "Nhân viên"
+        : "Người dùng";
+
+    var avatarText = !string.IsNullOrWhiteSpace(displayName)
+        ? displayName[..1].ToUpper()
+        : "U";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/desktopcss/mba_profile.css" asp-append-version="true" />
+}
+
+<div class="profile-page">
+
+    <div class="profile-heading">
+        <div>
+            <h2>Hồ sơ cá nhân</h2>
+            <p>Quản lý thông tin tài khoản và thông tin cá nhân của bạn.</p>
+        </div>
+        <button type="button" class="profile-edit-button" data-bs-toggle="modal" data-bs-target="#editProfileModal">
+            <i class="bi bi-pencil-square"></i> Chỉnh sửa hồ sơ
+        </button>
+    </div>
+
+    <section class="profile-hero">
+        <div class="profile-avatar">@avatarText</div>
+
+        <div class="profile-hero-info">
+            <h3>@displayName</h3>
+            <p>@email</p>
+            <span class="profile-role">@roleName</span>
+        </div>
+
+        <div class="profile-status">
+            <span class="status-dot"></span>
+            Đang đăng nhập
+        </div>
+    </section>
+
+    <div class="profile-grid">
+
+        <section class="profile-card">
+            <div class="profile-card-heading">
+                <div class="profile-icon">
+                    <i class="bi bi-person"></i>
+                </div>
+                <div>
+                    <h4>Thông tin cá nhân</h4>
+                    <p>Thông tin cơ bản của người dùng</p>
+                </div>
+            </div>
+
+            <div class="profile-fields">
+                <div class="profile-field">
+                    <label>Họ và tên</label>
+                    <strong>@displayName</strong>
+                </div>
+
+                <div class="profile-field">
+                    <label>Email</label>
+                    <strong>@email</strong>
+                </div>
+
+                <div class="profile-field">
+                    <label>Số điện thoại</label>
+                    <strong>Chưa cập nhật</strong>
+                </div>
+
+                <div class="profile-field">
+                    <label>Ngày sinh</label>
+                    <strong>Chưa cập nhật</strong>
+                </div>
+
+                <div class="profile-field">
+                    <label>Giới tính</label>
+                    <strong>Chưa cập nhật</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="profile-card">
+            <div class="profile-card-heading">
+                <div class="profile-icon">
+                    <i class="bi bi-briefcase"></i>
+                </div>
+                <div>
+                    <h4>Thông tin công việc</h4>
+                    <p>Thông tin nhân sự và phân quyền</p>
+                </div>
+            </div>
+
+            <div class="profile-fields">
+                <div class="profile-field">
+                    <label>Mã nhân viên</label>
+                    <strong>Chưa liên kết hồ sơ</strong>
+                </div>
+
+                <div class="profile-field">
+                    <label>Phòng ban</label>
+                    <strong>Chưa cập nhật</strong>
+                </div>
+
+                <div class="profile-field">
+                    <label>Chức vụ</label>
+                    <strong>Chưa cập nhật</strong>
+                </div>
+
+                <div class="profile-field">
+                    <label>Vai trò hệ thống</label>
+                    <strong>@roleName</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="profile-card profile-security-card">
+            <div class="profile-card-heading">
+                <div class="profile-icon">
+                    <i class="bi bi-shield-lock"></i>
+                </div>
+                <div>
+                    <h4>Bảo mật tài khoản</h4>
+                    <p>Thông tin đăng nhập và bảo mật</p>
+                </div>
+            </div>
+
+            <div class="profile-fields">
+                <div class="profile-field">
+                    <label>Tên đăng nhập</label>
+                    <strong>@displayName</strong>
+                </div>
+
+                <div class="profile-field">
+                    <label>Phương thức đăng nhập</label>
+                    <strong>Email và mật khẩu</strong>
+                </div>
+
+                <div class="profile-field">
+                    <label>Trạng thái</label>
+                    <strong class="profile-verified">Đã đăng nhập</strong>
+                </div>
+            </div>
+
+            <div class="profile-security-note">
+                <i class="bi bi-info-circle"></i>
+                Thông tin bảo mật được quản lý theo tài khoản đăng nhập. Các thay đổi sẽ được kết nối khi triển khai Backend.
+            </div>
+        </section>
+
+    </div>
+
+
+    <!-- Giao diện chỉnh sửa hồ sơ: chỉ dựng UI, chưa gửi dữ liệu lên máy chủ -->
+    <div class="modal fade profile-edit-modal" id="editProfileModal" tabindex="-1" aria-labelledby="editProfileModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title" id="editProfileModalLabel">Chỉnh sửa hồ sơ</h5>
+                        <p class="profile-modal-subtitle">Cập nhật thông tin cá nhân của bạn</p>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="profile-photo-editor">
+                        <div class="profile-photo-preview" id="profilePhotoPreview">@avatarText</div>
+                        <div class="profile-photo-controls">
+                            <strong>Ảnh đại diện</strong>
+                            <span>Chọn ảnh từ thiết bị để xem trước</span>
+                            <label class="profile-upload-button" for="profileAvatarInput">
+                                <i class="bi bi-camera"></i> Chọn ảnh
+                            </label>
+                            <input type="file" id="profileAvatarInput" accept="image/png,image/jpeg,image/webp" hidden />
+                        </div>
+                    </div>
+
+                    <div class="profile-form-section">
+                        <h6>Thông tin cá nhân</h6>
+                        <div class="profile-edit-fields">
+                            <div class="profile-edit-field">
+                                <label for="profileFullName">Họ và tên</label>
+                                <input class="form-control" id="profileFullName" type="text" value="@displayName" placeholder="Nhập họ và tên" />
+                            </div>
+                            <div class="profile-edit-field">
+                                <label for="profileEmail">Email</label>
+                                <input class="form-control" id="profileEmail" type="email" value="@email" placeholder="Nhập địa chỉ email" />
+                            </div>
+                            <div class="profile-edit-field">
+                                <label for="profilePhone">Số điện thoại</label>
+                                <input class="form-control" id="profilePhone" type="tel" placeholder="Nhập số điện thoại" />
+                            </div>
+                            <div class="profile-edit-field">
+                                <label for="profileBirthDate">Ngày sinh</label>
+                                <input class="form-control" id="profileBirthDate" type="date" />
+                            </div>
+                            <div class="profile-edit-field">
+                                <label for="profileGender">Giới tính</label>
+                                <select class="form-select" id="profileGender">
+                                    <option value="">Chọn giới tính</option>
+                                    <option value="male">Nam</option>
+                                    <option value="female">Nữ</option>
+                                    <option value="other">Khác</option>
+                                </select>
+                            </div>
+                            <div class="profile-edit-field">
+                                <label for="profileAddress">Địa chỉ</label>
+                                <input class="form-control" id="profileAddress" type="text" placeholder="Nhập địa chỉ" />
+                            </div>
+                        </div>
+                    </div>
+                    <div class="profile-backend-hint">
+                        <i class="bi bi-info-circle"></i>
+                        Đây là giao diện xem trước. Chức năng lưu thông tin và cập nhật ảnh sẽ được kết nối ở giai đoạn Backend.
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light profile-cancel-button" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="btn profile-save-button" disabled title="Chờ kết nối Backend">
+                        <i class="bi bi-check2"></i> Lưu thay đổi
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/mba_account-profile.js" asp-append-version="true" ></script>
+}

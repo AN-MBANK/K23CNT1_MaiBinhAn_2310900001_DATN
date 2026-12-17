@@ -1,0 +1,333 @@
+@{
+    ViewData["Title"] = "Quản lý nghỉ phép";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/desktopcss/mba_hr-leave.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/mbcss/mba_hr-leave_mobile.css" asp-append-version="true" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+}
+
+<div class="hrl-page">
+    @Html.AntiForgeryToken()
+    <div class="hrl-heading">
+        <div>
+            <span class="hrl-eyebrow">HUMAN RESOURCES</span>
+            <h1>Quản lý nghỉ phép</h1>
+            <p>Theo dõi đơn nghỉ phép, thời gian nghỉ và số ngày phép của nhân viên.</p>
+        </div>
+
+       <button type="button" class="hrl-export" id="hrlExport">
+            <i class="bi bi-download"></i>
+            Xuất báo cáo
+        </button>
+    </div>
+
+    <section class="hrl-stats">
+        <article class="hrl-stat">
+            <div class="hrl-stat-icon blue"><i class="bi bi-files"></i></div>
+            <div>
+                <span>Tổng đơn nghỉ phép</span>
+                <strong id="hrlTotal">0</strong>
+                <small>Tất cả yêu cầu</small>
+            </div>
+        </article>
+
+        <article class="hrl-stat">
+            <div class="hrl-stat-icon orange"><i class="bi bi-hourglass-split"></i></div>
+            <div>
+                <span>Đang chờ duyệt</span>
+                <strong id="hrlPending">0</strong>
+                <small>Đơn cần xử lý</small>
+            </div>
+        </article>
+
+        <article class="hrl-stat">
+            <div class="hrl-stat-icon green"><i class="bi bi-check-circle"></i></div>
+            <div>
+                <span>Đã phê duyệt</span>
+                <strong id="hrlApproved">0</strong>
+                <small>Đơn được chấp thuận</small>
+            </div>
+        </article>
+
+        <article class="hrl-stat">
+            <div class="hrl-stat-icon red"><i class="bi bi-x-circle"></i></div>
+            <div>
+                <span>Đã từ chối</span>
+                <strong id="hrlRejected">0</strong>
+                <small>Đơn không được chấp thuận</small>
+            </div>
+        </article>
+    </section>
+
+    <section class="hrl-panel">
+        <div class="hrl-panel-heading">
+            <div>
+                <h2>Tổng quan ngày phép</h2>
+                <p>Theo dõi tình hình sử dụng ngày nghỉ phép của nhân viên.</p>
+            </div>
+            <span class="hrl-panel-label">
+                <i class="bi bi-calendar2-week"></i>
+                Leave Balance
+            </span>
+        </div>
+
+        <div class="hrl-balance-grid">
+            <div class="hrl-balance-item">
+                <span>Tổng ngày phép được cấp</span>
+                <strong>—</strong>
+            </div>
+            <div class="hrl-balance-item">
+                <span>Ngày phép đã sử dụng</span>
+                <strong>—</strong>
+            </div>
+            <div class="hrl-balance-item">
+                <span>Ngày phép còn lại</span>
+                <strong>—</strong>
+            </div>
+        </div>
+
+        <div class="hrl-balance-note">
+            <i class="bi bi-info-circle"></i>
+            Số liệu ngày phép sẽ được tính theo chính sách nghỉ phép và hồ sơ nhân viên.
+        </div>
+    </section>
+
+    <section class="hrl-panel">
+        <div class="hrl-panel-heading">
+            <div>
+                <h2>Danh sách đơn nghỉ phép</h2>
+                <p>Tra cứu và theo dõi các yêu cầu nghỉ phép của nhân viên.</p>
+            </div>
+        </div>
+
+        <div class="hrl-filters">
+            <div class="hrl-filter-search">
+                <label for="hrlSearch">Tìm kiếm nhân viên</label>
+                <div>
+                    <i class="bi bi-search"></i>
+                    <input type="text" id="hrlSearch"
+                           placeholder="Tên hoặc mã nhân viên..." />
+                </div>
+            </div>
+
+            <div class="hrl-filter">
+                <label for="hrlType">Loại nghỉ phép</label>
+                <select id="hrlType">
+                    <option value="">Tất cả loại nghỉ phép</option>
+                </select>
+            </div>
+
+            <div class="hrl-filter">
+                <label for="hrlStatus">Trạng thái</label>
+                <select id="hrlStatus">
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="Pending">Chờ phê duyệt</option>
+                    <option value="Approved">Đã phê duyệt</option>
+                    <option value="Rejected">Đã từ chối</option>
+                </select>
+            </div>
+
+            <div class="hrl-filter">
+                <label for="hrlMonth">Tháng</label>
+                <input type="month" id="hrlMonth" />
+            </div>
+        </div>
+
+        <div class="hrl-table-wrap">
+            <table class="hrl-table">
+                <thead>
+                    <tr>
+                        <th>NHÂN VIÊN</th>
+                        <th>MÃ NHÂN VIÊN</th>
+                        <th>LOẠI NGHỈ</th>
+                        <th>TỪ NGÀY</th>
+                        <th>ĐẾN NGÀY</th>
+                        <th>SỐ NGÀY</th>
+                        <th>TRẠNG THÁI</th>
+                        <th>THAO TÁC</th>
+                    </tr>
+                </thead>
+
+                <tbody id="hrlRows">
+                    <tr>
+                        <td colspan="8">
+                            <div class="hrl-empty">
+                                <i class="bi bi-arrow-repeat"></i>
+                                <strong>Đang tải dữ liệu...</strong>
+                                <span>Vui lòng chờ trong giây lát.</span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="hrl-table-footer">
+            <span id="hrlPaginationInfo">Đang tải dữ liệu...</span>
+            <div>
+                <button type="button" id="hrlPrev" disabled>‹</button>
+                <span id="hrlPageInfo">0 / 0</span>
+                <button type="button" id="hrlNext" disabled>›</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="hrl-note">
+        <i class="bi bi-info-circle"></i>
+        <div>
+            <strong>Quy trình quản lý nghỉ phép</strong>
+            <p>
+                Nhân viên gửi yêu cầu nghỉ phép, bộ phận nhân sự tiếp nhận,
+                kiểm tra và phê duyệt. Kết quả sẽ được cập nhật vào lịch sử
+                nghỉ phép và số ngày phép còn lại.
+            </p>
+        </div>
+    </section>
+
+<!-- LEAVE DETAIL MODAL -->
+<div class="hrl-detail-modal" id="hrlDetailModal">
+    <div class="hrl-detail-content">
+        <div class="hrl-detail-header">
+            <div>
+                <span>LEAVE REQUEST</span>
+                <h2>Chi tiết đơn nghỉ phép</h2>
+            </div>
+
+            <button type="button" id="hrlDetailClose">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div class="hrl-detail-body">
+            <div>
+                <span>Nhân viên</span>
+                <strong id="hrlDetailName">—</strong>
+            </div>
+
+            <div>
+                <span>Mã nhân viên</span>
+                <strong id="hrlDetailCode">—</strong>
+            </div>
+
+            <div>
+                <span>Loại nghỉ phép</span>
+                <strong id="hrlDetailType">—</strong>
+            </div>
+
+            <div>
+                <span>Thời gian nghỉ</span>
+                <strong id="hrlDetailDate">—</strong>
+            </div>
+
+            <div>
+                <span>Tổng số ngày</span>
+                <strong id="hrlDetailDays">—</strong>
+            </div>
+
+            <div>
+                <span>Trạng thái</span>
+                <strong id="hrlDetailStatus">—</strong>
+            </div>
+
+            <div class="hrl-detail-reason">
+                <span>Lý do nghỉ phép</span>
+                <p id="hrlDetailReason">—</p>
+            </div>
+        </div>
+
+        <div class="hrl-detail-footer">
+            <button type="button" id="hrlDetailCancel">Đóng</button>
+        </div>
+    </div>
+</div>
+
+<!-- EDIT LEAVE MODAL -->
+<div class="hrl-detail-modal" id="hrlEditModal">
+    <div class="hrl-detail-content">
+        <div class="hrl-detail-header">
+            <div>
+                <span>LEAVE REQUEST</span>
+                <h2>Chỉnh sửa đơn nghỉ phép</h2>
+            </div>
+
+            <button type="button" id="hrlEditClose">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <form id="hrlEditForm">
+            <div class="hrl-detail-body">
+                <input type="hidden" id="hrlEditId">
+
+                <div>
+                    <span>Nhân viên</span>
+                    <strong id="hrlEditEmployee">—</strong>
+                </div>
+
+                <div>
+                    <span>Mã nhân viên</span>
+                    <strong id="hrlEditCode">—</strong>
+                </div>
+
+                <div>
+                    <label for="hrlEditType">Loại nghỉ phép</label>
+                    <input type="text" id="hrlEditType"
+                           maxlength="100" required>
+                </div>
+
+             <div>
+                <label for="hrlEditStart">Từ ngày</label>
+                <div class="hrl-date-picker">
+                    <input type="text" id="hrlEditStart"
+                           placeholder="dd/MM/yyyy"
+                           maxlength="10"
+                           required>
+                    <button type="button" id="hrlStartCalendar"
+                            title="Chọn ngày">
+                        <i class="bi bi-calendar3"></i>
+                    </button>
+                </div>
+            </div>
+                <div>
+                    <label for="hrlEditEnd">Đến ngày</label>
+                    <div class="hrl-date-picker">
+                        <input type="text" id="hrlEditEnd"
+                               placeholder="dd/MM/yyyy"
+                               maxlength="10"
+                               required>
+                        <button type="button" id="hrlEndCalendar"
+                                title="Chọn ngày">
+                            <i class="bi bi-calendar3"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hrl-detail-reason">
+                    <label for="hrlEditReason">Lý do nghỉ phép</label>
+                    <textarea id="hrlEditReason"
+                              rows="3" maxlength="1000"></textarea>
+                </div>
+            </div>
+
+            <p id="hrlEditError"
+               style="color:#dc2626;font-size:12px;padding:0 22px;"></p>
+
+            <div class="hrl-detail-footer">
+                <button type="button" id="hrlEditCancel">Hủy</button>
+                <button type="submit">Lưu thay đổi</button>
+            </div>
+        </form>
+    </div>
+
+
+
+</div>
+</div>
+
+@section Scripts {
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/vn.js"></script>
+    <script src="~/js/mba_hr-leavemanagement.js" asp-append-version="true" ></script>
+}

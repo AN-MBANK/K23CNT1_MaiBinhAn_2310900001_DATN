@@ -1,0 +1,164 @@
+@{
+    ViewData["Title"] = "Trung tâm hỗ trợ";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/desktopcss/mba_help.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/mbcss/mba_help_mobile.css" asp-append-version="true" />
+}
+
+<div class="help-page">
+    <section class="help-hero">
+        <div class="help-hero-content">
+            <span class="help-eyebrow">MBA_QuyThaiHR SUPPORT</span>
+            <h1>Chúng tôi có thể hỗ trợ gì cho bạn ?</h1>
+            <p>Tìm hướng dẫn và giải đáp các thắc mắc khi sử dụng.</p>
+
+            <div class="help-search">
+                <i class="bi bi-search"></i>
+                <input type="text" id="helpSearch" placeholder="Tìm kiếm câu hỏi hoặc nội dung hướng dẫn..." />
+            </div>
+        </div>
+        <div class="help-hero-icon"><i class="bi bi-headset"></i></div>
+    </section>
+
+    <section>
+        <div class="help-section-heading">
+            <div>
+                <span class="help-section-=eyebrow">HƯỚNG DẪN </span>
+                <h2>Danh mục hỗ trợ</h2>
+                <p> Chọn khu vực bạn cần giải đáp, tìm hiểu, thắc mắc</p>
+            </div>
+        </div>
+
+        <div class="help-category-grid">
+            <a href="#faq-account" class="help-category">
+                <span class="help-category-icon blue"><i class="bi bi-person-circle"></i></span>
+                <strong>Tài khoản</strong>
+                <span>Đăng nhập và hồ sơ cá nhân</span><i class="bi bi-arrow-right help-category-arrow"></i>
+            </a>
+            <a href="#faq-attendance" class="help-category">
+                <span class="help-category-icon green"><i class="bi bi-clock-history"></i></span>
+                <strong>Chấm công</strong>
+                <span>Thời gian làm việc và lịch sử </span><i class="bi bi-arrow-right help-category-arrow"></i>
+            </a>
+            <a href="#faq-leave" class="help-category">
+                <span class="help-category-icon orange"><i class="bi bi-calendar2-check"></i></span>
+                <strong>Nghỉ phép</strong>
+                <span>Gửi và theo dõi yêu cầu nghỉ</span><i class="bi bi-arrow-right help-category-arrow"></i>
+            </a>
+            <a href="#faq-salary" class="help-category">
+                <span class="help-category-icon purple"><i class="bi bi-wallet2"></i></span>
+                <strong>Lương</strong>
+                <span>Tra cứu bảng lương</span><i class="bi bi-arrow-right help-category-arrow"></i>
+            </a>
+            <a href="#faq-hr" class="help-category">
+                <span class="help-category-icon cyan"><i class="bi bi-people"></i></span>
+                <strong>Nhân sự</strong>
+                <span>Quản lý hồ sơ nhân viên và hợp đồng</span><i class="bi bi-arrow-right help-category-arrow"></i>
+            </a>
+            <a href="#faq-system" class="help-category">
+                <span class="help-category-icon gray"><i class="bi bi-gear"></i></span>
+                <strong>Hệ thống</strong>
+                <span>Cài đặt và sử dụng</span><i class="bi bi-arrow-right help-category-arrow"></i>
+            </a>
+        </div>
+    </section>
+
+    <section class="help-section help-faq-section">
+        <div class="help-section-heading">
+            <span class="help-section-eyebrow">FAQ</span>
+            <h2>Các câu hỏi thường gặp</h2>
+            <p>Một số hướng dẫn và giải đáp cho các vấn đề thường gặp</p>
+        </div>
+
+        <div class="help-faq-list" id="helpFaqList">
+            <div class="help-faq-group" id="faq-account">
+                <h3><i class="bi bi-person-circle"></i> Tài khoản</h3>
+                <details class="help-faq-item">
+                    <summary>Làm thế nào để đăng nhập?</summary>
+                    <p>Để đăng nhập, bạn cần truy cập vào trang đăng nhập của hệ thống, sau đó nhập tên đăng nhập và mật khẩu đã được cấp vào các ô tương ứng.</p>
+                </details>
+                <details class="help-faq-item">
+                    <summary>Tôi quên mật khẩu, làm thế nào để đặt lại?</summary>
+                    <p>Nếu bạn quên mật khẩu, hãy gửi đơn trực tiếp lên bộ phận Hành chính - Nhân sự.</p>
+                </details>
+            </div>
+
+            <div class="help-faq-group" id="faq-attendance">
+                <h3><i class="bi bi-clock-history"></i> Chấm công</h3>
+                <details class="help-faq-item">
+                    <summary>Làm thế nào để chấm công?</summary>
+                    <p>Để chấm công, bạn cần truy cập vào phần chấm công trong hệ thống, chọn ngày và giờ làm việc, sau đó xác nhận thông tin.</p>
+                </details>
+                <details class="help-faq-item">
+                    <summary>Làm thế nào để xem lịch sử chấm công?</summary>
+                    <p>Để xem lịch sử chấm công, bạn cần truy cập vào phần lịch sử chấm công trong hệ thống, chọn khoảng thời gian cần xem và nhấn nút tìm kiếm.</p>
+                </details>
+            </div>
+
+            <div class="help-faq-group" id="faq-leave">
+                <h3><i class="bi bi-calendar2-check"></i> Nghỉ phép</h3>
+                <details class="help-faq-item">
+                    <summary>Làm thế nào để gửi yêu cầu nghỉ phép?</summary>
+                    <p>Để gửi yêu cầu nghỉ phép, bạn cần truy cập vào phần nghỉ phép trong hệ thống, chọn loại nghỉ phép, nhập thông tin cần thiết và nhấn nút gửi.</p>
+                </details>
+                <details class="help-faq-item">
+                    <summary>Làm thế nào để theo dõi trạng thái yêu cầu nghỉ phép?</summary>
+                    <p>Để theo dõi trạng thái yêu cầu nghỉ phép, bạn cần truy cập vào phần lịch sử nghỉ phép trong hệ thống, chọn khoảng thời gian cần xem và nhấn nút tìm kiếm.</p>
+                </details>
+            </div>
+
+            <div class="help-faq-group" id="faq-salary">
+                <h3><i class="bi bi-wallet2"></i> Lương</h3>
+                <details class="help-faq-item">
+                    <summary>Làm thế nào để tra cứu bảng lương?</summary>
+                    <p>Để tra cứu bảng lương, bạn cần truy cập vào phần bảng lương trong hệ thống, chọn tháng và năm cần xem và nhấn nút tìm kiếm.</p>
+                </details>
+                <details class="help-faq-item">
+                    <summary>Làm thế nào để xem chi tiết lương?</summary>
+                    <p>Để xem chi tiết lương, bạn cần truy cập vào phần chi tiết lương trong hệ thống, chọn tháng và năm cần xem và nhấn nút tìm kiếm.</p>
+                </details>
+            </div>
+
+            <div class="help-faq-group" id="faq-hr">
+                <h3><i class="bi bi-people"></i> Nhân sự</h3>
+                <details class="help-faq-item">
+                    <summary>Làm thế nào để quản lý hồ sơ nhân viên?</summary>
+                    <p>Để quản lý hồ sơ nhân viên, bạn cần truy cập vào phần quản lý nhân sự trong hệ thống, chọn nhân viên cần quản lý và nhấn nút chỉnh sửa.</p>
+                </details>
+                <details class="help-faq-item">
+                    <summary>Làm thế nào để quản lý hợp đồng lao động?</summary>
+                    <p>Để quản lý hợp đồng lao động, bạn cần truy cập vào phần hợp đồng trong hệ thống, chọn hợp đồng cần quản lý và nhấn nút chỉnh sửa.</p>
+                </details>
+            </div>
+
+            <div class="help-faq-group" id="faq-system">
+                <h3><i class="bi bi-gear"></i> Hệ thống</h3>
+                <details class="help-faq-item">
+                    <summary>Làm thế nào để cài đặt hệ thống?</summary>
+                    <p>Để cài đặt hệ thống, bạn cần truy cập vào phần cài đặt trong hệ thống, chọn các tùy chọn cần thiết và nhấn nút lưu.</p>
+                </details>
+            </div>
+            
+            <div class="help-no-result" id="helpNoResult" hidden>
+                <i class="bi bi-search"></i>
+                <strong>Không tìm thấy kết quả phù hợp.</strong>
+                <span>Thử tìm kiếm với từ khóa khác nhé.</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="help-contact">
+        <div class="help-contact-icon"><i class="bi bi-chat-dots"></i></div>
+        <div>
+            <h2>Bạn vẫn cần hỗ trợ ???</h2>
+            <p>Liên hệ với bộ phận hỗ trợ để được giúp đỡ.</p>
+        </div>
+        <a asp-controller="MBA_Home" asp-action="MBA_Contact" class="help-contact-button">trang hỗ trợ<i class="bi bi-arrow-right"></i></a>
+        <a asp-controller="MBA_Home" asp-action="MBA_Index" class="help-contact-button">về trang chủ<i class="bi bi-arrow-right"></i></a>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/js/mba_home-help.js" asp-append-version="true" ></script>
+}

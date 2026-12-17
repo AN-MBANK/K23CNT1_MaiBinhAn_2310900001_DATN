@@ -1,0 +1,578 @@
+﻿
+/* =========================================
+   EMPLOYEE LEAVE - DESKTOP
+========================================= */
+
+.eml-page {
+    width: 100%;
+    min-width: 0;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    color: #1e293b;
+}
+
+/* HEADER */
+
+.eml-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.eml-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.eml-header h1 {
+    margin: 0;
+    color: #172033;
+    font-size: 27px;
+    font-weight: 750;
+}
+
+.eml-header p {
+    margin: 7px 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.eml-header-date {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: right;
+}
+
+    .eml-header-date span {
+        color: #94a3b8;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .eml-header-date strong {
+        color: #334155;
+        font-size: 14px;
+    }
+
+/* PANEL */
+
+.eml-panel {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .025);
+}
+
+.eml-panel-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+    .eml-panel-heading h2 {
+        margin: 0;
+        color: #1e293b;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .eml-panel-heading p {
+        margin: 5px 0 0;
+        color: #94a3b8;
+        font-size: 12px;
+    }
+
+.eml-heading-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 17px;
+}
+
+/* LEAVE BALANCE */
+
+.eml-balance-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.eml-balance-card {
+    min-height: 145px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border: 1px solid #edf1f6;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.eml-balance-icon {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+    .eml-balance-icon.blue {
+        color: #2563eb;
+        background: #eff6ff;
+    }
+
+    .eml-balance-icon.purple {
+        color: #7c3aed;
+        background: #f5f3ff;
+    }
+
+    .eml-balance-icon.green {
+        color: #059669;
+        background: #ecfdf5;
+    }
+
+    .eml-balance-icon.orange {
+        color: #ea580c;
+        background: #fff7ed;
+    }
+
+.eml-balance-card > span {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.eml-balance-card > strong {
+    margin-top: 8px;
+    color: #1e293b;
+    font-size: 25px;
+    font-weight: 750;
+}
+
+.eml-balance-card > small {
+    margin-top: 3px;
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+/* REQUEST FORM */
+
+.eml-request-form {
+    width: 100%;
+}
+
+.eml-form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.eml-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+    .eml-field label {
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .eml-field input,
+    .eml-field select,
+    .eml-field textarea {
+        width: 100%;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        background: #fff;
+        color: #64748b;
+        font-family: inherit;
+        font-size: 12px;
+    }
+
+    .eml-field input,
+    .eml-field select {
+        height: 40px;
+        padding: 0 11px;
+    }
+
+    .eml-field textarea {
+        min-height: 100px;
+        padding: 11px;
+        resize: vertical;
+    }
+
+        .eml-field input:disabled,
+        .eml-field select:disabled,
+        .eml-field textarea:disabled {
+            background: #f8fafc;
+            color: #94a3b8;
+            cursor: not-allowed;
+        }
+
+.eml-field-full {
+    grid-column: 1 / -1;
+}
+
+.eml-form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+    padding-top: 17px;
+    border-top: 1px solid #f1f5f9;
+}
+
+    .eml-form-footer > span {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        color: #94a3b8;
+        font-size: 11px;
+    }
+
+        .eml-form-footer > span i {
+            color: #5274b5;
+            font-size: 14px;
+        }
+
+    .eml-form-footer button {
+        min-height: 39px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 0 16px;
+        border: none;
+        border-radius: 8px;
+        background: #2563eb;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 650;
+        opacity: .6;
+        cursor: not-allowed;
+    }
+
+/* FILTERS */
+
+.eml-filters {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr auto;
+    align-items: end;
+    gap: 13px;
+    margin-bottom: 20px;
+    padding: 16px;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.eml-search-button {
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 15px;
+    border: none;
+    border-radius: 8px;
+    background: #eaf0ff;
+    color: #315fbd;
+    font-size: 11px;
+    font-weight: 650;
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+/* TABLE */
+
+.eml-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.eml-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+    .eml-table thead {
+        background: #f8fafc;
+    }
+
+    .eml-table th {
+        padding: 14px 12px;
+        border-bottom: 1px solid #e8edf4;
+        color: #64748b;
+        font-size: 10px;
+        font-weight: 700;
+        text-align: left;
+    }
+
+    .eml-table td {
+        padding: 12px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+/* EMPTY STATE */
+
+.eml-empty {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    text-align: center;
+    white-space: normal;
+}
+
+.eml-empty-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+    border-radius: 13px;
+    background: #f1f5f9;
+    color: #94a3b8;
+    font-size: 21px;
+}
+
+.eml-empty strong {
+    color: #475569;
+    font-size: 13px;
+}
+
+.eml-empty span {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* PAGINATION */
+
+.eml-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 16px;
+    padding-top: 15px;
+    border-top: 1px solid #f1f5f9;
+}
+
+    .eml-pagination > span,
+    .eml-pagination > div {
+        color: #94a3b8;
+        font-size: 11px;
+    }
+
+    .eml-pagination > div {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+    }
+
+    .eml-pagination button {
+        width: 32px;
+        height: 32px;
+        border: 1px solid #e2e8f0;
+        border-radius: 7px;
+        background: #fff;
+        color: #94a3b8;
+        cursor: not-allowed;
+    }
+
+/* NOTE */
+
+.eml-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px 17px;
+    border-radius: 10px;
+    background: #f5f7fb;
+    color: #64748b;
+}
+
+    .eml-note > i {
+        color: #5274b5;
+        font-size: 17px;
+    }
+
+    .eml-note strong {
+        display: block;
+        margin-bottom: 5px;
+        color: #334155;
+        font-size: 12px;
+    }
+
+    .eml-note p {
+        margin: 0;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+/* =========================================
+   EMPLOYEE LEAVE - READABILITY IMPROVEMENT
+========================================= */
+
+/* Main text */
+.eml-page {
+    color: #172b4d;
+}
+
+    .eml-page p,
+    .eml-page small,
+    .eml-page .eml-balance-card small {
+        color: #64748b;
+    }
+
+    /* Section descriptions */
+    .eml-page .eml-panel-heading p {
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    /* Form labels */
+    .eml-page .eml-field label {
+        color: #334155;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    /* Input, select, textarea */
+    .eml-page input,
+    .eml-page select,
+    .eml-page textarea {
+        color: #1e293b;
+        font-size: 14px;
+    }
+
+        .eml-page input::placeholder,
+        .eml-page textarea::placeholder {
+            color: #94a3b8;
+            opacity: 1;
+        }
+
+    /* Balance card labels */
+    .eml-page .eml-balance-card span {
+        color: #334155;
+        font-size: 13px;
+    }
+
+    /* Balance card values */
+    .eml-page .eml-balance-card strong {
+        color: #0f172a;
+        font-size: 25px;
+        font-weight: 700;
+    }
+
+    /* Table */
+    .eml-page .eml-table th {
+        color: #334155;
+        font-weight: 700;
+        font-size: 12px;
+    }
+
+    .eml-page .eml-table td {
+        color: #1e293b;
+        font-size: 13px;
+    }
+
+    /* Pagination and helper text */
+    .eml-page .eml-pagination,
+    .eml-page .eml-form-footer span {
+        color: #64748b;
+        font-size: 12px;
+    }
+
+    /* Buttons */
+    .eml-page button {
+        font-weight: 600;
+    }
+
+    .eml-page #emlSubmitButton {
+        background: #2563eb;
+        color: #fff;
+    }
+
+        .eml-page #emlSubmitButton:hover {
+            background: #1d4ed8;
+        }
+
+    .eml-page #emlSearchButton {
+        background: #2563eb;
+        color: #fff;
+    }
+
+        .eml-page #emlSearchButton:hover {
+            background: #1d4ed8;
+        }
+
+    .eml-page button:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+    }
+
+    /* =========================================
+   PRIMARY BUTTONS - STRONGER CONTRAST
+========================================= */
+
+    .eml-page #emlSubmitButton,
+    .eml-page #emlSearchButton {
+        background-color: #2563eb !important;
+        color: #ffffff !important;
+        border: 1px solid #2563eb !important;
+        font-weight: 600;
+        opacity: 1;
+        transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .eml-page #emlSubmitButton:hover,
+        .eml-page #emlSearchButton:hover {
+            background-color: #1d4ed8 !important;
+            border-color: #1d4ed8 !important;
+            color: #ffffff !important;
+            box-shadow: 0 2px 6px rgba(37, 99, 235, 0.2);
+        }
+
+        .eml-page #emlSubmitButton:active,
+        .eml-page #emlSearchButton:active {
+            background-color: #1e40af !important;
+        }
+
+        .eml-page #emlSubmitButton:disabled,
+        .eml-page #emlSearchButton:disabled {
+            background-color: #94a3b8 !important;
+            border-color: #94a3b8 !important;
+            color: #ffffff !important;
+            opacity: 0.7;
+            cursor: not-allowed;
+        }

@@ -1,0 +1,141 @@
+﻿
+@media (max-width: 767.98px) {
+    .hsc-page {
+        padding: 20px 14px;
+    }
+
+    .hsc-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+        .hsc-heading h1 {
+            font-size: 23px;
+        }
+
+        .hsc-heading p {
+            font-size: 11px;
+        }
+
+        .hsc-heading .hsc-primary-btn {
+            width: 100%;
+        }
+
+    .hsc-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .hsc-stat-card {
+        min-height: 100px;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .hsc-stat-icon {
+        width: 36px;
+        height: 36px;
+        font-size: 16px;
+    }
+
+    .hsc-stat-card strong {
+        font-size: 20px;
+    }
+
+    .hsc-stat-card span,
+    .hsc-stat-card small {
+        font-size: 9px;
+    }
+
+    .hsc-panel {
+        padding: 15px 12px;
+    }
+
+    .hsc-panel-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+        .hsc-panel-heading h2 {
+            font-size: 14px;
+        }
+
+    .hsc-filters {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 10px;
+    }
+
+    .hsc-filter-employee {
+        grid-column: 1 / -1;
+    }
+
+    .hsc-search-btn,
+    .hsc-reset-btn {
+        width: 100%;
+    }
+
+    .hsc-table {
+        min-width: 850px;
+    }
+
+        .hsc-table th,
+        .hsc-table td {
+            padding: 12px 9px;
+        }
+
+    .hsc-note {
+        padding: 12px;
+    }
+
+    .hsc-modal-backdrop {
+        align-items: flex-end;
+        padding: 0;
+    }
+
+    .hsc-modal {
+        width: 100%;
+        max-height: 92vh;
+        padding: 20px 16px;
+        border-radius: 16px 16px 0 0;
+    }
+
+    .hsc-form-grid {
+        grid-template-columns: 1fr;
+        gap: 13px;
+    }
+
+    .hsc-field-full {
+        grid-column: auto;
+    }
+
+    .hsc-modal-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+        .hsc-modal-footer > div {
+            display: flex;
+            width: 100%;
+        }
+
+        .hsc-modal-footer button {
+            flex: 1;
+        }
+}
+
+@media (max-width: 380px) {
+    .hsc-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .hsc-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .hsc-filter-employee {
+        grid-column: auto;
+    }
+}
+

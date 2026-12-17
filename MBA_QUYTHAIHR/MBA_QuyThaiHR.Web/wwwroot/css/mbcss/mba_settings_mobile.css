@@ -1,0 +1,155 @@
+﻿
+@media (max-width: 767.98px) {
+    .settings-page {
+        width: 100%;
+        padding: 0 2px 25px;
+    }
+
+    .settings-heading {
+        gap: 12px;
+        margin-bottom: 17px;
+    }
+
+        .settings-heading h1 {
+            font-size: 25px;
+            line-height: 1.25;
+        }
+
+        .settings-heading p {
+            max-width: 270px;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+    .settings-heading-icon {
+        width: 43px;
+        height: 43px;
+        flex-shrink: 0;
+        border-radius: 12px;
+        font-size: 19px;
+    }
+
+    .settings-notice {
+        align-items: flex-start;
+        padding: 12px;
+        margin-bottom: 16px;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .settings-layout {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .settings-navigation {
+        position: static;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+        padding: 8px;
+    }
+
+    .settings-nav-item {
+        min-width: 0;
+        gap: 7px;
+        padding: 10px 8px;
+        font-size: 11px;
+    }
+
+    .settings-content {
+        gap: 12px;
+    }
+
+    .settings-card {
+        padding: 16px;
+        border-radius: 12px;
+    }
+
+    .settings-card-heading {
+        align-items: flex-start;
+        gap: 10px;
+        padding-bottom: 14px;
+    }
+
+    .settings-card-icon {
+        width: 35px;
+        height: 35px;
+        flex-shrink: 0;
+        font-size: 15px;
+    }
+
+    .settings-card-heading h2 {
+        font-size: 14px;
+    }
+
+    .settings-card-heading p {
+        font-size: 11px;
+        line-height: 1.55;
+    }
+
+    .settings-field {
+        padding: 10px 0;
+    }
+
+        .settings-field label {
+            font-size: 12px;
+        }
+
+        .settings-field .form-select {
+            width: 100%;
+            max-width: none;
+            min-height: 40px;
+            font-size: 12px;
+        }
+
+    .settings-option,
+    .settings-info-row {
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px 0;
+    }
+
+        .settings-option > div {
+            min-width: 0;
+        }
+
+        .settings-option strong,
+        .settings-info-row strong {
+            font-size: 12px;
+        }
+
+        .settings-option p {
+            font-size: 11px;
+            line-height: 1.55;
+        }
+
+    .settings-value {
+        max-width: 45%;
+        white-space: normal;
+        text-align: right;
+        font-size: 11px;
+    }
+
+    .settings-info-row span,
+    .settings-text-link {
+        font-size: 11px;
+    }
+}
+
+@media (max-width: 380px) {
+    .settings-navigation {
+        grid-template-columns: 1fr;
+    }
+
+    .settings-option,
+    .settings-info-row {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .settings-value {
+        max-width: 100%;
+        text-align: left;
+    }
+}

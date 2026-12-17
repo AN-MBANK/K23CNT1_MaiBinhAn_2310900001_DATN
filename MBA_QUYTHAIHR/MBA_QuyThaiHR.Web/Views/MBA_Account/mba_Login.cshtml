@@ -1,0 +1,76 @@
+@model MBA_QuyThaiHR.Web.MBA_Models.MBA_LoginViewModel
+@{
+    ViewData["Title"] = "Đăng nhập";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Đăng nhập - MBA-QuyThaiHR</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/mba_site.css" asp-append-version="true" />
+    <style>
+        .login-page { min-height: 100vh; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(380px, .95fr); background: #fff; }
+        .login-aside { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(28px, 5vw, 70px); color: #fff; background: radial-gradient(circle at 15% 15%, rgba(90,153,255,.45), transparent 32%), linear-gradient(145deg, #123c83, #155eef 58%, #0b3479); }
+        .login-brand { display: flex; align-items: center; gap: 12px; font-size: 20px; font-weight: 750; }
+        .login-brand-mark { display: grid; width: 44px; height: 44px; place-items: center; border: 1px solid rgba(255,255,255,.35); border-radius: 13px; background: rgba(255,255,255,.15); }
+        .login-aside-copy { max-width: 540px; margin: 70px 0; }
+        .login-aside-copy h1 { margin-bottom: 18px; font-size: clamp(32px, 4vw, 52px); font-weight: 800; letter-spacing: -.045em; line-height: 1.12; }
+        .login-aside-copy p { max-width: 440px; color: rgba(255,255,255,.78); font-size: 15px; line-height: 1.8; }
+        .login-aside-foot { color: rgba(255,255,255,.65); font-size: 12px; }
+        .login-main { display: grid; place-items: center; padding: 32px 24px; }
+        .login-card { width: 100%; max-width: 420px; }
+        .login-card h2 { margin-bottom: 8px; color: #17233c; font-size: 28px; font-weight: 800; letter-spacing: -.035em; }
+        .login-subtitle { margin-bottom: 30px; color: #758198; font-size: 13px; }
+        .login-card .form-label { margin-bottom: 7px; color: #34435e; font-size: 12px; font-weight: 700; }
+        .login-card .form-control { min-height: 47px; border-color: #dfe5ef; border-radius: 9px; font-size: 13px; }
+        .login-card .form-control:focus { border-color: #8bb2ff; box-shadow: 0 0 0 .2rem rgba(21,94,239,.12); }
+        .login-submit { min-height: 48px; margin-top: 8px; border-radius: 9px; font-size: 13px; font-weight: 700; }
+        .login-help { margin-top: 25px; color: #9aa4b5; font-size: 11px; text-align: center; }
+        @@media (max-width: 767.98px) { .login-page { grid-template-columns: 1fr; } .login-aside { min-height: 220px; padding: 24px; } .login-aside-copy { margin: 38px 0 12px; } .login-aside-copy h1 { font-size: 29px; } .login-aside-copy p { margin-bottom: 0; font-size: 12px; } .login-aside-foot { display: none; } .login-main { padding: 42px 24px; } }
+    </style>
+</head>
+<body>
+    <div class="login-page">
+        <section class="login-aside">
+            <div class="login-brand"><span class="login-brand-mark">Q</span><span>MBA-QuyThaiHR</span></div>
+            <div class="login-aside-copy">
+                <h1>Quản lý nhân sự<br />hiệu quả hơn.</h1>
+                <p>Nền tảng quản lý nhân sự, chấm công và tiền lương dành cho Công ty QuyThai.</p>
+            </div>
+            <div class="login-aside-foot">© @DateTime.Now.Year MBA-QuyThaiHR · Hệ thống quản lý nội bộ</div>
+        </section>
+        <main class="login-main">
+            <div class="login-card">
+                <h2>Đăng nhập</h2>
+                <p class="login-subtitle">Vui lòng nhập thông tin tài khoản để tiếp tục.</p>
+                <form asp-controller="MBA_Account" asp-action="mbaLogin" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2 small" role="alert"></div>
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label">Email</label>
+                        <input asp-for="Email" class="form-control" placeholder="name@quythai.vn" autocomplete="username" />
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label">Mật khẩu</label>
+                        <input asp-for="Password" class="form-control" placeholder="Nhập mật khẩu" autocomplete="current-password" />
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input asp-for="RememberMe" class="form-check-input" />
+                        <label asp-for="RememberMe" class="form-check-label small text-secondary">Ghi nhớ đăng nhập</label>
+                    </div>
+                    <button type="submit" class="btn btn-qt-primary w-100 login-submit">Đăng nhập hệ thống</button>
+                </form>
+                <p class="login-help">Nếu gặp sự cố đăng nhập, vui lòng liên hệ quản trị viên.</p>
+            </div>
+        </main>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+</body>
+</html>

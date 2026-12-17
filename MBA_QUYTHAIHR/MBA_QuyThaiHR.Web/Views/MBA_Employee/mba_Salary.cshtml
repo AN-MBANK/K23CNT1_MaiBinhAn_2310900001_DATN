@@ -1,0 +1,329 @@
+﻿
+@{
+    ViewData["Title"] = "Lương của tôi";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/desktopcss/mba_employee-salary.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/mbcss/mba_employee-salary_mobile.css" asp-append-version="true" />
+}
+
+<div class="ems-page">
+
+    <!-- HEADER -->
+    <header class="ems-header">
+        <div>
+            <span class="ems-eyebrow">EMPLOYEE PORTAL</span>
+            <h1>My Salary</h1>
+            <p>View your salary details, deductions and payment history.</p>
+        </div>
+
+        <div class="ems-header-date">
+            <span>TODAY</span>
+            <strong>@DateTime.Now.ToString("dd/MM/yyyy")</strong>
+        </div>
+    </header>
+
+    <!-- SALARY PERIOD -->
+    <section class="ems-panel">
+        <div class="ems-period-heading">
+            <div>
+                <h2>Salary Overview</h2>
+                <p>Your monthly payroll summary.</p>
+            </div>
+
+            <div class="ems-period-picker">
+                <i class="bi bi-calendar3"></i>
+            <input type="month"
+                   id="emsPeriod"
+                   value="@DateTime.Now.ToString("yyyy-MM")" />            </div>
+        </div>
+
+        <div class="ems-salary-highlight">
+            <div>
+                <span>NET SALARY</span>
+                <strong id="emsNetHighlight">—</strong>
+                <small>Take-home amount after deductions</small>
+            </div>
+            <div class="ems-salary-highlight-icon">
+                <i class="bi bi-wallet2"></i>
+            </div>
+        </div>
+
+        <div class="ems-summary-grid">
+
+            <article class="ems-summary-card">
+                <div class="ems-summary-icon blue">
+                    <i class="bi bi-cash-stack"></i>
+                </div>
+                <span>Base Salary</span>
+               <strong id="emsBaseSalary">—</strong>
+                <small>Contractual salary</small>
+            </article>
+
+            <article class="ems-summary-card">
+                <div class="ems-summary-icon green">
+                    <i class="bi bi-plus-circle"></i>
+                </div>
+                <span>Allowances & Bonus</span>
+              <strong id="emsAllowancesBonus">—</strong>
+                <small>Additional earnings</small>
+            </article>
+
+            <article class="ems-summary-card">
+                <div class="ems-summary-icon orange">
+                    <i class="bi bi-dash-circle"></i>
+                </div>
+                <span>Total Deductions</span>
+               <strong id="emsTotalDeductions">—</strong>
+                <small>Insurance, tax and others</small>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- SALARY DETAILS -->
+    <section class="ems-panel">
+
+        <div class="ems-panel-heading">
+            <div>
+                <h2>Salary Breakdown</h2>
+                <p>Detailed breakdown of your monthly earnings.</p>
+            </div>
+            <span class="ems-heading-icon">
+                <i class="bi bi-receipt"></i>
+            </span>
+        </div>
+
+        <div class="ems-breakdown">
+
+            <div class="ems-breakdown-group">
+                <div class="ems-breakdown-title">
+                    <i class="bi bi-plus-circle"></i>
+                    <strong>Earnings</strong>
+                </div>
+
+               <div class="ems-breakdown-row">
+                    <span>Base Salary</span>
+                    <strong id="emsDetailBase">—</strong>
+                </div>
+
+                <div class="ems-breakdown-row">
+                    <span>Allowances</span>
+                    <strong id="emsDetailAllowance">—</strong>
+                </div>
+
+                <div class="ems-breakdown-row">
+                    <span>Bonus</span>
+                    <strong id="emsDetailBonus">—</strong>
+                </div>
+
+                <div class="ems-breakdown-row">
+                    <span>Overtime / Other Income</span>
+                    <strong id="emsDetailOtherIncome">—</strong>
+                </div>
+
+                <div class="ems-breakdown-total">
+                    <span>Total Earnings</span>
+                    <strong id="emsGrossSalary">—</strong>
+                </div>
+            </div>
+
+            <div class="ems-breakdown-group deduction">
+                <div class="ems-breakdown-title">
+                    <i class="bi bi-dash-circle"></i>
+                    <strong>Deductions</strong>
+                </div>
+
+                <div class="ems-breakdown-row">
+                    <span>Social Insurance</span>
+                 <strong id="emsSocialInsurance">—</strong>
+                </div>
+
+                <div class="ems-breakdown-row">
+                    <span>Health Insurance</span>
+                   <strong id="emsHealthInsurance">—</strong>
+                </div>
+
+                <div class="ems-breakdown-row">
+                    <span>Unemployment Insurance</span>
+                    <strong id="emsUnemploymentInsurance">—</strong>
+                </div>
+
+                <div class="ems-breakdown-row">
+                    <span>Personal Income Tax</span>
+                    <strong id="emsPersonalIncomeTax">—</strong>
+                </div>
+
+                <div class="ems-breakdown-row">
+                    <span>Other Deductions</span>
+                    <strong id="emsOtherDeduction">—</strong>
+                </div>
+                <div class="ems-breakdown-total">
+                    <span>Total Deductions</span>
+                    <strong id="emsDetailDeductions">—</strong>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="ems-net-total">
+            <div>
+                <span>NET SALARY</span>
+                <small>Total earnings minus total deductions</small>
+            </div>
+            <strong id="emsNetSalary">—</strong>
+        </div>
+
+    </section>
+
+    <!-- PAYMENT INFORMATION -->
+    <section class="ems-panel">
+
+        <div class="ems-panel-heading">
+            <div>
+                <h2>Payment Information</h2>
+                <p>Payment status and payroll details.</p>
+            </div>
+            <span class="ems-heading-icon">
+                <i class="bi bi-bank"></i>
+            </span>
+        </div>
+
+        <div class="ems-payment-grid">
+
+            <div class="ems-payment-item">
+                <span>Payment Status</span>
+               <strong class="ems-payment-status" id="emsPaymentStatusText">—</strong>
+            </div>
+
+            <div class="ems-payment-item">
+                <span>Payment Date</span>
+              <strong id="emsPaymentDate">—</strong>
+            </div>
+
+            <div class="ems-payment-item">
+                <span>Payment Method</span>
+               <strong id="emsPaymentMethod">—</strong>
+            </div>
+
+            <div class="ems-payment-item">
+                <span>Transaction Reference</span>
+                <strong id="emsTransactionReference">—</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- PAYROLL HISTORY -->
+    <section class="ems-panel">
+
+        <div class="ems-panel-heading">
+            <div>
+                <h2>Payroll History</h2>
+                <p>Review your previous monthly salary records.</p>
+            </div>
+
+            <button type="button"
+                    class="ems-export"
+                    id="emsExportButton">
+                <i class="bi bi-download"></i>
+                Export
+            </button>                
+        </div>
+
+        <div class="ems-filters">
+
+            <div class="ems-field">
+                <label for="emsYear">Year</label>
+               <select id="emsYear">
+                <option value="">All years</option>
+            </select>
+            </div>
+
+            <div class="ems-field">
+                <label for="emsPaymentStatus">Payment Status</label>
+              <select id="emsPaymentStatus">
+                <option value="">All statuses</option>
+                <option value="Paid">Paid</option>
+                <option value="Pending">Pending</option>
+                <option value="Processing">Processing</option>
+                <option value="Unpaid">Unpaid</option>
+                <option value="Failed">Failed</option>
+            </select>
+            </div>
+
+          <button type="button" class="ems-search-button" id="emsSearchButton">
+                <i class="bi bi-search"></i>
+                Search
+            </button>
+
+        </div>
+
+        <div class="ems-table-wrap">
+            <table class="ems-table">
+                <thead>
+                    <tr>
+                        <th>PAYROLL PERIOD</th>
+                        <th>BASE SALARY</th>
+                        <th>ALLOWANCES & BONUS</th>
+                        <th>DEDUCTIONS</th>
+                        <th>NET SALARY</th>
+                        <th>PAYMENT DATE</th>
+                        <th>STATUS</th>
+                        <th>DETAILS</th>
+                    </tr>
+                </thead>
+
+                <tbody id="emsPayrollTableBody">
+                    <tr>
+                        <td colspan="8">
+                            <div class="ems-empty">
+                                <div class="ems-empty-icon">
+                                    <i class="bi bi-receipt-cutoff"></i>
+                                </div>
+                                <strong>No payroll records</strong>
+                                <span>Your monthly payroll history will appear here.</span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+     <div class="ems-pagination">
+            <span id="emsPaginationInfo">No records to display</span>
+            <div>
+                <button type="button" id="emsPrevPage" disabled>
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+                <span id="emsPageNumber">0 / 0</span>
+                <button type="button" id="emsNextPage" disabled>
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- NOTE -->
+    <section class="ems-note">
+        <i class="bi bi-info-circle"></i>
+        <div>
+            <strong>Salary Information</strong>
+            <p>
+                Your salary details are based on approved payroll records.
+                If you find any discrepancy in your salary or deductions,
+                please contact the Accountant or HR department for verification.
+            </p>
+        </div>
+    </section>
+
+</div>
+
+@section Scripts {
+<script src="~/js/mba_employee-salary.js" asp-append-version="true"
+        data-endpoint-salary-data="@Url.Action("SalaryData", "MBA_Employee")"
+        data-endpoint-export-salary-history="@Url.Action("ExportSalaryHistory", "MBA_Employee")"></script>
+}

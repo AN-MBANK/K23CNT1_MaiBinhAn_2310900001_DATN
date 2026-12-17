@@ -1,0 +1,566 @@
+﻿
+/* ==========================================
+   ADMIN REPORTS - MOBILE
+   File: mba_admin-reports_mobile.css
+   Desktop CSS remains separate.
+========================================== */
+
+@media (max-width: 767.98px) {
+
+    /* PAGE */
+    .adr-page {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 18px 14px 28px;
+        overflow-x: hidden;
+        box-sizing: border-box;
+    }
+
+    /* HEADER */
+    .adr-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        margin-bottom: 18px;
+    }
+
+    .adr-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+    }
+
+    .adr-heading h1 {
+        font-size: 22px;
+        line-height: 1.3;
+        margin: 7px 0;
+    }
+
+    .adr-heading p {
+        font-size: 11px;
+        line-height: 1.6;
+        max-width: 280px;
+    }
+
+    .adr-export-btn {
+        width: 100%;
+        min-height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 12px;
+    }
+
+    /* FILTER PANEL */
+    .adr-filter-panel {
+        width: 100%;
+        min-width: 0;
+        padding: 15px 13px;
+        margin-bottom: 20px;
+        border-radius: 13px;
+        box-sizing: border-box;
+    }
+
+    .adr-filter-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 14px;
+        font-size: 12px;
+    }
+
+    .adr-filter-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        width: 100%;
+    }
+
+    .adr-filter-item {
+        width: 100%;
+        min-width: 0;
+    }
+
+        .adr-filter-item label {
+            display: block;
+            font-size: 11px;
+            line-height: 1.4;
+            margin-bottom: 6px;
+        }
+
+        .adr-filter-item select {
+            width: 100%;
+            min-width: 0;
+            min-height: 42px;
+            font-size: 12px;
+            box-sizing: border-box;
+        }
+
+    .adr-filter-btn {
+        width: 100%;
+        min-height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        font-size: 12px;
+    }
+
+    /* SECTION HEADINGS */
+    .adr-section {
+        width: 100%;
+        min-width: 0;
+        margin-bottom: 20px;
+    }
+
+    .adr-section-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 7px;
+        margin-bottom: 13px;
+    }
+
+        .adr-section-heading h2 {
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .adr-section-heading p {
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+    .adr-updated {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    /* OVERVIEW STATS */
+    .adr-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+    }
+
+    .adr-stat-card {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        min-width: 0;
+        min-height: 135px;
+        padding: 13px 11px;
+        border-radius: 11px;
+        box-sizing: border-box;
+        gap: 8px;
+    }
+
+    .adr-stat-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 7px;
+    }
+
+        .adr-stat-top > span:first-child {
+            min-width: 0;
+            font-size: 11px;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+
+    .adr-stat-icon {
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9px;
+        font-size: 14px;
+    }
+
+    .adr-stat-card > strong {
+        font-size: 23px;
+        line-height: 1.2;
+    }
+
+    .adr-stat-card > small {
+        font-size: 10px;
+        line-height: 1.45;
+    }
+
+    /* REPORT CATEGORIES */
+    .adr-category-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+    }
+
+    .adr-category-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        min-width: 0;
+        min-height: 175px;
+        padding: 13px 11px;
+        border-radius: 11px;
+        box-sizing: border-box;
+    }
+
+    .adr-category-icon {
+        width: 35px;
+        height: 35px;
+        min-width: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        font-size: 15px;
+    }
+
+    .adr-category-content {
+        width: 100%;
+        min-width: 0;
+    }
+
+        .adr-category-content h3 {
+            font-size: 12px;
+            line-height: 1.4;
+            overflow-wrap: anywhere;
+        }
+
+        .adr-category-content p {
+            font-size: 10px;
+            line-height: 1.5;
+            margin-top: 5px;
+        }
+
+        .adr-category-content > span {
+            display: block;
+            font-size: 8px;
+            letter-spacing: 0.6px;
+            line-height: 1.4;
+            margin-top: 9px;
+            overflow-wrap: anywhere;
+        }
+
+    .adr-category-arrow {
+        position: absolute;
+        top: 15px;
+        right: 12px;
+        font-size: 12px;
+    }
+
+    /* ANALYTICS */
+    .adr-analytics-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+        width: 100%;
+        margin-bottom: 18px;
+    }
+
+    .adr-panel {
+        width: 100%;
+        min-width: 0;
+        padding: 15px 13px;
+        border-radius: 13px;
+        box-sizing: border-box;
+    }
+
+    .adr-panel-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+        .adr-panel-heading h2 {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .adr-panel-heading p {
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+    .adr-panel-icon {
+        width: 34px;
+        height: 34px;
+        min-width: 34px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9px;
+        font-size: 14px;
+    }
+
+    .adr-chart-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 180px;
+        padding: 18px 12px;
+        text-align: center;
+        gap: 9px;
+        box-sizing: border-box;
+    }
+
+    .adr-chart-empty-icon {
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        font-size: 20px;
+    }
+
+    .adr-chart-empty strong {
+        font-size: 12px;
+        line-height: 1.4;
+    }
+
+    .adr-chart-empty > span {
+        max-width: 240px;
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    /* RECENT REPORTS */
+    .adr-recent-panel {
+        margin-bottom: 15px;
+    }
+
+    .adr-table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 9px;
+    }
+
+    .adr-table {
+        width: 100%;
+        min-width: 680px;
+    }
+
+        .adr-table th,
+        .adr-table td {
+            padding: 11px 10px;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+    .adr-table-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-width: 250px;
+        padding: 25px 12px;
+        text-align: center;
+        white-space: normal;
+        gap: 8px;
+    }
+
+        .adr-table-empty > i {
+            font-size: 24px;
+        }
+
+        .adr-table-empty strong {
+            font-size: 12px;
+        }
+
+        .adr-table-empty span {
+            font-size: 10px;
+            line-height: 1.5;
+        }
+}
+
+/* FIX: EMPTY REPORT TABLE ON MOBILE */
+
+.adr-table:has(.adr-table-empty) {
+    width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+}
+
+    .adr-table:has(.adr-table-empty) thead {
+        display: none;
+    }
+
+    .adr-table:has(.adr-table-empty) tbody,
+    .adr-table:has(.adr-table-empty) tr {
+        width: 100%;
+    }
+
+    .adr-table:has(.adr-table-empty) td {
+        width: 100%;
+        padding: 0;
+    }
+
+.adr-table-empty {
+    width: 100%;
+    min-width: 0;
+    min-height: 165px;
+    padding: 22px 12px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-sizing: border-box;
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+
+    .adr-page {
+        padding-left: 11px;
+        padding-right: 11px;
+    }
+
+    .adr-heading h1 {
+        font-size: 20px;
+    }
+
+    .adr-heading p {
+        font-size: 10px;
+    }
+
+    .adr-filter-panel,
+    .adr-panel {
+        padding-left: 11px;
+        padding-right: 11px;
+    }
+
+    .adr-stat-card {
+        min-height: 130px;
+        padding: 11px 9px;
+    }
+
+    .adr-stat-top > span:first-child {
+        font-size: 10px;
+    }
+
+    .adr-stat-card > small {
+        font-size: 9px;
+    }
+
+    .adr-category-grid {
+        gap: 8px;
+    }
+
+    .adr-category-card {
+        min-height: 170px;
+        padding: 11px 9px;
+    }
+
+    .adr-category-content h3 {
+        font-size: 11px;
+    }
+
+    .adr-category-content p {
+        font-size: 9px;
+    }
+}
+
+/* =========================================
+   ADMIN SYSTEM REPORTS - RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+    .adr-role-report-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    #adrActivityTable {
+        min-width: 900px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .adr-filter-grid-system {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .adr-role-report-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+        .adr-role-report-grid .adr-category-card {
+            min-height: 145px;
+        }
+
+    .adr-status-report {
+        min-height: 165px;
+        gap: 20px;
+    }
+
+    .adr-status-line > div:first-child {
+        font-size: 11px;
+    }
+
+    .adr-status-line strong {
+        font-size: 11px;
+    }
+
+    .adr-status-track {
+        height: 8px;
+    }
+
+    .adr-status-total {
+        font-size: 11px;
+    }
+
+        .adr-status-total strong {
+            font-size: 14px;
+        }
+
+    .adr-activity-summary {
+        min-height: 150px;
+    }
+
+        .adr-activity-summary strong {
+            font-size: 32px;
+        }
+
+        .adr-activity-summary > span {
+            font-size: 12px;
+        }
+
+        .adr-activity-summary p {
+            font-size: 10px;
+        }
+
+    #adrActivityTable {
+        min-width: 850px;
+    }
+}
+
+@media (max-width: 380px) {
+    .adr-role-report-grid {
+        gap: 8px;
+    }
+
+        .adr-role-report-grid .adr-category-card {
+            min-height: 140px;
+            padding: 11px 9px;
+        }
+
+    .adr-activity-summary strong {
+        font-size: 29px;
+    }
+}

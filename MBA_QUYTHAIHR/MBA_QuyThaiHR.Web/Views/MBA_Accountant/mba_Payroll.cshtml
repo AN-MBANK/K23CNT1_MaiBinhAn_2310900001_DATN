@@ -1,0 +1,600 @@
+@{
+    ViewData["Title"] = "Bảng lương";
+}
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/desktopcss/mba_accountant-pages.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/mbcss/mba_accountant-payroll_mobile.css"
+          asp-append-version="true" />
+}
+
+<div class="acp-page">
+
+    <div class="acp-heading">
+        <div>
+            <span class="acp-eyebrow">PAYROLL MANAGEMENT</span>
+            <h1>Quản lý bảng lương</h1>
+            <p>Theo dõi, quản lý và kiểm tra thông tin tiền lương nhân viên.</p>
+        </div>
+        <button type="button" class="acp-primary-btn"
+                data-bs-toggle="modal" data-bs-target="#createPayrollModal">
+            <i class="bi bi-plus-lg"></i> Tạo bảng lương
+        </button>
+    </div>  
+
+    <section class="acp-filter">
+        <div class="acp-filter-title">
+            <i class="bi bi-funnel"></i>
+            <strong>Bộ lọc bảng lương</strong>
+        </div>
+        <div class="acp-filter-grid">
+            <div>
+                <label for="payrollMonth">Kỳ lương</label>
+                <input type="month" id="payrollMonth" />
+            </div>
+            <div>
+                <label for="payrollDepartment">Phòng ban</label>
+                <select id="payrollDepartment">
+                    <option value="">Tất cả phòng ban</option>
+                </select>
+            </div>
+            <div>
+                <label for="payrollStatus">Trạng thái</label>
+                <select id="payrollStatus">
+                    payrollStatus
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="Draft">Nháp</option>
+                    <option value="Pending">Chờ duyệt</option>
+                    <option value="Approved">Đã duyệt</option>
+                    <option value="Paid">Đã thanh toán</option>
+                </select>
+            </div>
+            <button type="button" class="acp-filter-btn" id="payrollFilterButton">
+                <i class="bi bi-search"></i> Lọc dữ liệu
+            </button>
+        </div>
+    </section>
+
+    <section class="acp-stats">
+        <article class="acp-stat">
+            <div class="acp-stat-top">
+                <span>Tổng quỹ lương</span>
+                <i class="bi bi-wallet2 blue"></i>
+            </div>
+            <strong id="statTotalPayroll">0 VNĐ</strong>
+            <small>Giá trị bảng lương kỳ hiện tại</small>
+        </article>
+        <article class="acp-stat">
+            <div class="acp-stat-top">
+                <span>Số nhân viên</span>
+                <i class="bi bi-people green"></i>
+            </div>
+            <strong id="statEmployeeCount">0</strong>
+            <small>Nhân viên trong kỳ lương</small>
+        </article>
+        <article class="acp-stat">
+            <div class="acp-stat-top">
+                <span>Chờ duyệt</span>
+                <i class="bi bi-hourglass-split orange"></i>
+            </div>
+            <strong id="statPendingCount">0</strong>
+            <small>Bảng lương cần xử lý</small>
+        </article>
+        <article class="acp-stat">
+            <div class="acp-stat-top">
+                <span>Đã thanh toán</span>
+                <i class="bi bi-check-circle purple"></i>
+            </div>
+            <strong id="statPaidCount">0</strong>
+            <small>Trạng thái thanh toán</small>
+        </article>
+    </section>
+
+    <section class="acp-panel">
+        <div class="acp-panel-heading">
+            <div>
+                <h2>Danh sách bảng lương</h2>
+                <p>Thông tin lương theo nhân viên và kỳ lương.</p>
+            </div>
+            <button type="button" class="acp-light-btn">
+                <i class="bi bi-download"></i> Xuất Excel
+            </button>
+        </div>
+
+        <div class="acp-search">
+            <i class="bi bi-search"></i>
+            <input type="search"
+                   id="payrollSearchInput"
+                   placeholder="Tìm theo tên hoặc mã nhân viên..." />
+        </div>
+
+        <div class="acp-table-wrap">
+            <table class="acp-table">
+                <thead>
+                    <tr>
+                        <th>MÃ NHÂN VIÊN</th>
+                        <th>HỌ VÀ TÊN</th>
+                        <th>PHÒNG BAN</th>
+                        <th>KỲ LƯƠNG</th>
+                        <th>LƯƠNG CƠ BẢN</th>
+                        <th>TỔNG THỰC NHẬN</th>
+                        <th>TRẠNG THÁI</th>
+                        <th>THAO TÁC</th>
+                    </tr>
+                </thead>
+                <tbody id="payrollTableBody">
+                    <tr>
+                        <td colspan="8">
+                            <div class="acp-empty">
+                                <i class="bi bi-hourglass-split"></i>
+                                <strong>Đang tải dữ liệu bảng lương...</strong>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="acp-pagination">
+            <div class="acp-pagination-info">
+                <span id="payrollPaginationInfo">
+                    Hiển thị 0–0 trong 0 kết quả
+                </span>
+
+                <select id="payrollPageSize">
+                    <option value="10" selected>10 dòng / trang</option>
+                    <option value="20">20 dòng / trang</option>
+                    <option value="50">50 dòng / trang</option>
+                </select>
+            </div>
+
+            <div class="acp-pagination-controls" id="payrollPagination">
+            </div>
+        </div>
+    </section>
+
+    <div class="acp-note">
+        <i class="bi bi-info-circle"></i>
+        Số liệu bảng lương sẽ được hiển thị sau khi kết nối dữ liệu nghiệp vụ.
+    </div>
+</div>
+
+<!-- CREATE PAYROLL UI: frontend form only; backend integration will be added later -->
+<div class="modal fade acp-payroll-modal" id="createPayrollModal" tabindex="-1"
+     aria-labelledby="createPayrollModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <form>
+                <div class="modal-header">
+                    <div>
+                        <span class="acp-eyebrow">PAYROLL MANAGEMENT</span>
+                        <h2 class="modal-title" id="createPayrollModalLabel">Tạo bảng lương</h2>
+                        <p class="acp-modal-subtitle">Nhập thông tin kỳ lương và các khoản thu nhập, khấu trừ của nhân viên.</p>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+
+                <div class="modal-body">
+                    <section class="acp-form-section">
+                        <div class="acp-form-section-heading">
+                            <span class="acp-form-icon"><i class="bi bi-calendar3"></i></span>
+                            <div>
+                                <h3>Thông tin kỳ lương</h3>
+                                <p>Xác định kỳ và thông tin lập bảng lương.</p>
+                            </div>
+                        </div>
+                        <div class="acp-form-grid acp-form-grid-3">
+                            <div class="acp-form-field acp-field-wide">
+                                <label for="payrollTitle">Tên bảng lương <span>*</span></label>
+                                <input id="payrollTitle" type="text" placeholder="VD: Bảng lương tháng 11/2026" />
+                            </div>
+                            <div class="acp-form-field">
+                                <label for="payrollPeriod">Kỳ lương <span>*</span></label>
+                                <input id="payrollPeriod" type="month" />
+                            </div>
+                            <div class="acp-form-field">
+                                <label for="payrollCreatedDate">Ngày lập</label>
+                                <input id="payrollCreatedDate" type="date" />
+                            </div>
+                            <div class="acp-form-field">
+                                <label for="payrollPaymentDate">Ngày dự kiến thanh toán</label>
+                                <input id="payrollPaymentDate" type="date" />
+                            </div>
+                            <div class="acp-form-field">
+                                <label for="payrollDepartmentCreate">Phòng ban</label>
+                                <select id="payrollDepartmentCreate">
+                                    <option value="">Chọn phòng ban</option>
+                                </select>
+                            </div>
+                            <div class="acp-form-field">
+                                <label for="payrollEmployee">Nhân viên <span>*</span></label>
+                                <select id="payrollEmployee">
+                                       <option value="">Đang tải danh sách nhân viên...</option>
+                                </select>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="acp-form-section">
+                        <div class="acp-form-section-heading">
+                            <span class="acp-form-icon"><i class="bi bi-cash-stack"></i></span>
+                            <div>
+                                <h3>Thông tin thu nhập</h3>
+                                <p>Các khoản lương và thu nhập phát sinh trong kỳ.</p>
+                            </div>
+                        </div>
+                        <div class="acp-form-grid acp-form-grid-3">
+                            <div class="acp-form-field">
+                                <label for="payrollBaseSalary">Lương cơ bản <span>*</span></label>
+                                <div class="acp-input-suffix">
+                                    <input id="payrollBaseSalary" type="number" min="0" step="1000" placeholder="0" />
+                                    <span>VNĐ</span>
+                                </div>
+                            </div>
+                            <div class="acp-form-field">
+                                <label for="payrollAllowance">Phụ cấp</label>
+                                <div class="acp-input-suffix">
+                                    <input id="payrollAllowance" type="number" min="0" step="1000" placeholder="0" />
+                                    <span>VNĐ</span>
+                                </div>
+                            </div>
+                            <div class="acp-form-field">
+                                <label for="payrollBonus">Thưởng</label>
+                                <div class="acp-input-suffix">
+                                    <input id="payrollBonus" type="number" min="0" step="1000" placeholder="0" />
+                                    <span>VNĐ</span>
+                                </div>
+                            </div>
+                            <div class="acp-form-field">
+                                <label for="payrollOvertime">Tiền tăng ca</label>
+                                <div class="acp-input-suffix">
+                                    <input id="payrollOvertime" type="number" min="0" step="1000" placeholder="0" />
+                                    <span>VNĐ</span>
+                                </div>
+                            </div>
+                            <div class="acp-form-field">
+                                <label for="payrollOtherIncome">Thu nhập khác</label>
+                                <div class="acp-input-suffix">
+                                    <input id="payrollOtherIncome" type="number" min="0" step="1000" placeholder="0" />
+                                    <span>VNĐ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="acp-form-section">
+                        <div class="acp-form-section-heading">
+                            <span class="acp-form-icon acp-form-icon-orange"><i class="bi bi-dash-circle"></i></span>
+                            <div>
+                                <h3>Các khoản khấu trừ</h3>
+                                <p>Nhập các khoản bảo hiểm, thuế và khấu trừ khác.</p>
+                            </div>
+                        </div>
+                        <div class="acp-form-grid acp-form-grid-3">
+                            <div class="acp-form-field">
+                                <label for="payrollSocialInsurance">BHXH</label>
+                                <div class="acp-input-suffix">
+                                    <input id="payrollSocialInsurance" type="number" min="0" step="1000" placeholder="0" />
+                                    <span>VNĐ</span>
+                                </div>
+                            </div>
+                            <div class="acp-form-field">
+                                <label for="payrollHealthInsurance">BHYT</label>
+                                <div class="acp-input-suffix">
+                                    <input id="payrollHealthInsurance" type="number" min="0" step="1000" placeholder="0" />
+                                    <span>VNĐ</span>
+                                </div>
+                            </div>
+                            <div class="acp-form-field">
+                                <label for="payrollUnemploymentInsurance">BHTN</label>
+                                <div class="acp-input-suffix">
+                                    <input id="payrollUnemploymentInsurance" type="number" min="0" step="1000" placeholder="0" />
+                                    <span>VNĐ</span>
+                                </div>
+                            </div>
+                            <div class="acp-form-field">
+                                <label for="payrollPersonalTax">Thuế TNCN</label>
+                                <div class="acp-input-suffix">
+                                    <input id="payrollPersonalTax" type="number" min="0" step="1000" placeholder="0" />
+                                    <span>VNĐ</span>
+                                </div>
+                            </div>
+                            <div class="acp-form-field">
+                                <label for="payrollOtherDeduction">Khấu trừ khác</label>
+                                <div class="acp-input-suffix">
+                                    <input id="payrollOtherDeduction" type="number" min="0" step="1000" placeholder="0" />
+                                    <span>VNĐ</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="acp-form-section acp-payroll-summary-section">
+                        <div class="acp-form-section-heading">
+                            <span class="acp-form-icon"><i class="bi bi-calculator"></i></span>
+                            <div>
+                                <h3>Tổng kết bảng lương</h3>
+                                <p>Khu vực hiển thị kết quả sau khi tích hợp xử lý tính lương.</p>
+                            </div>
+                        </div>
+                        <div class="acp-payroll-summary-grid">
+                            <div class="acp-summary-item">
+                                <span>Tổng thu nhập</span>
+                                <strong id="payrollTotalIncome">0 VNĐ</strong>
+                            </div>
+                            <div class="acp-summary-item">
+                                <span>Tổng khấu trừ</span>
+                                <strong id="payrollTotalDeduction">0 VNĐ</strong>
+                            </div>
+                            <div class="acp-summary-item acp-summary-net">
+                                <span>Thực lĩnh dự kiến</span>
+                                <strong id="payrollNetSalary">0 VNĐ</strong>
+                            </div>
+
+                        </div>
+                    </section>
+
+                    <div class="acp-form-field acp-payroll-note-field">
+                        <label for="payrollNote">Ghi chú</label>
+                        <textarea id="payrollNote" rows="3" placeholder="Nhập ghi chú cho bảng lương (nếu có)..."></textarea>
+                    </div>
+
+                    <div class="acp-form-required-note"><span>*</span> Trường thông tin bắt buộc</div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="acp-light-btn" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="acp-light-btn acp-draft-btn">
+                        <i class="bi bi-save"></i> Lưu nháp
+                    </button>
+                    <button type="button" class="acp-primary-btn">
+                        <i class="bi bi-check2-circle"></i> Tạo bảng lương
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+<!-- MODAL: CHI TIẾT BẢNG LƯƠNG -->
+<div class="modal fade acp-payroll-modal"
+     id="payrollDetailModal"
+     tabindex="-1"
+     aria-labelledby="payrollDetailModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <span class="acp-eyebrow">PAYROLL MANAGEMENT</span>
+                    <h2 class="modal-title" id="payrollDetailModalLabel">
+                        Chi tiết bảng lương
+                    </h2>
+                    <p class="acp-modal-subtitle">
+                        Thông tin thu nhập và các khoản khấu trừ của nhân viên.
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Đóng">
+                </button>
+            </div>
+
+            <div class="modal-body" id="payrollDetailContent">
+
+                <div class="acp-empty">
+                    <i class="bi bi-hourglass-split"></i>
+                    <strong>Đang tải thông tin bảng lương...</strong>
+                </div>
+
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="acp-light-btn"
+                        data-bs-dismiss="modal">
+                    Đóng
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<!-- MODAL: CHỈNH SỬA BẢNG LƯƠNG -->
+<div class="modal fade acp-payroll-modal"
+     id="editPayrollModal"
+     tabindex="-1"
+     aria-labelledby="editPayrollModalLabel"
+     aria-hidden="true">
+
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <div class="modal-header">
+                <div>
+                    <span class="acp-eyebrow">PAYROLL MANAGEMENT</span>
+                    <h2 class="modal-title" id="editPayrollModalLabel">
+                        Chỉnh sửa bảng lương
+                    </h2>
+                    <p class="acp-modal-subtitle" id="editPayrollEmployeeInfo">
+                        Thông tin nhân viên
+                    </p>
+                </div>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Đóng">
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <input type="hidden" id="editPayrollDetailId" />
+
+                <section class="acp-form-section">
+                    <div class="acp-form-section-heading">
+                        <span class="acp-form-icon">
+                            <i class="bi bi-cash-stack"></i>
+                        </span>
+                        <div>
+                            <h3>Thông tin thu nhập</h3>
+                            <p>Cập nhật các khoản lương và thu nhập.</p>
+                        </div>
+                    </div>
+
+                    <div class="acp-form-grid acp-form-grid-3">
+                        <div class="acp-form-field">
+                            <label>Lương cơ bản</label>
+                            <div class="acp-input-suffix">
+                                <input id="editPayrollBaseSalary" type="number" min="0" step="1000" />
+                                <span>VNĐ</span>
+                            </div>
+                        </div>
+
+                        <div class="acp-form-field">
+                            <label>Phụ cấp</label>
+                            <div class="acp-input-suffix">
+                                <input id="editPayrollAllowance" type="number" min="0" step="1000" />
+                                <span>VNĐ</span>
+                            </div>
+                        </div>
+
+                        <div class="acp-form-field">
+                            <label>Thưởng</label>
+                            <div class="acp-input-suffix">
+                                <input id="editPayrollBonus" type="number" min="0" step="1000" />
+                                <span>VNĐ</span>
+                            </div>
+                        </div>
+
+                        <div class="acp-form-field">
+                            <label>Tiền tăng ca</label>
+                            <div class="acp-input-suffix">
+                                <input id="editPayrollOvertime" type="number" min="0" step="1000" />
+                                <span>VNĐ</span>
+                            </div>
+                        </div>
+
+                        <div class="acp-form-field">
+                            <label>Thu nhập khác</label>
+                            <div class="acp-input-suffix">
+                                <input id="editPayrollOtherIncome" type="number" min="0" step="1000" />
+                                <span>VNĐ</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="acp-form-section">
+                    <div class="acp-form-section-heading">
+                        <span class="acp-form-icon acp-form-icon-orange">
+                            <i class="bi bi-dash-circle"></i>
+                        </span>
+                        <div>
+                            <h3>Các khoản khấu trừ</h3>
+                            <p>Cập nhật bảo hiểm, thuế và khấu trừ khác.</p>
+                        </div>
+                    </div>
+
+                    <div class="acp-form-grid acp-form-grid-3">
+                        <div class="acp-form-field">
+                            <label>BHXH</label>
+                            <div class="acp-input-suffix">
+                                <input id="editPayrollSocialInsurance" type="number" min="0" step="1000" />
+                                <span>VNĐ</span>
+                            </div>
+                        </div>
+
+                        <div class="acp-form-field">
+                            <label>BHYT</label>
+                            <div class="acp-input-suffix">
+                                <input id="editPayrollHealthInsurance" type="number" min="0" step="1000" />
+                                <span>VNĐ</span>
+                            </div>
+                        </div>
+
+                        <div class="acp-form-field">
+                            <label>BHTN</label>
+                            <div class="acp-input-suffix">
+                                <input id="editPayrollUnemploymentInsurance" type="number" min="0" step="1000" />
+                                <span>VNĐ</span>
+                            </div>
+                        </div>
+
+                        <div class="acp-form-field">
+                            <label>Thuế TNCN</label>
+                            <div class="acp-input-suffix">
+                                <input id="editPayrollPersonalTax" type="number" min="0" step="1000" />
+                                <span>VNĐ</span>
+                            </div>
+                        </div>
+
+                        <div class="acp-form-field">
+                            <label>Khấu trừ khác</label>
+                            <div class="acp-input-suffix">
+                                <input id="editPayrollOtherDeduction" type="number" min="0" step="1000" />
+                                <span>VNĐ</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="acp-form-section">
+                    <div class="acp-form-section-heading">
+                        <span class="acp-form-icon">
+                            <i class="bi bi-calendar-check"></i>
+                        </span>
+                        <div>
+                            <h3>Ngày công</h3>
+                            <p>Cập nhật số ngày công và ngày nghỉ hưởng lương.</p>
+                        </div>
+                    </div>
+
+                    <div class="acp-form-grid acp-form-grid-3">
+                        <div class="acp-form-field">
+                            <label>Tổng ngày công</label>
+                            <input id="editPayrollTotalWorkDays" type="number" min="0" step="0.5" />
+                        </div>
+
+                        <div class="acp-form-field">
+                            <label>Ngày nghỉ hưởng lương</label>
+                            <input id="editPayrollPaidLeaveDays" type="number" min="0" step="0.5" />
+                        </div>
+                    </div>
+                </section>
+
+                <div class="acp-form-field acp-payroll-note-field">
+                    <label>Ghi chú</label>
+                    <textarea id="editPayrollNote" rows="3"
+                              placeholder="Nhập ghi chú (nếu có)..."></textarea>
+                </div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button"
+                        class="acp-light-btn"
+                        data-bs-dismiss="modal">
+                    Hủy
+                </button>
+
+                <button type="button"
+                        class="acp-primary-btn"
+                        id="editPayrollSaveButton">
+                    <i class="bi bi-save"></i>
+                    Lưu thay đổi
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/mba_accountant-payroll.js" asp-append-version="true" ></script>
+}

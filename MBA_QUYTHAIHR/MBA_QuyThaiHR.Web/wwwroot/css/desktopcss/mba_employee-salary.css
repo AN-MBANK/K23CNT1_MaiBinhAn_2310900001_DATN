@@ -1,0 +1,722 @@
+﻿
+/* =========================================
+   EMPLOYEE SALARY - DESKTOP
+========================================= */
+
+.ems-page {
+    width: 100%;
+    min-width: 0;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    color: #1e293b;
+}
+
+/* HEADER */
+
+.ems-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.ems-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.ems-header h1 {
+    margin: 0;
+    color: #172033;
+    font-size: 27px;
+    font-weight: 750;
+}
+
+.ems-header p {
+    margin: 7px 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.ems-header-date {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: right;
+}
+
+    .ems-header-date span {
+        color: #94a3b8;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1px;
+    }
+
+    .ems-header-date strong {
+        color: #334155;
+        font-size: 14px;
+    }
+
+/* PANEL */
+
+.ems-panel {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .025);
+}
+
+.ems-panel-heading,
+.ems-period-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+    .ems-panel-heading h2,
+    .ems-period-heading h2 {
+        margin: 0;
+        color: #1e293b;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .ems-panel-heading p,
+    .ems-period-heading p {
+        margin: 5px 0 0;
+        color: #94a3b8;
+        font-size: 12px;
+    }
+
+.ems-heading-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 17px;
+}
+
+/* PERIOD PICKER */
+
+.ems-period-picker {
+    height: 39px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 11px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    color: #64748b;
+}
+
+    .ems-period-picker input {
+        border: none;
+        outline: none;
+        background: transparent;
+        color: #475569;
+        font-size: 12px;
+    }
+
+/* NET SALARY HIGHLIGHT */
+
+.ems-salary-highlight {
+    min-height: 145px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 28px;
+    margin-bottom: 17px;
+    border-radius: 13px;
+    background: linear-gradient(115deg, #1e40af, #2563eb);
+    color: #fff;
+}
+
+    .ems-salary-highlight > div:first-child {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .ems-salary-highlight span {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        opacity: .8;
+    }
+
+    .ems-salary-highlight strong {
+        font-size: 32px;
+        font-weight: 750;
+    }
+
+    .ems-salary-highlight small {
+        font-size: 11px;
+        opacity: .8;
+    }
+
+.ems-salary-highlight-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 17px;
+    background: rgba(255,255,255,.14);
+    font-size: 30px;
+}
+
+/* SUMMARY CARDS */
+
+.ems-summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.ems-summary-card {
+    min-height: 135px;
+    padding: 17px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border: 1px solid #edf1f6;
+    border-radius: 11px;
+}
+
+.ems-summary-icon {
+    width: 35px;
+    height: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 10px;
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+    .ems-summary-icon.blue {
+        background: #eff6ff;
+        color: #2563eb;
+    }
+
+    .ems-summary-icon.green {
+        background: #ecfdf5;
+        color: #059669;
+    }
+
+    .ems-summary-icon.orange {
+        background: #fff7ed;
+        color: #ea580c;
+    }
+
+.ems-summary-card > span {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.ems-summary-card > strong {
+    margin-top: 7px;
+    color: #1e293b;
+    font-size: 23px;
+    font-weight: 750;
+}
+
+.ems-summary-card > small {
+    margin-top: 3px;
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+/* BREAKDOWN */
+
+.ems-breakdown {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.ems-breakdown-group {
+    min-width: 0;
+    padding: 17px;
+    border: 1px solid #edf1f6;
+    border-radius: 11px;
+}
+
+.ems-breakdown-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 12px;
+    color: #059669;
+}
+
+    .ems-breakdown-title i {
+        font-size: 17px;
+    }
+
+    .ems-breakdown-title strong {
+        color: #334155;
+        font-size: 13px;
+    }
+
+.ems-breakdown-group.deduction .ems-breakdown-title {
+    color: #ea580c;
+}
+
+.ems-breakdown-row,
+.ems-breakdown-total {
+    min-height: 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+    .ems-breakdown-row span {
+        color: #64748b;
+        font-size: 11px;
+    }
+
+    .ems-breakdown-row strong {
+        color: #475569;
+        font-size: 12px;
+    }
+
+.ems-breakdown-total {
+    margin-top: 5px;
+    border-bottom: none;
+}
+
+    .ems-breakdown-total span {
+        color: #334155;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .ems-breakdown-total strong {
+        color: #1e293b;
+        font-size: 15px;
+        font-weight: 750;
+    }
+
+/* NET TOTAL */
+
+.ems-net-total {
+    min-height: 76px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 18px;
+    padding: 16px 19px;
+    border-radius: 10px;
+    background: #eff6ff;
+}
+
+    .ems-net-total > div {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .ems-net-total span {
+        color: #1e40af;
+        font-size: 12px;
+        font-weight: 750;
+        letter-spacing: .7px;
+    }
+
+    .ems-net-total small {
+        color: #64748b;
+        font-size: 10px;
+    }
+
+    .ems-net-total > strong {
+        color: #1e40af;
+        font-size: 23px;
+        font-weight: 750;
+    }
+
+/* PAYMENT INFORMATION */
+
+.ems-payment-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.ems-payment-item {
+    min-height: 78px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px;
+    border: 1px solid #edf1f6;
+    border-radius: 9px;
+}
+
+    .ems-payment-item > span {
+        color: #94a3b8;
+        font-size: 10px;
+    }
+
+    .ems-payment-item > strong {
+        color: #334155;
+        font-size: 12px;
+    }
+
+.ems-payment-status {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+    .ems-payment-status i {
+        color: #94a3b8;
+        font-size: 9px;
+    }
+
+/* EXPORT */
+
+.ems-export {
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 650;
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+/* FILTERS */
+
+.ems-filters {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr auto;
+    align-items: end;
+    gap: 13px;
+    margin-bottom: 20px;
+    padding: 16px;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.ems-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+    .ems-field label {
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .ems-field select {
+        width: 100%;
+        height: 39px;
+        padding: 0 10px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        background: #fff;
+        color: #94a3b8;
+        font-size: 11px;
+    }
+
+.ems-search-button {
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 15px;
+    border: none;
+    border-radius: 8px;
+    background: #eaf0ff;
+    color: #315fbd;
+    font-size: 11px;
+    font-weight: 650;
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+/* TABLE */
+
+.ems-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.ems-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+    .ems-table thead {
+        background: #f8fafc;
+    }
+
+    .ems-table th {
+        padding: 14px 12px;
+        border-bottom: 1px solid #e8edf4;
+        color: #64748b;
+        font-size: 10px;
+        font-weight: 700;
+        text-align: left;
+    }
+
+    .ems-table td {
+        padding: 12px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+/* EMPTY STATE */
+
+.ems-empty {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    text-align: center;
+    white-space: normal;
+}
+
+.ems-empty-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 4px;
+    border-radius: 13px;
+    background: #f1f5f9;
+    color: #94a3b8;
+    font-size: 21px;
+}
+
+.ems-empty strong {
+    color: #475569;
+    font-size: 13px;
+}
+
+.ems-empty span {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+/* PAGINATION */
+
+.ems-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 16px;
+    padding-top: 15px;
+    border-top: 1px solid #f1f5f9;
+}
+
+    .ems-pagination > span,
+    .ems-pagination > div {
+        color: #94a3b8;
+        font-size: 11px;
+    }
+
+    .ems-pagination > div {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+    }
+
+    .ems-pagination button {
+        width: 32px;
+        height: 32px;
+        border: 1px solid #e2e8f0;
+        border-radius: 7px;
+        background: #fff;
+        color: #94a3b8;
+        cursor: not-allowed;
+    }
+
+/* NOTE */
+
+.ems-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px 17px;
+    border-radius: 10px;
+    background: #f5f7fb;
+    color: #64748b;
+}
+
+    .ems-note > i {
+        color: #5274b5;
+        font-size: 17px;
+    }
+
+    .ems-note strong {
+        display: block;
+        margin-bottom: 5px;
+        color: #334155;
+        font-size: 12px;
+    }
+
+    .ems-note p {
+        margin: 0;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    /* =========================================
+   EMPLOYEE SALARY - READABILITY POLISH
+   DESKTOP ONLY
+========================================= */
+
+    /* Tăng độ tương phản chữ phụ */
+    .ems-panel-heading p,
+    .ems-period-heading p,
+    .ems-summary-card > small,
+    .ems-net-total small,
+    .ems-payment-item > span,
+    .ems-empty span,
+    .ems-pagination > span,
+    .ems-pagination > div,
+    .ems-note p {
+        color: #64748b;
+    }
+
+/* Nội dung chính */
+.ems-breakdown-row span,
+.ems-breakdown-row strong,
+.ems-payment-item > strong,
+.ems-field label,
+.ems-field select,
+.ems-period-picker input {
+    color: #334155;
+}
+
+/* Chữ chi tiết */
+.ems-breakdown-row span,
+.ems-breakdown-row strong,
+.ems-breakdown-total span,
+.ems-breakdown-total strong,
+.ems-payment-item > strong {
+    font-size: 13px;
+}
+
+/* Nhãn và mô tả */
+.ems-panel-heading p,
+.ems-period-heading p,
+.ems-summary-card > small,
+.ems-net-total small,
+.ems-payment-item > span,
+.ems-field label,
+.ems-pagination > span,
+.ems-pagination > div,
+.ems-note p {
+    font-size: 12px;
+}
+
+/* Viền rõ hơn */
+.ems-panel,
+.ems-summary-card,
+.ems-breakdown-group,
+.ems-payment-item {
+    border-color: #dbe3ef;
+}
+
+/* Bảng lương */
+.ems-table th {
+    color: #475569;
+    font-size: 11px;
+}
+
+.ems-table td {
+    color: #1e293b;
+    font-size: 13px;
+}
+
+/* Nút Export */
+.ems-export {
+    opacity: 1;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+    .ems-export:hover {
+        background: #1d4ed8;
+        box-shadow: 0 3px 9px rgba(37, 99, 235, .2);
+    }
+
+/* Nút Search */
+.ems-search-button {
+    opacity: 1;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+    .ems-search-button:hover {
+        background: #dbeafe;
+        color: #1d4ed8;
+    }
+
+    /* Trạng thái disabled */
+    .ems-export:disabled,
+    .ems-search-button:disabled,
+    .ems-pagination button:disabled {
+        opacity: .55;
+        cursor: not-allowed;
+    }
+
+/* Focus */
+.ems-field select:focus,
+.ems-period-picker:focus-within {
+    border-color: #93c5fd;
+    outline: 2px solid rgba(59, 130, 246, .12);
+}
+
+/* Pagination */
+.ems-pagination button {
+    color: #475569;
+    cursor: pointer;
+}
+
+    .ems-pagination button:disabled {
+        color: #94a3b8;
+    }
+
+/* Empty state */
+.ems-empty strong,
+.ems-note strong {
+    color: #1e293b;
+}

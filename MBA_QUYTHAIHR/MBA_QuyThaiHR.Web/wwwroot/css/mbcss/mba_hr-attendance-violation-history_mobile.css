@@ -1,0 +1,229 @@
+﻿/* =========================================
+   HR ATTENDANCE VIOLATION HISTORY - MOBILE
+   Desktop styles remain in desktopcss/
+========================================= */
+
+@media (max-width: 768px) {
+    .hvah-page {
+        width: 100%;
+        max-width: 100%;
+        padding: 18px 14px;
+        gap: 16px;
+    }
+
+    .hvah-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+        .hvah-heading > div {
+            min-width: 0;
+            width: 100%;
+        }
+
+        .hvah-heading h1 {
+            font-size: 21px;
+            line-height: 1.3;
+        }
+
+        .hvah-heading p {
+            font-size: 12px;
+            line-height: 1.55;
+        }
+
+    .hvah-refresh {
+        width: 100%;
+        min-height: 42px;
+    }
+
+    .hvah-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .hvah-stat {
+        min-height: 100px;
+        padding: 13px 11px;
+        gap: 10px;
+        border-radius: 10px;
+    }
+
+    .hvah-stat-icon {
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        font-size: 16px;
+    }
+
+    .hvah-stat span {
+        font-size: 10px;
+        line-height: 1.35;
+    }
+
+    .hvah-stat strong {
+        font-size: 21px;
+    }
+
+    .hvah-stat small {
+        font-size: 9px;
+        line-height: 1.35;
+    }
+
+    .hvah-panel {
+        padding: 15px 12px;
+        border-radius: 11px;
+    }
+
+    .hvah-panel-heading {
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+
+        .hvah-panel-heading h2 {
+            font-size: 14px;
+        }
+
+        .hvah-panel-heading p {
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+    .hvah-panel-icon {
+        width: 34px;
+        height: 34px;
+        font-size: 15px;
+    }
+
+    .hvah-record-label {
+        max-width: 120px;
+        padding: 7px 8px;
+        font-size: 9px;
+        white-space: nowrap;
+    }
+
+    .hvah-filters {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 11px;
+        padding: 12px;
+    }
+
+    .hvah-filter {
+        width: 100%;
+    }
+
+        .hvah-filter label {
+            font-size: 11px;
+        }
+
+        .hvah-filter input,
+        .hvah-filter select {
+            height: 42px;
+            font-size: 12px;
+        }
+
+    .hvah-filter-button {
+        width: 100%;
+        height: 42px;
+        margin-top: 2px;
+        font-size: 12px;
+    }
+
+    .hvah-table-wrap {
+        margin: 0 -2px;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .hvah-table {
+        min-width: 900px;
+    }
+
+        .hvah-table th,
+        .hvah-table td {
+            padding: 11px 10px;
+            font-size: 10px;
+        }
+
+    .hvah-empty {
+        min-height: 170px;
+        padding: 18px 12px;
+    }
+
+        .hvah-empty > i {
+            font-size: 29px;
+        }
+
+        .hvah-empty strong {
+            font-size: 12px;
+        }
+
+        .hvah-empty span {
+            max-width: 260px;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+    .hvah-footer {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 12px;
+        padding-top: 12px;
+    }
+
+        .hvah-footer > span,
+        .hvah-footer > div {
+            font-size: 10px;
+        }
+
+    .hvah-note {
+        gap: 9px;
+        padding: 12px;
+    }
+
+        .hvah-note > i {
+            font-size: 15px;
+        }
+
+        .hvah-note strong {
+            font-size: 11px;
+        }
+
+        .hvah-note p {
+            font-size: 10px;
+            line-height: 1.6;
+        }
+}
+
+@media (max-width: 380px) {
+    .hvah-page {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+
+    .hvah-stats {
+        gap: 8px;
+    }
+
+    .hvah-stat {
+        padding: 11px 9px;
+        gap: 8px;
+    }
+
+    .hvah-stat-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 14px;
+    }
+
+    .hvah-stat strong {
+        font-size: 19px;
+    }
+
+    .hvah-panel {
+        padding-right: 10px;
+        padding-left: 10px;
+    }
+}

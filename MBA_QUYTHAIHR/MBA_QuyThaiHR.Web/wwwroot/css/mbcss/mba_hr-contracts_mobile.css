@@ -1,0 +1,467 @@
+﻿
+/* =========================================
+   MBA-QUYTHAIHR - HR CONTRACTS MOBILE
+   File: mba_hr-contracts_mobile.css
+   ========================================= */
+
+/* TABLET */
+@media (max-width: 850px) {
+    .hr-contract-page {
+        width: 100%;
+        min-width: 0;
+        padding: 22px 18px;
+    }
+
+    .hr-contract-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+
+    .hr-contract-page {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 20px 14px;
+        overflow-x: clip;
+    }
+
+    /* PAGE HEADER */
+    .hr-contract-header {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .hr-contract-subtitle {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+    }
+
+    .hr-contract-header h1 {
+        font-size: 22px;
+        line-height: 1.35;
+        overflow-wrap: break-word;
+    }
+
+    .hr-contract-header p {
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .hr-contract-add {
+        width: 100%;
+        min-height: 43px;
+        justify-content: center;
+        font-size: 12px;
+    }
+
+    /* STATISTICS */
+    .hr-contract-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .hr-contract-stat {
+        display: flex;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        width: 100%;
+        min-width: 0;
+        min-height: 140px;
+        padding: 13px;
+        border-radius: 12px;
+    }
+
+        .hr-contract-stat > div:last-child {
+            width: 100%;
+            min-width: 0;
+        }
+
+    .hr-contract-stat-icon {
+        width: 36px;
+        height: 36px;
+        flex-shrink: 0;
+        border-radius: 10px;
+        font-size: 16px;
+    }
+
+    .hr-contract-stat span {
+        display: block;
+        font-size: 11px;
+        line-height: 1.45;
+        overflow-wrap: break-word;
+    }
+
+    .hr-contract-stat strong {
+        display: block;
+        margin: 5px 0;
+        font-size: 22px;
+        line-height: 1.3;
+    }
+
+    .hr-contract-stat small {
+        display: block;
+        font-size: 9px;
+        line-height: 1.5;
+        overflow-wrap: break-word;
+    }
+
+    /* CONTRACT PANEL */
+    .hr-contract-panel {
+        width: 100%;
+        min-width: 0;
+        padding: 15px 12px;
+        border-radius: 13px;
+        margin-bottom: 15px;
+        overflow: hidden;
+    }
+
+    .hr-contract-panel-header {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 15px;
+    }
+
+        .hr-contract-panel-header h2 {
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .hr-contract-panel-header p {
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+    .hr-contract-export {
+        width: 100%;
+        min-height: 40px;
+        justify-content: center;
+        font-size: 11px;
+    }
+
+    /* SEARCH AND FILTERS */
+    .hr-contract-filters {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 9px;
+        width: 100%;
+        margin-bottom: 15px;
+    }
+
+    .hr-contract-search {
+        width: 100%;
+        min-width: 0;
+        height: 42px;
+    }
+
+        .hr-contract-search input {
+            width: 100%;
+            min-width: 0;
+            font-size: 11px;
+        }
+
+            .hr-contract-search input::placeholder {
+                font-size: 10px;
+            }
+
+    .hr-contract-filters select {
+        width: 100%;
+        min-width: 0;
+        height: 42px;
+        font-size: 11px;
+    }
+
+    /* TABLE */
+    .hr-contract-table-wrap {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        border-radius: 9px;
+    }
+
+    .hr-contract-table {
+        width: 760px;
+        min-width: 760px;
+        table-layout: auto;
+    }
+
+        .hr-contract-table th {
+            padding: 12px 10px;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .hr-contract-table td {
+            padding: 12px 10px;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        /* EMPTY STATE */
+        .hr-contract-table:has(.hr-contract-empty) {
+            width: 100%;
+            min-width: 100%;
+            table-layout: fixed;
+        }
+
+            .hr-contract-table:has(.hr-contract-empty) thead {
+                display: none;
+            }
+
+            .hr-contract-table:has(.hr-contract-empty) tbody {
+                width: 100%;
+            }
+
+                .hr-contract-table:has(.hr-contract-empty) tbody tr {
+                    width: 100%;
+                }
+
+                .hr-contract-table:has(.hr-contract-empty) tbody td {
+                    width: 100%;
+                    padding: 0;
+                    border: 0;
+                    white-space: normal;
+                }
+
+    .hr-contract-empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        width: 100%;
+        min-width: 0;
+        min-height: 190px;
+        padding: 20px 12px;
+        text-align: center;
+        white-space: normal;
+        box-sizing: border-box;
+    }
+
+        .hr-contract-empty > i {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        .hr-contract-empty strong {
+            display: block;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .hr-contract-empty span {
+            display: block;
+            max-width: 250px;
+            margin-top: 5px;
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+    .hr-contract-empty-action {
+        max-width: 100%;
+        min-height: 39px;
+        margin-top: 12px;
+        padding: 9px 13px;
+        font-size: 11px;
+        white-space: normal;
+    }
+
+    /* PAGINATION */
+    .hr-contract-pagination {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        width: 100%;
+        padding-top: 13px;
+    }
+
+        .hr-contract-pagination > span {
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .hr-contract-pagination > div {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            width: 100%;
+            gap: 9px;
+        }
+
+    /* REMINDER */
+    .hr-contract-reminder {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        width: 100%;
+        padding: 13px;
+        border-radius: 11px;
+    }
+
+    .hr-contract-reminder-icon {
+        flex-shrink: 0;
+    }
+
+    .hr-contract-reminder strong {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .hr-contract-reminder p {
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    /* MODAL */
+    .hrc-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        padding: 10px;
+        align-items: center;
+        justify-content: center;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .hrc-modal {
+        width: 100%;
+        max-width: 100%;
+        max-height: calc(100dvh - 20px);
+        margin: auto;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+    .hrc-modal-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 16px;
+    }
+
+        .hrc-modal-header h2 {
+            font-size: 17px;
+            line-height: 1.4;
+        }
+
+        .hrc-modal-header p {
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+    .hrc-modal-body {
+        max-height: calc(100dvh - 190px);
+        padding: 15px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .hrc-form-section {
+        margin-bottom: 18px;
+    }
+
+    .hrc-section-title {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .hrc-form-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .hrc-field {
+        width: 100%;
+        min-width: 0;
+    }
+
+        .hrc-field label {
+            font-size: 11px;
+        }
+
+        .hrc-field input,
+        .hrc-field select {
+            width: 100%;
+            min-width: 0;
+            min-height: 42px;
+            font-size: 12px;
+        }
+
+        .hrc-field small {
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+    .hrc-note {
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    .hrc-modal-footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px 15px;
+    }
+
+    .hrc-cancel,
+    .hrc-submit {
+        flex: 1 1 120px;
+        min-height: 41px;
+        justify-content: center;
+        font-size: 11px;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+
+    .hr-contract-page {
+        padding: 16px 11px;
+    }
+
+    .hr-contract-header h1 {
+        font-size: 20px;
+    }
+
+    .hr-contract-stat {
+        min-height: 132px;
+        padding: 11px;
+    }
+
+        .hr-contract-stat span {
+            font-size: 10px;
+        }
+
+        .hr-contract-stat small {
+            font-size: 8px;
+        }
+
+    .hr-contract-panel {
+        padding: 13px 10px;
+    }
+
+    .hrc-modal-header {
+        padding: 13px;
+    }
+
+    .hrc-modal-body {
+        padding: 12px;
+    }
+}

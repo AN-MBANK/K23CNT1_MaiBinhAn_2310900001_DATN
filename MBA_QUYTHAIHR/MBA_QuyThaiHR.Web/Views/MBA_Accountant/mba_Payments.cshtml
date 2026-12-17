@@ -1,0 +1,298 @@
+@{
+    ViewData["Title"] = "Thanh toán";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/desktopcss/mba_accountant-pages.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/mbcss/mba_accountant-payments_mobile.css"
+          asp-append-version="true" />
+}
+
+<div class="acp-page">
+
+    <div class="acp-heading">
+        <div>
+            <span class="acp-eyebrow">PAYMENT MANAGEMENT</span>
+            <h1>Quản lý thanh toán</h1>
+            <p>Theo dõi tình hình chi trả lương và lịch sử thanh toán.</p>
+        </div>
+        <button type="button"
+                class="acp-light-btn"
+                id="btnExportPayments">
+            <i class="bi bi-download"></i> Xuất Excel
+        </button>
+    </div>
+
+    <section class="acp-filter">
+        <div class="acp-filter-title">
+            <i class="bi bi-funnel"></i>
+            <strong>Bộ lọc thanh toán</strong>
+        </div>
+        <div class="acp-filter-grid">
+            <div>
+                <label for="paymentFrom">Từ ngày</label>
+                <input type="date" id="paymentFrom" />
+            </div>
+            <div>
+                <label for="paymentTo">Đến ngày</label>
+                <input type="date" id="paymentTo" />
+            </div>
+            <div>
+                <label for="paymentStatus">Trạng thái</label>
+                <select id="paymentStatus">
+                    <option value="">Tất cả trạng thái</option>
+                    <option>Chờ thanh toán</option>
+                    <option>Đang xử lý</option>
+                    <option>Đã thanh toán</option>
+                    <option>Thất bại</option>
+                </select>
+            </div>
+            <button type="button" class="acp-filter-btn" id="btnFilterPayments">
+                <i class="bi bi-search"></i> Lọc dữ liệu
+            </button>
+        </div>
+    </section>
+
+    <section class="acp-stats">
+        <article class="acp-stat">
+            <div class="acp-stat-top">
+                <span>Tổng tiền cần chi</span>
+                <i class="bi bi-cash-stack blue"></i>
+            </div>
+            <strong id="statTotalAmount">—</strong>
+            <small>Tổng giá trị cần thanh toán</small>
+        </article>
+        <article class="acp-stat">
+            <div class="acp-stat-top">
+                <span>Đã thanh toán</span>
+                <i class="bi bi-check-circle green"></i>
+            </div>
+           	<strong id="statPaidAmount">—</strong>
+            <small>Giá trị đã hoàn tất</small>
+        </article>
+        <article class="acp-stat">
+            <div class="acp-stat-top">
+                <span>Chờ thanh toán</span>
+                <i class="bi bi-hourglass-split orange"></i>
+            </div>
+            <strong id="statPendingAmount">—</strong>
+            <small>Giao dịch đang chờ xử lý</small>
+        </article>
+        <article class="acp-stat">
+            <div class="acp-stat-top">
+                <span>Giao dịch lỗi</span>
+                <i class="bi bi-exclamation-circle purple"></i>
+            </div>
+            <strong id="statFailedCount">—</strong>
+            <small>Giao dịch cần kiểm tra</small>
+        </article>
+    </section>
+
+    <section class="acp-panel">
+        <div class="acp-panel-heading">
+            <div>
+                <h2>Lịch sử thanh toán</h2>
+                <p>Danh sách các giao dịch chi trả trong hệ thống.</p>
+            </div>
+            <button type="button"
+                class="acp-light-btn"
+                id="btnExportPayments"
+                onclick="window.location.href='/Accountant/ExportPayments?fromDate=' + encodeURIComponent(document.getElementById('paymentFrom').value) + '&toDate=' + encodeURIComponent(document.getElementById('paymentTo').value) + '&status=' + encodeURIComponent(document.getElementById('paymentStatus').value) + '&keyword=' + encodeURIComponent(document.getElementById('paymentSearch').value.trim())">
+            <i class="bi bi-download"></i> Xuất Excel
+            </button>
+        </div>
+
+        <div class="acp-search">
+            <i class="bi bi-search"></i>
+            <input type="search"
+       id="paymentSearch"
+       placeholder="Tìm theo mã giao dịch hoặc nhân viên..." />
+        </div>
+
+        <div class="acp-table-wrap">
+            <table class="acp-table">
+                <thead>
+                    <tr>
+                        <th>MÃ GIAO DỊCH</th>
+                        <th>NHÂN VIÊN</th>
+                        <th>KỲ LƯƠNG</th>
+                        <th>SỐ TIỀN</th>
+                        <th>PHƯƠNG THỨC</th>
+                        <th>NGÀY THANH TOÁN</th>
+                        <th>TRẠNG THÁI</th>
+                        <th>THAO TÁC</th>
+                    </tr>
+                </thead>
+                <tbody id="paymentTableBody">
+                    <tr>
+                        <td colspan="8">
+                            <div class="acp-empty">
+                                <i class="bi bi-hourglass-split"></i>
+                                <strong>Đang tải lịch sử thanh toán...</strong>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <div class="acp-note">
+        <i class="bi bi-info-circle"></i>
+        Dữ liệu giao dịch thanh toán được cập nhật từ hệ thống.
+    </div>
+</div>
+
+<!-- CREATE PAYMENT UI: frontend form only; backend integration will be added later -->
+<div class="modal fade acp-payment-modal" id="createPaymentModal" tabindex="-1"
+     aria-labelledby="createPaymentModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <form>
+                <div class="modal-header">
+                    <div>
+                        <span class="acp-eyebrow">PAYMENT MANAGEMENT</span>
+                        <h2 class="modal-title" id="createPaymentModalLabel">Tạo giao dịch thanh toán</h2>
+                        <p class="acp-modal-subtitle">Nhập thông tin giao dịch chi trả lương cho nhân viên.</p>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Đóng"></button>
+                </div>
+
+                <div class="modal-body">
+                    <section class="acp-form-section">
+                        <div class="acp-form-section-heading">
+                            <span class="acp-form-icon"><i class="bi bi-receipt"></i></span>
+                            <div>
+                                <h3>Thông tin giao dịch</h3>
+                                <p>Thông tin nhận diện và liên kết giao dịch với kỳ lương.</p>
+                            </div>
+                        </div>
+                        <div class="acp-form-grid acp-form-grid-3">
+                            <div class="acp-form-field">
+                                <label for="paymentCode">Mã giao dịch</label>
+                                <input id="paymentCode" type="text" placeholder="Tự động tạo khi kết nối hệ thống" disabled />
+                            </div>
+                            <div class="acp-form-field">
+                                <label for="paymentPayrollPeriod">Kỳ lương <span>*</span></label>
+                                <input id="paymentPayrollPeriod" type="month" />
+                            </div>
+                            <div class="acp-form-field">
+                                <label for="paymentEmployee">Nhân viên <span>*</span></label>
+                                <select id="paymentEmployee">
+                                    <option value="">Chọn nhân viên</option>
+                                </select>
+                            </div>
+                            <div class="acp-form-field">
+                                <label for="paymentPayrollRef">Bảng lương liên quan</label>
+                                <select id="paymentPayrollRef">
+                                    <option value="">Chọn bảng lương</option>
+                                </select>
+                            </div>
+                            <div class="acp-form-field">
+                                <label for="paymentAmount">Số tiền thanh toán <span>*</span></label>
+                                <div class="acp-input-suffix">
+                                    <input id="paymentAmount" type="number" min="0" step="1000"placeholder="Tự động lấy từ bảng lương" readonly />
+                                    <span>VNĐ</span>
+                                </div>
+                            </div>
+                            <div class="acp-form-field">
+                                <label for="paymentDateCreate">Ngày thanh toán</label>
+                                <input id="paymentDateCreate" type="date"  required/>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="acp-form-section">
+                        <div class="acp-form-section-heading">
+                            <span class="acp-form-icon"><i class="bi bi-credit-card"></i></span>
+                            <div>
+                                <h3>Phương thức thanh toán</h3>
+                                <p>Thông tin phương thức và tài khoản nhận tiền.</p>
+                            </div>
+                        </div>
+                        <div class="acp-form-grid acp-form-grid-3">
+                            <div class="acp-form-field">
+                                <label for="paymentMethodCreate">Phương thức <span>*</span></label>
+                                <select id="paymentMethodCreate" required>
+                                    <option value="">Chọn phương thức</option>
+                                    <option>Chuyển khoản ngân hàng</option>
+                                    <option>Tiền mặt</option>
+                                    <option>Ví điện tử</option>
+                                    <option>Khác</option>
+                                </select>
+                            </div>
+                            <div class="acp-form-field">
+                                <label for="paymentBank">Ngân hàng</label>
+                                <input id="paymentBank" type="text" placeholder="VD: Vietcombank" />
+                            </div>
+                            <div class="acp-form-field">
+                                <label for="paymentAccount">Số tài khoản nhận</label>
+                                <input id="paymentAccount" type="text" placeholder="Nhập số tài khoản" />
+                            </div>
+                            <div class="acp-form-field">
+                                <label for="paymentAccountName">Chủ tài khoản</label>
+                                <input id="paymentAccountName" type="text" placeholder="Tên chủ tài khoản" />
+                            </div>
+                            <div class="acp-form-field">
+                                <label for="paymentReference">Mã tham chiếu ngân hàng</label>
+                                <input id="paymentReference" type="text" placeholder="Nhập mã tham chiếu (nếu có)" />
+                            </div>
+                          <div class="acp-form-field">
+                                <label for="paymentStatusCreate">Trạng thái giao dịch</label>
+                                <input id="paymentStatusCreate"
+                                       type="text"
+                                       value="Chờ xử lý"
+                                       readonly />
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="acp-form-section">
+                        <div class="acp-form-section-heading">
+                            <span class="acp-form-icon acp-form-icon-orange"><i class="bi bi-chat-left-text"></i></span>
+                            <div>
+                                <h3>Thông tin bổ sung</h3>
+                                <p>Ghi chú và chứng từ liên quan đến giao dịch.</p>
+                            </div>
+                        </div>
+                        <div class="acp-form-grid acp-form-grid-2">
+                            <div class="acp-form-field">
+                                <label for="paymentDescription">Nội dung thanh toán</label>
+                                <input id="paymentDescription" type="text" placeholder="VD: Chi trả lương tháng 11/2026" />
+                            </div>
+                            <div class="acp-form-field">
+                                <label for="paymentAttachment">Chứng từ thanh toán</label>
+                                <input id="paymentAttachment" type="file" accept=".pdf,.png,.jpg,.jpeg" />
+                            </div>
+                            <div class="acp-form-field acp-payment-note-field">
+                                <label for="paymentNote">Ghi chú</label>
+                                <textarea id="paymentNote" rows="3" placeholder="Nhập ghi chú cho giao dịch (nếu có)..."></textarea>
+                            </div>
+                        </div>
+                    </section>
+
+                    <div class="acp-form-required-note"><span>*</span> Trường thông tin bắt buộc</div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="acp-light-btn" data-bs-dismiss="modal">Hủy</button>
+                    <button type="button" class="acp-light-btn acp-draft-btn">
+                        <i class="bi bi-save"></i> Lưu nháp
+                    </button>
+                    <button type="button" class="acp-primary-btn" id="btnCreatePayment">
+                        <i class="bi bi-check2-circle"></i> Tạo giao dịch
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="~/js/mba_accountant-payments.js" asp-append-version="true" ></script>
+}
+

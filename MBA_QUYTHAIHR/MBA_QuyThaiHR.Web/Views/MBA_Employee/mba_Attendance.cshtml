@@ -1,0 +1,268 @@
+﻿
+@{
+    ViewData["Title"] = "Chấm công của tôi";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/desktopcss/mba_employee-attendance.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/mbcss/mba_employee-attendance_mobile.css" asp-append-version="true" />
+}
+
+<div class="ema-page">
+
+    <!-- HEADER -->
+    <div class="ema-header">
+        <div>
+            <span class="ema-eyebrow">EMPLOYEE PORTAL</span>
+            <h1>My Attendance</h1>
+            <p>Track your daily attendance and working hours.</p>
+        </div>
+
+        <div class="ema-header-date">
+            <span>TODAY</span>
+            <strong>@DateTime.Now.ToString("dd/MM/yyyy")</strong>
+        </div>
+    </div>
+
+    <!-- MONTH SUMMARY -->
+    <section class="ema-summary">
+
+        <div class="ema-summary-heading">
+            <div>
+                <h2>Attendance Overview</h2>
+                <p>Your attendance summary for the selected period.</p>
+            </div>
+
+            <div class="ema-month-picker">
+                <i class="bi bi-calendar3"></i>
+                <input type="month"
+                       id="emaMonth"
+                       value="@DateTime.Now.ToString("yyyy-MM")" />
+            </div>
+        </div>
+
+        <div class="ema-stats">
+
+            <article class="ema-stat-card">
+                <div class="ema-stat-icon blue">
+                    <i class="bi bi-calendar-check"></i>
+                </div>
+                <span>Present Days</span>
+                <strong id="emaPresentDays">—</strong>
+                <small>Recorded attendance</small>
+            </article>
+
+            <article class="ema-stat-card">
+                <div class="ema-stat-icon orange">
+                    <i class="bi bi-clock-history"></i>
+                </div>
+                <span>Late Arrivals</span>
+                <strong id="emaLateArrivals">—</strong>
+                <small>Late check-in records</small>
+            </article>
+
+            <article class="ema-stat-card">
+                <div class="ema-stat-icon red">
+                    <i class="bi bi-box-arrow-right"></i>
+                </div>
+                <span>Early Departures</span>
+                <strong id="emaEarlyDepartures">—</strong>
+                <small>Early check-out records</small>
+            </article>
+
+            <article class="ema-stat-card">
+                <div class="ema-stat-icon green">
+                    <i class="bi bi-hourglass-split"></i>
+                </div>
+                <span>Total Working Hours</span>
+                <strong id="emaTotalWorkingHours">—</strong>
+                <small>Accumulated working time</small>
+            </article>
+
+        </div>
+    </section>
+
+    <!-- TODAY ATTENDANCE -->
+    <section class="ema-panel">
+
+        <div class="ema-panel-heading">
+            <div>
+                <h2>Today's Attendance</h2>
+                <p>Your check-in and check-out information.</p>
+            </div>
+
+            <span class="ema-heading-icon">
+                <i class="bi bi-clock"></i>
+            </span>
+        </div>
+
+        <div class="ema-today-grid">
+
+            <div class="ema-today-status">
+                <div class="ema-status-dot" id="emaTodayDot"></div>
+                <div>
+                    <strong id="emaTodayStatus">Attendance Information</strong>
+                    <span id="emaTodayStatusText">
+                        Today's attendance status will appear here.
+                    </span>
+                </div>
+            </div>
+
+            <div class="ema-time-card">
+                <div class="ema-time-icon">
+                    <i class="bi bi-box-arrow-in-right"></i>
+                </div>
+                <div>
+                    <span>Check-in</span>
+                    <strong id="emaTodayCheckIn">—</strong>
+                </div>
+            </div>
+
+            <div class="ema-time-card">
+                <div class="ema-time-icon">
+                    <i class="bi bi-box-arrow-left"></i>
+                </div>
+                <div>
+                    <span>Check-out</span>
+                    <strong id="emaTodayCheckOut">—</strong>
+                </div>
+            </div>
+
+            <div class="ema-time-card">
+                <div class="ema-time-icon">
+                    <i class="bi bi-stopwatch"></i>
+                </div>
+                <div>
+                    <span>Working Hours</span>
+                    <strong id="emaTodayWorkingHours">—</strong>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ATTENDANCE HISTORY -->
+    <section class="ema-panel">
+
+        <div class="ema-panel-heading">
+            <div>
+                <h2>Attendance History</h2>
+                <p>Review your daily attendance records.</p>
+            </div>
+
+            <button type="button"
+                    class="ema-export"
+                    id="emaExport">
+                <i class="bi bi-download"></i>
+                Export
+            </button>
+        </div>
+
+       
+                <!-- FILTERS -->
+                <div class="ema-filters">
+
+                    <div class="ema-filter">
+                        <label for="emaDateFrom">From date</label>
+                        <input type="date" id="emaDateFrom" />
+                    </div>
+
+                    <div class="ema-filter">
+                        <label for="emaDateTo">To date</label>
+                        <input type="date" id="emaDateTo" />
+                    </div>
+
+                    <div class="ema-filter">
+                        <label for="emaStatus">Attendance status</label>
+                        <select id="emaStatus">
+                            <option value="">All statuses</option>
+                            <option value="ontime">On time</option>
+                            <option value="late">Late</option>
+                            <option value="absent">Absent</option>
+                            <option value="leave">Leave</option>
+                            <option value="holiday">Holiday</option>
+                            <option value="pending">Pending</option>
+                        </select>
+                    </div>
+
+                    <button type="button" class="ema-filter-button" id="emaSearch">
+                        <i class="bi bi-search"></i>
+                        Search
+                    </button>
+
+                </div>
+
+
+        <!-- TABLE -->
+        <div class="ema-table-wrap">
+            <table class="ema-table">
+                <thead>
+                    <tr>
+                        <th>DATE</th>
+                        <th>SHIFT</th>
+                        <th>CHECK-IN</th>
+                        <th>CHECK-OUT</th>
+                        <th>WORKING HOURS</th>
+                        <th>STATUS</th>
+                        <th>NOTE</th>
+                    </tr>
+                </thead>
+
+                <tbody id="emaAttendanceRows">
+                    <tr>
+                        <td colspan="7">
+                            <div class="ema-empty">
+                                <div class="ema-empty-icon">
+                                    <i class="bi bi-calendar-x"></i>
+                                </div>
+                                <strong>Loading attendance records...</strong>
+                                <span>Please wait.</span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- PAGINATION -->
+        <div class="ema-pagination">
+
+            <span id="emaPaginationInfo">
+                No records to display
+            </span>
+
+            <div>
+                <button type="button" id="emaPrevPage" disabled>
+                    <i class="bi bi-chevron-left"></i>
+                </button>
+
+                <span id="emaPageInfo">0 / 0</span>
+
+                <button type="button" id="emaNextPage" disabled>
+                    <i class="bi bi-chevron-right"></i>
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- INFORMATION -->
+    <section class="ema-note">
+        <i class="bi bi-info-circle"></i>
+        <div>
+            <strong>Attendance Information</strong>
+            <p>
+                Attendance records are managed by the system.
+                If you notice an incorrect check-in or check-out record,
+                please contact the HR department or submit an attendance adjustment request.
+            </p>
+        </div>
+    </section>
+
+</div>
+@section Scripts {
+    <script src="~/js/mba_employee-attendance.js" asp-append-version="true"
+        data-endpoint-attendance-data="@Url.Action("AttendanceData", "MBA_Employee")"
+        data-endpoint-export-attendance="@Url.Action("ExportAttendance", "MBA_Employee")"></script>
+}

@@ -1,0 +1,240 @@
+﻿
+@{
+    ViewData["Title"] = "Báo cáo hệ thống";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/desktopcss/mba_admin-reports.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/mbcss/mba_admin-reports_mobile.css"
+          asp-append-version="true" />
+}
+
+<div class="adr-page">
+
+    <header class="adr-heading">
+        <div>
+            <span class="adr-eyebrow">SYSTEM ANALYTICS</span>
+            <h1>Báo cáo hệ thống</h1>
+            <p>Thống kê tài khoản, cơ cấu phân quyền và nhật ký hoạt động.</p>
+        </div>
+
+        <button type="button" class="adr-export-btn" id="adrExportBtn">
+            <i class="bi bi-download"></i>
+            Xuất CSV
+        </button>
+    </header>
+
+    <section class="adr-filter-panel">
+        <div class="adr-filter-title">
+            <i class="bi bi-funnel"></i>
+            <strong>Bộ lọc nhật ký hoạt động</strong>
+        </div>
+
+        <div class="adr-filter-grid adr-filter-grid-system">
+            <div class="adr-filter-item">
+                <label for="adrPeriod">Khoảng thời gian</label>
+                <select id="adrPeriod">
+                    <option value="all">Toàn bộ thời gian</option>
+                    <option value="today">Hôm nay</option>
+                    <option value="7">7 ngày gần đây</option>
+                    <option value="30">30 ngày gần đây</option>
+                </select>
+            </div>
+
+            <div class="adr-filter-item">
+                <label for="adrEntity">Đối tượng tác động</label>
+                <select id="adrEntity">
+                    <option value="">Tất cả đối tượng</option>
+                </select>
+            </div>
+
+            <div class="adr-filter-item">
+                <label for="adrAction">Loại thao tác</label>
+                <select id="adrAction">
+                    <option value="">Tất cả thao tác</option>
+                </select>
+            </div>
+
+            <button type="button" class="adr-filter-btn" id="adrApplyFilter">
+                <i class="bi bi-search"></i>
+                Áp dụng
+            </button>
+        </div>
+    </section>
+
+    <section class="adr-section">
+        <div class="adr-section-heading">
+            <div>
+                <h2>Tổng quan hệ thống</h2>
+                <p>Các chỉ số tài khoản và phân quyền hiện tại.</p>
+            </div>
+
+            <span class="adr-updated" id="adrUpdated">
+                <i class="bi bi-clock"></i>
+                Đang tải dữ liệu...
+            </span>
+        </div>
+
+        <div class="adr-stats">
+            <article class="adr-stat-card">
+                <div class="adr-stat-top">
+                    <span>Tổng tài khoản</span>
+                    <span class="adr-stat-icon blue">
+                        <i class="bi bi-people"></i>
+                    </span>
+                </div>
+                <strong id="reportTotalUsers">—</strong>
+                <small>Tài khoản trong hệ thống</small>
+            </article>
+
+            <article class="adr-stat-card">
+                <div class="adr-stat-top">
+                    <span>Đang hoạt động</span>
+                    <span class="adr-stat-icon green">
+                        <i class="bi bi-person-check"></i>
+                    </span>
+                </div>
+                <strong id="reportActiveUsers">—</strong>
+                <small>Tài khoản chưa bị khóa</small>
+            </article>
+
+            <article class="adr-stat-card">
+                <div class="adr-stat-top">
+                    <span>Tài khoản bị khóa</span>
+                    <span class="adr-stat-icon orange">
+                        <i class="bi bi-person-lock"></i>
+                    </span>
+                </div>
+                <strong id="reportLockedUsers">—</strong>
+                <small>Tài khoản đang bị khóa</small>
+            </article>
+
+            <article class="adr-stat-card">
+                <div class="adr-stat-top">
+                    <span>Vai trò hệ thống</span>
+                    <span class="adr-stat-icon purple">
+                        <i class="bi bi-shield-lock"></i>
+                    </span>
+                </div>
+                <strong id="reportTotalRoles">—</strong>
+                <small>Nhóm quyền được thiết lập</small>
+            </article>
+        </div>
+    </section>
+
+    <section class="adr-section">
+        <div class="adr-section-heading">
+            <div>
+                <h2>Phân tích phân quyền</h2>
+                <p>Số lượng tài khoản thuộc từng nhóm vai trò.</p>
+            </div>
+        </div>
+
+        <div class="adr-category-grid adr-role-report-grid"
+             id="adrRoleReport">
+            <article class="adr-category-card">
+                <div class="adr-category-content">
+                    <h3>Đang tải dữ liệu vai trò...</h3>
+                    <p>Vui lòng chờ trong giây lát.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="adr-analytics-grid">
+
+        <article class="adr-panel">
+            <div class="adr-panel-heading">
+                <div>
+                    <h2>Trạng thái tài khoản</h2>
+                    <p>Đối chiếu số tài khoản hoạt động và bị khóa.</p>
+                </div>
+
+                <span class="adr-panel-icon">
+                    <i class="bi bi-shield-check"></i>
+                </span>
+            </div>
+
+            <div class="adr-status-report" id="adrStatusReport">
+                <div class="adr-chart-empty">
+                    <strong>Đang tải dữ liệu...</strong>
+                </div>
+            </div>
+        </article>
+
+        <article class="adr-panel">
+            <div class="adr-panel-heading">
+                <div>
+                    <h2>Hoạt động hệ thống</h2>
+                    <p>Số bản ghi nhật ký được ghi nhận trong hệ thống.</p>
+                </div>
+
+                <span class="adr-panel-icon">
+                    <i class="bi bi-activity"></i>
+                </span>
+            </div>
+
+            <div class="adr-activity-summary">
+                <strong id="adrActivityCount">—</strong>
+                <span>Tổng bản ghi hoạt động</span>
+                <p>
+                    Dữ liệu được lấy từ bảng nhật ký hoạt động
+                    MBA_AuditLogs.
+                </p>
+            </div>
+        </article>
+
+    </section>
+
+    <section class="adr-panel adr-recent-panel">
+        <div class="adr-panel-heading">
+            <div>
+                <h2>Nhật ký hoạt động</h2>
+                <p>Danh sách thao tác đã được ghi nhận.</p>
+            </div>
+
+            <span class="adr-panel-icon">
+                <i class="bi bi-journal-text"></i>
+            </span>
+        </div>
+
+        <div class="adr-table-wrap">
+            <table class="adr-table" id="adrActivityTable">
+                <thead>
+                    <tr>
+                        <th>NGƯỜI THỰC HIỆN</th>
+                        <th>THAO TÁC</th>
+                        <th>ĐỐI TƯỢNG</th>
+                        <th>MÃ ĐỐI TƯỢNG</th>
+                        <th>CHI TIẾT</th>
+                        <th>THỜI GIAN</th>
+                    </tr>
+                </thead>
+
+                <tbody id="adrActivityBody">
+                    <tr>
+                        <td colspan="6">
+                            <div class="adr-table-empty">
+                                <i class="bi bi-hourglass-split"></i>
+                                <strong>Đang tải nhật ký hoạt động...</strong>
+                                <span>Vui lòng chờ trong giây lát.</span>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+@section Scripts {
+
+    
+    <script src="~/js/mba_admin-reports.js" data-endpoint-dashboard-data="@Url.Action("DashboardData", "MBA_Admin")" asp-append-version="true"></script>
+
+}

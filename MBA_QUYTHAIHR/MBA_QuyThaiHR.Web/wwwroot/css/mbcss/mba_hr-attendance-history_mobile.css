@@ -1,0 +1,388 @@
+﻿
+/* =========================================
+   MBA-QUYTHAIHR - HR ATTENDANCE HISTORY
+   MOBILE CSS
+   ========================================= */
+
+/* TABLET */
+@media (max-width: 850px) {
+    .hrah-page {
+        width: 100%;
+        min-width: 0;
+        padding: 22px 18px;
+        overflow-x: clip;
+    }
+
+    .hrah-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .hrah-filters {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+
+    .hrah-page {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 20px 14px;
+        overflow-x: clip;
+    }
+
+    /* PAGE HEADER */
+    .hrah-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .hrah-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.3px;
+        margin-bottom: 7px;
+    }
+
+    .hrah-heading h1 {
+        font-size: 23px;
+        line-height: 1.3;
+    }
+
+    .hrah-heading p {
+        max-width: 340px;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .hrah-export {
+        width: 100%;
+        min-height: 42px;
+        justify-content: center;
+        font-size: 11px;
+    }
+
+    /* STATISTICS */
+    .hrah-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    .hrah-stat {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        min-width: 0;
+        min-height: 120px;
+        padding: 13px;
+        border-radius: 12px;
+    }
+
+    .hrah-stat-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 35px;
+        height: 35px;
+        flex-shrink: 0;
+        border-radius: 10px;
+        font-size: 16px;
+    }
+
+    .hrah-stat > div:last-child {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .hrah-stat span {
+        display: block;
+        font-size: 10px;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+    }
+
+    .hrah-stat strong {
+        display: block;
+        margin: 4px 0;
+        font-size: 22px;
+        line-height: 1.25;
+    }
+
+    .hrah-stat small {
+        display: block;
+        font-size: 9px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+    }
+
+    /* PANELS */
+    .hrah-panel {
+        width: 100%;
+        min-width: 0;
+        padding: 15px 13px;
+        margin-bottom: 14px;
+        border-radius: 13px;
+    }
+
+    .hrah-panel-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+        .hrah-panel-heading > div {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .hrah-panel-heading h2 {
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .hrah-panel-heading p {
+            font-size: 10px;
+            line-height: 1.55;
+        }
+
+    .hrah-panel-icon {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9px;
+        font-size: 14px;
+    }
+
+    .hrah-record-label {
+        max-width: 115px;
+        min-width: 0;
+        padding: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-size: 10px;
+        line-height: 1.4;
+        text-align: center;
+        overflow-wrap: anywhere;
+    }
+
+    /* FILTERS */
+    .hrah-filters {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .hrah-filter {
+        width: 100%;
+        min-width: 0;
+    }
+
+        .hrah-filter label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 11px;
+            line-height: 1.4;
+        }
+
+        .hrah-filter input,
+        .hrah-filter select {
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
+            height: 42px;
+            font-size: 11px;
+        }
+
+    .hrah-filter-button {
+        width: 100%;
+        min-height: 42px;
+        justify-content: center;
+        font-size: 11px;
+    }
+
+    /* HISTORY TABLE */
+    .hrah-table-wrap {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        border-radius: 9px;
+    }
+
+    .hrah-table {
+        width: 900px;
+        min-width: 900px;
+        table-layout: auto;
+    }
+
+        .hrah-table th {
+            padding: 12px 10px;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .hrah-table td {
+            padding: 12px 10px;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+    .hrah-empty {
+        min-height: 210px;
+        padding: 22px 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        white-space: normal;
+        text-align: center;
+    }
+
+        .hrah-empty > i {
+            font-size: 28px;
+            margin-bottom: 3px;
+        }
+
+        .hrah-empty strong {
+            font-size: 12px;
+            line-height: 1.5;
+            white-space: normal;
+        }
+
+        .hrah-empty span {
+            max-width: 260px;
+            font-size: 10px;
+            line-height: 1.6;
+            white-space: normal;
+        }
+
+    /* TABLE FOOTER */
+    .hrah-footer {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding-top: 13px;
+    }
+
+        .hrah-footer > span {
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .hrah-footer > div {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 9px;
+        }
+
+        .hrah-footer button {
+            min-width: 36px;
+            min-height: 36px;
+            border-radius: 9px;
+            font-size: 12px;
+        }
+
+        .hrah-footer > div > span {
+            font-size: 11px;
+        }
+
+    /* INFORMATION */
+    .hrah-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        width: 100%;
+        min-width: 0;
+        padding: 14px;
+        border-radius: 12px;
+    }
+
+        .hrah-note > i {
+            flex-shrink: 0;
+            font-size: 17px;
+            margin-top: 2px;
+        }
+
+        .hrah-note strong {
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .hrah-note p {
+            font-size: 10px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+
+    .hrah-page {
+        padding: 16px 11px;
+    }
+
+    .hrah-heading h1 {
+        font-size: 21px;
+    }
+
+    .hrah-stat {
+        min-height: 112px;
+        padding: 10px;
+    }
+
+        .hrah-stat span {
+            font-size: 9px;
+        }
+
+        .hrah-stat strong {
+            font-size: 20px;
+        }
+
+        .hrah-stat small {
+            font-size: 8px;
+        }
+
+    .hrah-panel {
+        padding: 13px 10px;
+    }
+
+    .hrah-panel-heading h2 {
+        font-size: 14px;
+    }
+
+    .hrah-record-label {
+        max-width: 100px;
+        font-size: 9px;
+    }
+
+    .hrah-empty {
+        min-height: 190px;
+        padding: 18px 10px;
+    }
+}

@@ -1,0 +1,75 @@
+/* =========================================================
+   QUYTHAI HR - PUBLIC LANDING PAGE
+   MOBILE OVERRIDES ONLY
+========================================================= */
+@media (max-width: 767.98px) {
+    .landing-container { width: calc(100% - 36px); }
+
+    .landing-header { height: 68px; }
+    .landing-nav { gap: 10px; }
+    .landing-brand { gap: 8px; }
+    .landing-brand-mark { width: 37px; height: 37px; border-radius: 11px; font-size: 17px; }
+    .landing-brand-copy strong { font-size: 14px; }
+    .landing-brand-copy small { font-size: 6px; letter-spacing: .8px; }
+    .landing-nav-links { display: none; }
+    .landing-login-btn { min-height: 39px; padding: 0 12px; gap: 6px; font-size: 10px; }
+
+    .landing-hero-grid {
+        min-height: auto; grid-template-columns: 1fr; gap: 12px;
+        padding-top: 55px; padding-bottom: 48px;
+    }
+    .landing-hero-copy { padding: 0; }
+    .landing-eyebrow { font-size: 8px; letter-spacing: 1px; }
+    .landing-hero h1 { margin: 20px 0 13px; font-size: clamp(36px, 10vw, 47px); letter-spacing: -1.8px; }
+    .landing-hero-description { font-size: 12px; line-height: 1.8; }
+    .landing-hero-actions { align-items: stretch; flex-direction: column; gap: 9px; margin-top: 23px; }
+    .landing-primary-btn, .landing-secondary-btn { width: 100%; min-height: 47px; font-size: 11px; }
+    .landing-trust-line { align-items: flex-start; flex-direction: column; gap: 8px; margin-top: 20px; font-size: 9px; }
+    .landing-trust-dot { display: none; }
+
+    .landing-visual { min-height: 345px; margin: 8px -4px 0; }
+    .landing-visual-glow { width: 310px; height: 310px; }
+    .landing-orbit-one { width: 320px; height: 320px; }
+    .landing-orbit-two { width: 270px; height: 270px; }
+    .landing-dashboard { width: min(100%, 365px); padding: 15px; border-radius: 14px; transform: none; }
+    .landing-dashboard-welcome { padding: 16px 0 13px; }
+    .landing-dashboard-welcome strong { font-size: 16px; }
+    .landing-stat-card { min-height: 100px; padding: 10px; }
+    .landing-float-left { left: -3px; bottom: 13px; }
+    .landing-float-right { right: -2px; top: 4px; }
+    .landing-float-card { padding: 8px 10px; }
+
+    .landing-intro { padding: 53px 0; }
+    .landing-intro-inner { grid-template-columns: 1fr; gap: 17px; }
+    .landing-intro h2 { font-size: 27px; }
+    .landing-intro-inner > p { font-size: 11px; }
+
+    .landing-features { padding: 55px 0; }
+    .landing-section-heading { margin-bottom: 25px; text-align: left; }
+    .landing-section-heading h2 { font-size: 25px; line-height: 1.25; }
+    .landing-section-heading p { font-size: 11px; line-height: 1.7; }
+    .landing-feature-grid { grid-template-columns: 1fr; gap: 11px; }
+    .landing-feature-card { min-height: 205px; padding: 19px; }
+    .feature-number { margin-top: 15px; }
+    .landing-feature-card h3 { font-size: 14px; }
+    .landing-feature-card p { max-width: 290px; font-size: 10px; }
+
+    .landing-workflow { padding: 57px 0; }
+    .landing-workflow-inner { grid-template-columns: 1fr; gap: 28px; }
+    .workflow-copy h2 { font-size: 30px; }
+    .workflow-copy p { font-size: 11px; }
+    .workflow-steps { padding: 19px 15px; }
+    .workflow-step { gap: 10px; }
+    .workflow-step-icon { width: 38px; height: 38px; flex-basis: 38px; }
+    .workflow-step b { font-size: 11px; }
+    .workflow-step small { font-size: 9px; }
+    .workflow-connector { margin-left: 57px; }
+
+    .landing-footer { padding: 20px 0; }
+    .landing-footer-inner { align-items: flex-start; flex-direction: column; gap: 13px; }
+    .landing-copyright { font-size: 9px; }
+    .landing-logo {
+        width: 150px;
+        max-height: 45px;
+    }
+}

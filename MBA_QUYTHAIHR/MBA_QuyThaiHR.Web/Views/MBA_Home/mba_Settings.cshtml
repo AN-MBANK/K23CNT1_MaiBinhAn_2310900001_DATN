@@ -1,0 +1,203 @@
+﻿@{
+    ViewData["Title"] = "Cài đặt";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/desktopcss/mba_settings.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/mbcss/mba_settings_mobile.css" asp-append-version="true" />
+}
+
+<div class="settings-page">
+    <div class="settings-heading">
+        <div>
+            <span class="settings-eyebrow">HỆ THỐNG</span>
+            <h1>Cài đặt</h1>
+            <p>Quản lý tùy chọn và thiết lập sử dụng MBA-QuyThaiHR.</p>
+        </div>
+        <span class="settings-heading-icon"><i class="bi bi-gear"></i></span>
+    </div>
+
+    <div class="settings-notice">
+        <i class="bi bi-info-circle"></i>
+        <span>Đây là giao diện thiết lập. Các tùy chọn hiện chưa được lưu vào hệ thống.</span>
+    </div>
+
+    <div class="settings-layout">
+        <aside class="settings-navigation">
+            <a href="#general" class="settings-nav-item active">
+                <i class="bi bi-sliders"></i> Chung
+            </a>
+            <a href="#appearance" class="settings-nav-item">
+                <i class="bi bi-palette"></i> Giao diện
+            </a>
+            <a href="#notifications" class="settings-nav-item">
+                <i class="bi bi-bell"></i> Thông báo
+            </a>
+            <a href="#security" class="settings-nav-item">
+                <i class="bi bi-shield-lock"></i> Bảo mật
+            </a>
+            <a href="#about" class="settings-nav-item">
+                <i class="bi bi-info-circle"></i> Thông tin hệ thống
+            </a>
+        </aside>
+
+        <div class="settings-content">
+            <section class="settings-card" id="general">
+                <div class="settings-card-heading">
+                    <div class="settings-card-icon"><i class="bi bi-sliders"></i></div>
+                    <div>
+                        <h2>Cài đặt chung</h2>
+                        <p>Tùy chỉnh các thông tin hiển thị cơ bản.</p>
+                    </div>
+                </div>
+
+                <div class="settings-field">
+                    <label>Ngôn ngữ hệ thống</label>
+                    <select class="form-select" disabled>
+                        <option selected>Tiếng Việt</option>
+                        <option>English</option>
+                    </select>
+                </div>
+
+                <div class="settings-field">
+                    <label>Múi giờ</label>
+                    <select class="form-select" disabled>
+                        <option selected>(UTC+07:00) Bangkok, Hanoi, Jakarta</option>
+                    </select>
+                </div>
+
+                <div class="settings-field">
+                    <label>Định dạng ngày</label>
+                    <select class="form-select" disabled>
+                        <option selected>DD/MM/YYYY</option>
+                        <option>MM/DD/YYYY</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="settings-card" id="appearance">
+                <div class="settings-card-heading">
+                    <div class="settings-card-icon"><i class="bi bi-palette"></i></div>
+                    <div>
+                        <h2>Giao diện</h2>
+                        <p>Thiết lập cách hiển thị không gian làm việc.</p>
+                    </div>
+                </div>
+
+                <div class="settings-option">
+                    <div>
+                        <strong>Chế độ hiển thị</strong>
+                        <p>Giao diện sáng đang được sử dụng.</p>
+                    </div>
+                    <span class="settings-value">Light mode</span>
+                </div>
+
+                <div class="settings-option">
+                    <div>
+                        <strong>Màu chủ đạo</strong>
+                        <p>Tông xanh navy theo nhận diện MBA-QuyThaiHR.</p>
+                    </div>
+                    <span class="settings-color-preview"></span>
+                </div>
+
+                <div class="settings-option">
+                    <div>
+                        <strong>Thanh điều hướng</strong>
+                        <p>Thanh điều hướng bên trái màn hình.</p>
+                    </div>
+                    <span class="settings-value">Sidebar</span>
+                </div>
+            </section>
+
+            <section class="settings-card" id="notifications">
+                <div class="settings-card-heading">
+                    <div class="settings-card-icon"><i class="bi bi-bell"></i></div>
+                    <div>
+                        <h2>Thông báo</h2>
+                        <p>Quản lý các loại thông báo bạn muốn nhận.</p>
+                    </div>
+                </div>
+
+                <div class="settings-option">
+                    <div>
+                        <strong>Thông báo phê duyệt</strong>
+                        <p>Cập nhật khi yêu cầu được xử lý.</p>
+                    </div>
+                    <input type="checkbox" class="form-check-input" checked disabled />
+                </div>
+
+                <div class="settings-option">
+                    <div>
+                        <strong>Thông báo chấm công</strong>
+                        <p>Nhắc nhở và cập nhật tình trạng chấm công.</p>
+                    </div>
+                    <input type="checkbox" class="form-check-input" checked disabled />
+                </div>
+
+                <div class="settings-option">
+                    <div>
+                        <strong>Thông báo bảng lương</strong>
+                        <p>Cập nhật khi có thông tin lương mới.</p>
+                    </div>
+                    <input type="checkbox" class="form-check-input" checked disabled />
+                </div>
+            </section>
+
+            <section class="settings-card" id="security">
+                <div class="settings-card-heading">
+                    <div class="settings-card-icon"><i class="bi bi-shield-lock"></i></div>
+                    <div>
+                        <h2>Bảo mật tài khoản</h2>
+                        <p>Các thông tin và tùy chọn bảo mật cá nhân.</p>
+                    </div>
+                </div>
+
+                <div class="settings-option">
+                    <div>
+                        <strong>Hồ sơ cá nhân</strong>
+                        <p>Xem thông tin tài khoản đang sử dụng.</p>
+                    </div>
+                    <a asp-controller="Account" asp-action="Profile" class="settings-text-link">
+                        Xem hồ sơ <i class="bi bi-arrow-up-right"></i>
+                    </a>
+                </div>
+
+                <div class="settings-option">
+                    <div>
+                        <strong>Mật khẩu</strong>
+                        <p>Bảo vệ tài khoản bằng mật khẩu cá nhân.</p>
+                    </div>
+                    <span class="settings-value">Được quản lý bởi tài khoản</span>
+                </div>
+            </section>
+
+            <section class="settings-card" id="about">
+                <div class="settings-card-heading">
+                    <div class="settings-card-icon"><i class="bi bi-info-circle"></i></div>
+                    <div>
+                        <h2>Thông tin hệ thống</h2>
+                        <p>Thông tin nhận diện ứng dụng.</p>
+                    </div>
+                </div>
+
+                <div class="settings-info-row">
+                    <span>Tên hệ thống</span>
+                    <strong>MBA-QuyThaiHR</strong>
+                </div>
+                <div class="settings-info-row">
+                    <span>Phiên bản</span>
+                    <strong>1.0.0</strong>
+                </div>
+                <div class="settings-info-row">
+                    <span>Nền tảng</span>
+                    <strong>ASP.NET Core MVC</strong>
+                </div>
+                <div>
+                    <a asp-controller="MBA_Home" asp-action="MBA_Index" class="help-contact-button">về trang chủ<i class="bi bi-arrow-right"></i></a>
+
+                </div>
+            </section>
+
+        </div>
+    </div>
+</div>

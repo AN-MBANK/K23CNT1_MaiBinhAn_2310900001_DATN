@@ -1,0 +1,372 @@
+﻿
+/* =====================================
+   HR ATTENDANCE HISTORY - DESKTOP
+===================================== */
+
+.hrah-page {
+    width: 100%;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    color: #1e293b;
+}
+
+/* HEADER */
+
+.hrah-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.hrah-eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.hrah-heading h1 {
+    margin: 0 0 8px;
+    color: #172554;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.hrah-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+
+.hrah-export {
+    background: #2563eb;
+    color: #ffffff;
+    border: 1px solid #2563eb;
+    border-radius: 9px;
+    padding: 11px 18px;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+    .hrah-export i {
+        color: #ffffff;
+    }
+
+    .hrah-export:hover {
+        background: #1d4ed8;
+        border-color: #1d4ed8;
+        color: #ffffff;
+        box-shadow: 0 4px 12px rgba(37, 99, 235, 0.25);
+        transform: translateY(-1px);
+    }
+
+    .hrah-export:active {
+        transform: translateY(0);
+        box-shadow: none;
+    }
+
+    .hrah-export:focus-visible {
+        outline: 3px solid rgba(37, 99, 235, 0.25);
+        outline-offset: 3px;
+    }
+
+
+/* STATISTICS */
+
+.hrah-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.hrah-stat {
+    min-height: 115px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .025);
+}
+
+.hrah-stat-icon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 19px;
+}
+
+    .hrah-stat-icon.blue {
+        background: #eff6ff;
+        color: #2563eb;
+    }
+
+    .hrah-stat-icon.green {
+        background: #ecfdf5;
+        color: #059669;
+    }
+
+    .hrah-stat-icon.orange {
+        background: #fff7ed;
+        color: #ea580c;
+    }
+
+    .hrah-stat-icon.red {
+        background: #fef2f2;
+        color: #dc2626;
+    }
+
+.hrah-stat > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hrah-stat span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.hrah-stat strong {
+    color: #1e293b;
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+.hrah-stat small {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+/* PANEL */
+
+.hrah-panel {
+    min-width: 0;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .025);
+}
+
+.hrah-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+    .hrah-panel-heading h2 {
+        margin: 0 0 6px;
+        color: #1e293b;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .hrah-panel-heading p {
+        margin: 0;
+        color: #94a3b8;
+        font-size: 12px;
+    }
+
+.hrah-panel-icon,
+.hrah-record-label {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 11px;
+    border-radius: 9px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 12px;
+}
+
+/* FILTERS */
+
+.hrah-filters {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 13px;
+}
+
+.hrah-filter {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+}
+
+    .hrah-filter label {
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .hrah-filter input,
+    .hrah-filter select {
+        width: 100%;
+        height: 40px;
+        padding: 0 10px;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        background: #fff;
+        color: #94a3b8;
+        font-size: 11px;
+    }
+
+.hrah-filter-button {
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 15px;
+    border: none;
+    border-radius: 8px;
+    background: #eaf0ff;
+    color: #315fbd;
+    font-size: 12px;
+    font-weight: 650;
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+/* TABLE */
+
+.hrah-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.hrah-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+    .hrah-table thead {
+        background: #f8fafc;
+    }
+
+    .hrah-table th {
+        padding: 14px 12px;
+        color: #64748b;
+        font-size: 10px;
+        font-weight: 700;
+        text-align: left;
+        border-bottom: 1px solid #e8edf5;
+    }
+
+    .hrah-table td {
+        padding: 12px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+/* EMPTY STATE */
+
+.hrah-empty {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    text-align: center;
+    white-space: normal;
+}
+
+    .hrah-empty i {
+        color: #94a3b8;
+        font-size: 28px;
+    }
+
+    .hrah-empty strong {
+        color: #475569;
+        font-size: 13px;
+    }
+
+    .hrah-empty span {
+        color: #94a3b8;
+        font-size: 11px;
+    }
+
+/* FOOTER */
+
+.hrah-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #f1f5f9;
+}
+
+    .hrah-footer > span,
+    .hrah-footer > div {
+        color: #94a3b8;
+        font-size: 11px;
+    }
+
+    .hrah-footer > div {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+    }
+
+    .hrah-footer button {
+        width: 32px;
+        height: 32px;
+        border: 1px solid #e2e8f0;
+        border-radius: 7px;
+        background: #fff;
+        color: #94a3b8;
+        cursor: not-allowed;
+    }
+
+/* NOTE */
+
+.hrah-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px 17px;
+    border-radius: 10px;
+    background: #f5f7fb;
+    color: #64748b;
+}
+
+    .hrah-note > i {
+        color: #5274b5;
+        font-size: 17px;
+    }
+
+    .hrah-note strong {
+        display: block;
+        margin-bottom: 5px;
+        color: #334155;
+        font-size: 12px;
+    }
+
+    .hrah-note p {
+        margin: 0;
+        font-size: 11px;
+        line-height: 1.6;
+    }

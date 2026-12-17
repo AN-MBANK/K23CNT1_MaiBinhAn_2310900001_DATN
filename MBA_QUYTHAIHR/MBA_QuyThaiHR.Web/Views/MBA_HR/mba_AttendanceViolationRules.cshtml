@@ -1,0 +1,255 @@
+﻿
+@{
+    ViewData["Title"] = "Quản lý quy tắc chấm công";
+}
+
+<link rel="stylesheet"
+      href="~/css/desktopcss/mba_hr-attendance-rules.css"
+      asp-append-version="true" />
+<link rel="stylesheet"
+      href="~/css/mbcss/mba_hr-attendance-rules_mobile.css"
+      asp-append-version="true" />
+<form id="antiforgeryForm">
+    @Html.AntiForgeryToken()
+</form>
+
+<div class="hvar-page">
+
+    <!-- HEADER -->
+    <div class="hvar-heading">
+        <div>
+            <span class="hvar-eyebrow">HUMAN RESOURCES</span>
+            <h2>Quản lý quy tắc chấm công</h2>
+            <p>Cấu hình và quản lý các quy tắc đánh giá vi phạm chấm công.</p>
+        </div>
+
+        <div class="hvar-heading-actions">
+            <button type="button" class="hvar-btn-secondary"
+                    onclick="loadRules()">
+                <i class="bi bi-arrow-clockwise"></i>
+                Làm mới
+            </button>
+
+            <button type="button" class="hvar-btn-primary"
+                    id="hvarAddBtn">
+                <i class="bi bi-plus-lg"></i>
+                Thêm quy tắc
+            </button>
+        </div>
+    </div>
+
+    <!-- STATISTICS -->
+    <div class="hvar-stats">
+        <div class="hvar-stat-card">
+            <div class="hvar-stat-icon blue">
+                <i class="bi bi-clock-history"></i>
+            </div>
+            <div>
+                <span>Tổng quy tắc</span>
+                <strong id="hvarTotal">0</strong>
+            </div>
+        </div>
+
+        <div class="hvar-stat-card">
+            <div class="hvar-stat-icon orange">
+                <i class="bi bi-clock"></i>
+            </div>
+            <div>
+                <span>Đi muộn</span>
+                <strong id="hvarLate">0</strong>
+            </div>
+        </div>
+
+        <div class="hvar-stat-card">
+            <div class="hvar-stat-icon purple">
+                <i class="bi bi-box-arrow-right"></i>
+            </div>
+            <div>
+                <span>Về sớm</span>
+                <strong id="hvarEarly">0</strong>
+            </div>
+        </div>
+
+        <div class="hvar-stat-card">
+            <div class="hvar-stat-icon red">
+                <i class="bi bi-calendar-x"></i>
+            </div>
+            <div>
+                <span>Thiếu check-out</span>
+                <strong id="hvarMissing">0</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABLE -->
+    <div class="hvar-panel">
+
+        <div class="hvar-panel-header">
+            <div>
+                <h3>Danh sách quy tắc</h3>
+                <p>Tra cứu, chỉnh sửa và quản lý quy tắc vi phạm.</p>
+            </div>
+            <span id="hvarRecordCount">0 quy tắc</span>
+        </div>
+
+        <!-- FILTERS -->
+        <div class="hvar-filters">
+            <div class="hvar-filter-item">
+                <label>Loại vi phạm</label>
+                <select id="hvarTypeFilter">
+                    <option value="">Tất cả loại vi phạm</option>
+                    <option value="Late">Đi muộn</option>
+                    <option value="EarlyLeave">Về sớm</option>
+                    <option value="MissingCheckOut">Thiếu check-out</option>
+                </select>
+            </div>
+
+            <div class="hvar-filter-item">
+                <label>Trạng thái</label>
+                <select id="hvarStatusFilter">
+                    <option value="">Tất cả trạng thái</option>
+                    <option value="active">Đang hoạt động</option>
+                    <option value="inactive">Ngừng hoạt động</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- TABLE -->
+        <div class="hvar-table-wrapper">
+            <table class="hvar-table">
+                <thead>
+                    <tr>
+                        <th>MÃ QUY TẮC</th>
+                        <th>TÊN QUY TẮC</th>
+                        <th>LOẠI VI PHẠM</th>
+                        <th>KHUNG THỜI GIAN</th>
+                        <th>MỨC ĐÁNH GIÁ</th>
+                        <th>HIỆU LỰC</th>
+                        <th>TRẠNG THÁI</th>
+                        <th>THAO TÁC</th>
+                    </tr>
+                </thead>
+                <tbody id="hvarTableBody">
+                    <tr>
+                        <td colspan="8" class="hvar-loading">
+                            Đang tải dữ liệu...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="hvar-table-footer">
+            <span id="hvarFooterCount">Hiển thị 0 quy tắc</span>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL -->
+<div class="hvar-modal-overlay" id="hvarModal">
+    <div class="hvar-modal">
+
+        <div class="hvar-modal-header">
+            <div>
+                <h3 id="hvarModalTitle">Thêm quy tắc vi phạm</h3>
+                <p>Cấu hình thông tin và điều kiện áp dụng.</p>
+            </div>
+            <button type="button" class="hvar-close-btn"
+                    id="hvarCloseBtn">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+
+        <div class="hvar-modal-body">
+
+            <input type="hidden" id="hvarRuleId" value="0" />
+
+            <div class="hvar-form-grid">
+
+                <div class="hvar-form-group">
+                    <label>Mã quy tắc <span>*</span></label>
+                    <input type="text" id="hvarRuleCode"
+                           placeholder="VD: LATE_01" maxlength="30" />
+                </div>
+
+                <div class="hvar-form-group">
+                    <label>Tên quy tắc <span>*</span></label>
+                    <input type="text" id="hvarRuleName"
+                           placeholder="Nhập tên quy tắc" maxlength="150" />
+                </div>
+
+                <div class="hvar-form-group full">
+                    <label>Loại vi phạm <span>*</span></label>
+                    <select id="hvarViolationType">
+                        <option value="Late">Đi muộn</option>
+                        <option value="EarlyLeave">Về sớm</option>
+                        <option value="MissingCheckOut">Thiếu check-out</option>
+                    </select>
+                </div>
+
+                <div class="hvar-form-group">
+                    <label>Từ phút <span>*</span></label>
+                    <input type="number" id="hvarMinMinutes"
+                           min="0" value="1" />
+                </div>
+
+                <div class="hvar-form-group">
+                    <label>Đến phút</label>
+                    <input type="number" id="hvarMaxMinutes"
+                           min="0" placeholder="Để trống nếu không giới hạn" />
+                </div>
+
+                <div class="hvar-form-group full">
+                    <label>Mức đánh giá (%) <span>*</span></label>
+                    <input type="number" id="hvarAssessmentPercent"
+                           min="0" max="100" step="0.01" value="0" />
+                    <small>Mức đánh giá vi phạm, không phải tỷ lệ tự động khấu trừ lương.</small>
+                </div>
+
+                <div class="hvar-form-group">
+                    <label>Hiệu lực từ <span>*</span></label>
+                    <input type="date" id="hvarEffectiveFrom" />
+                </div>
+
+                <div class="hvar-form-group">
+                    <label>Hiệu lực đến</label>
+                    <input type="date" id="hvarEffectiveTo" />
+                </div>
+
+                <div class="hvar-form-group full">
+                    <label>Mô tả</label>
+                    <textarea id="hvarDescription"
+                              rows="3"
+                              maxlength="500"
+                              placeholder="Ghi chú về quy tắc..."></textarea>
+                </div>
+
+                <div class="hvar-form-group full">
+                    <label class="hvar-checkbox-label">
+                        <input type="checkbox" id="hvarIsActive" checked />
+                        Kích hoạt quy tắc
+                    </label>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="hvar-modal-footer">
+            <button type="button" class="hvar-btn-secondary"
+                    id="hvarCancelBtn">
+                Hủy
+            </button>
+
+            <button type="button" class="hvar-btn-primary"
+                    id="hvarSaveBtn">
+                <i class="bi bi-check-lg"></i>
+                Lưu quy tắc
+            </button>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+<script src="~/js/mba_hr-attendanceviolationrules.js" asp-append-version="true" ></script>
+}

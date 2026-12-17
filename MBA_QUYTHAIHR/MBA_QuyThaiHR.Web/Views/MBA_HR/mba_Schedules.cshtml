@@ -1,0 +1,243 @@
+﻿@{
+    ViewData["Title"] = "Lịch phân ca";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/desktopcss/mba_hr-schedules.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/mbcss/mba_hr-schedules_mobile.css"
+          asp-append-version="true" />
+}
+
+<div class="hsc-page">
+
+    <header class="hsc-heading">
+        <div>
+            <span class="hsc-eyebrow">HUMAN RESOURCES</span>
+            <h1>Quản lý lịch phân ca</h1>
+            <p>Phân công ca làm việc và theo dõi lịch làm của nhân viên.</p>
+        </div>
+
+        <button type="button" class="hsc-primary-btn" id="hscAdd">
+            <i class="bi bi-plus-lg"></i>
+            Phân ca mới
+        </button>
+    </header>
+
+    <section class="hsc-stats">
+        <article class="hsc-stat-card">
+            <div class="hsc-stat-icon blue">
+                <i class="bi bi-calendar-week"></i>
+            </div>
+            <div>
+                <span>Tổng lịch phân công</span>
+                <strong id="hscTotal">0</strong>
+                <small>Lịch đang hoạt động</small>
+            </div>
+        </article>
+
+        <article class="hsc-stat-card">
+            <div class="hsc-stat-icon green">
+                <i class="bi bi-people"></i>
+            </div>
+            <div>
+                <span>Nhân viên được phân ca</span>
+                <strong id="hscEmployees">0</strong>
+                <small>Nhân viên có lịch trong bộ lọc</small>
+            </div>
+        </article>
+
+        <article class="hsc-stat-card">
+            <div class="hsc-stat-icon purple">
+                <i class="bi bi-clock-history"></i>
+            </div>
+            <div>
+                <span>Ngày đang xem</span>
+                <strong id="hscDateLabel">Tất cả</strong>
+                <small>Phạm vi lịch làm việc</small>
+            </div>
+        </article>
+    </section>
+
+    <section class="hsc-panel">
+
+        <div class="hsc-panel-heading">
+            <div>
+                <h2>Danh sách lịch làm việc</h2>
+                <p>Thông tin nhân viên, ngày làm và ca được phân công</p>
+            </div>
+
+            <span class="hsc-panel-label">
+                <i class="bi bi-calendar-check"></i>
+                Schedule Management
+            </span>
+        </div>
+
+        <div class="hsc-filters">
+            <label class="hsc-filter-field">
+                <span>Từ ngày</span>
+                <input type="date" id="hscDateFrom" />
+            </label>
+
+            <label class="hsc-filter-field">
+                <span>Đến ngày</span>
+                <input type="date" id="hscDateTo" />
+            </label>
+
+            <label class="hsc-filter-field hsc-filter-employee">
+                <span>Nhân viên</span>
+                <select id="hscEmployeeFilter">
+                    <option value="">Tất cả nhân viên</option>
+                </select>
+            </label>
+
+            <button type="button" class="hsc-search-btn" id="hscSearch">
+                <i class="bi bi-search"></i>
+                Tìm kiếm
+            </button>
+
+            <button type="button" class="hsc-reset-btn" id="hscReset">
+                <i class="bi bi-arrow-counterclockwise"></i>
+                Đặt lại
+            </button>
+        </div>
+
+        <div class="hsc-table-wrap">
+            <table class="hsc-table">
+                <thead>
+                    <tr>
+                        <th>NGÀY LÀM VIỆC</th>
+                        <th>MÃ NHÂN VIÊN</th>
+                        <th>HỌ VÀ TÊN</th>
+                        <th>CA LÀM VIỆC</th>
+                        <th>THỜI GIAN</th>
+                        <th>GHI CHÚ</th>
+                        <th>THAO TÁC</th>
+                    </tr>
+                </thead>
+
+                <tbody id="hscRows">
+                    <tr>
+                        <td colspan="7">
+                            <div class="hsc-empty">
+                                <i class="bi bi-calendar-x"></i>
+                                <strong>Đang tải dữ liệu...</strong>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <footer class="hsc-table-footer">
+            <span id="hscCount">0 lịch phân công</span>
+            <button type="button" id="hscReload">
+                <i class="bi bi-arrow-clockwise"></i>
+                Làm mới
+            </button>
+        </footer>
+
+    </section>
+
+    <section class="hsc-note">
+        <i class="bi bi-info-circle"></i>
+        <div>
+            <strong>Lưu ý khi phân ca</strong>
+            <p>
+                Một nhân viên không thể được phân các ca có thời gian làm việc
+                trùng nhau. Lịch đã phân công được lưu trong hệ thống HR và
+                sử dụng cho chức năng chấm công QR.
+            </p>
+        </div>
+    </section>
+
+</div>
+
+<!-- MODAL PHÂN CA -->
+<div class="hsc-modal-backdrop" id="hscModal" aria-hidden="true">
+
+    <section class="hsc-modal"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="hscModalTitle">
+
+        <div class="hsc-modal-head">
+            <div>
+                <span class="hsc-modal-eyebrow">SCHEDULE CONFIGURATION</span>
+                <h2 id="hscModalTitle">Phân ca làm việc</h2>
+                <p>Chọn nhân viên, ngày làm và ca được phân công.</p>
+            </div>
+
+            <button type="button" class="hsc-close" id="hscClose">
+                &times;
+            </button>
+        </div>
+
+        <form id="hscForm" novalidate>
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" id="hscScheduleId" />
+
+            <div class="hsc-form-grid">
+
+                <label class="hsc-field">
+                    <span>Nhân viên <b>*</b></span>
+                    <select id="hscEmployee" required>
+                        <option value="">Chọn nhân viên</option>
+                    </select>
+                </label>
+
+                <label class="hsc-field">
+                    <span>Ca làm việc <b>*</b></span>
+                    <select id="hscShift" required>
+                        <option value="">Chọn ca làm việc</option>
+                    </select>
+                </label>
+
+                <label class="hsc-field hsc-field-full">
+                    <span>Ngày làm việc <b>*</b></span>
+                    <input type="date" id="hscWorkDate" required />
+                </label>
+
+                <label class="hsc-field hsc-field-full">
+                    <span>Ghi chú</span>
+                    <textarea id="hscNotes"
+                              rows="3"
+                              maxlength="500"
+                              placeholder="Nhập ghi chú nếu có..."></textarea>
+                </label>
+
+            </div>
+
+            <div class="hsc-shift-preview" id="hscShiftPreview">
+                <i class="bi bi-clock"></i>
+                <span>Chọn ca làm việc để xem thời gian.</span>
+            </div>
+
+            <div class="hsc-error" id="hscError" role="alert"></div>
+
+            <div class="hsc-modal-footer">
+                <span>* Thông tin bắt buộc</span>
+
+                <div>
+                    <button type="button" class="hsc-secondary-btn" id="hscCancel">
+                        Hủy
+                    </button>
+
+                    <button type="submit" class="hsc-primary-btn" id="hscSave">
+                        <i class="bi bi-check2"></i>
+                        Lưu lịch phân công
+                    </button>
+                </div>
+            </div>
+        </form>
+
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/js/mba_hr-schedules.js" asp-append-version="true" data-endpoint-schedulesdata="@Url.Action("SchedulesData", "MBA_HR")" data-endpoint-schedulelookups="@Url.Action("ScheduleLookups", "MBA_HR")" data-endpoint-createschedule="@Url.Action("CreateSchedule", "MBA_HR")" data-endpoint-updateschedule="@Url.Action("UpdateSchedule", "MBA_HR")" data-endpoint-deleteschedule="@Url.Action("DeleteSchedule", "MBA_HR")"></script>
+}

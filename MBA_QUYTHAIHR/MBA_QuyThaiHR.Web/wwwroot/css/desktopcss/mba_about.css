@@ -1,0 +1,269 @@
+﻿/* =========================================
+   MBA ABOUT - DESKTOP
+========================================= */
+
+.mba-about-page {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 0 40px;
+    color: #17243b;
+}
+
+/* HERO */
+.mba-about-hero {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.4fr) minmax(180px, .6fr);
+    align-items: center;
+    gap: 30px;
+    min-height: 280px;
+    padding: 40px 45px;
+    overflow: hidden;
+    border-radius: 17px;
+    color: #fff;
+    background: linear-gradient(115deg, #172b4d, #254c80);
+    isolation: isolate;
+}
+
+    .mba-about-hero > div:first-child {
+        position: relative;
+        z-index: 2;
+        max-width: 720px;
+    }
+
+.mba-about-kicker,
+.mba-about-label {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.mba-about-kicker {
+    color: #b8d0f6;
+}
+
+.mba-about-hero h1 {
+    margin: 12px 0;
+    color: #fff;
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+    .mba-about-hero h1 span {
+        color: #8db8ff;
+    }
+
+.mba-about-hero p {
+    max-width: 650px;
+    margin: 0;
+    color: #d3dfef;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.mba-about-mark {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    justify-self: center;
+    width: 165px;
+    height: 165px;
+    border: 1px solid rgba(255,255,255,.2);
+    border-radius: 38px;
+    color: #dce9ff;
+    background: rgba(255,255,255,.09);
+    box-shadow: 0 20px 45px rgba(0,0,0,.12);
+    font-size: 70px;
+    transform: rotate(7deg);
+}
+
+.mba-about-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.mba-about-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 0 15px;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 8px;
+    color: #fff;
+    background: rgba(255,255,255,.08);
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .2s ease;
+}
+
+    .mba-about-btn.primary {
+        border-color: #fff;
+        color: #244a7c;
+        background: #fff;
+    }
+
+    .mba-about-btn:hover {
+        color: #fff;
+        background: rgba(255,255,255,.18);
+        transform: translateY(-2px);
+    }
+
+    .mba-about-btn.primary:hover {
+        color: #244a7c;
+        background: #eaf1ff;
+    }
+
+/* CONTENT SECTIONS */
+.mba-about-section {
+    margin-top: 34px;
+}
+
+.mba-about-label {
+    color: #6683b1;
+}
+
+.mba-about-section h2 {
+    margin: 7px 0 10px;
+    color: #1d2c43;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.4;
+}
+
+.mba-about-section > p {
+    max-width: 850px;
+    margin: 0 0 18px;
+    color: #7b8798;
+    font-size: 12px;
+    line-height: 1.75;
+}
+
+/* OVERVIEW CARDS */
+.mba-about-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.mba-about-card {
+    padding: 21px;
+    border: 1px solid #e8edf3;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 7px 20px rgba(31,55,91,.035);
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+    .mba-about-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 12px 28px rgba(31,55,91,.09);
+    }
+
+.mba-about-card-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    margin-bottom: 14px;
+    border-radius: 11px;
+    color: #3769bd;
+    background: #edf3ff;
+    font-size: 19px;
+}
+
+.mba-about-card:nth-child(2) .mba-about-card-icon {
+    color: #26935a;
+    background: #eaf8f0;
+}
+
+.mba-about-card:nth-child(3) .mba-about-card-icon {
+    color: #8060c5;
+    background: #f2edff;
+}
+
+.mba-about-card h3 {
+    margin: 0 0 8px;
+    color: #26364d;
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.mba-about-card p {
+    margin: 0;
+    color: #7b8798;
+    font-size: 12px;
+    line-height: 1.75;
+}
+
+/* TECHNOLOGY */
+.mba-about-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 18px;
+}
+
+    .mba-about-tech span {
+        display: inline-flex;
+        align-items: center;
+        min-height: 33px;
+        padding: 0 12px;
+        border: 1px solid #e2eaf6;
+        border-radius: 30px;
+        color: #355780;
+        background: #f7f9fd;
+        font-size: 11px;
+        font-weight: 650;
+    }
+
+/* INFORMATION NOTE */
+.mba-about-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 17px;
+    padding: 13px 15px;
+    border: 1px solid #e3ebf7;
+    border-radius: 10px;
+    color: #63758e;
+    background: #f7f9fd;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+    .mba-about-note > i {
+        flex-shrink: 0;
+        margin-top: 2px;
+        color: #4772b7;
+    }
+
+/* TABLET */
+@media (max-width: 900px) {
+    .mba-about-hero {
+        grid-template-columns: minmax(0, 1fr) 130px;
+        padding: 30px;
+    }
+
+    .mba-about-mark {
+        width: 125px;
+        height: 125px;
+        font-size: 52px;
+    }
+
+    .mba-about-grid {
+        gap: 10px;
+    }
+
+    .mba-about-card {
+        padding: 16px;
+    }
+}

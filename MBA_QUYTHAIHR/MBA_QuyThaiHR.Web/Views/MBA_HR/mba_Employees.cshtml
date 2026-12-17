@@ -1,0 +1,448 @@
+@{
+    ViewData["Title"] = "Quản lý nhân sự";
+}
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/desktopcss/mba_hr-employees.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/mbcss/mba_hr-employees_mobile.css"
+          asp-append-version="true" />
+}
+
+<div class="hre-page">
+    <div class="hre-heading">
+        <div>
+            <span class="hre-eyebrow">HUMAN RESOURCES</span>
+            <h1>Quản lý nhân sự</h1>
+            <p>Quản lý hồ sơ, thông tin và trạng thái làm việc của nhân viên.</p>
+        </div>
+        <button type="button" class="hre-primary-btn" id="hreOpenModal">
+            <span>＋</span> Thêm nhân viên
+        </button>
+    </div>
+
+    <section class="hre-stats">
+        <article class="hre-stat-card">
+            <div class="hre-stat-icon hre-blue"><i class="bi bi-people"></i></div>
+            <div><span>Tổng nhân sự</span><strong id="hreTotal">0</strong><small>Toàn bộ nhân viên</small></div>
+        </article>
+        <article class="hre-stat-card">
+            <div class="hre-stat-icon hre-green"><i class="bi bi-person-check"></i></div>
+            <div><span>Đang làm việc</span><strong id="hreActive">0</strong><small>Nhân viên hiện tại</small></div>
+        </article>
+        <article class="hre-stat-card">
+            <div class="hre-stat-icon hre-orange"><i class="bi bi-person-plus"></i></div>
+            <div><span>Nhân viên mới</span><strong id="hreNew">0</strong><small>Trong tháng này</small></div>
+        </article>
+        <article class="hre-stat-card">
+            <div class="hre-stat-icon hre-purple"><i class="bi bi-person-dash"></i></div>
+            <div><span>Đã nghỉ việc</span><strong id="hreInactive">0</strong><small>Hồ sơ đã kết thúc</small></div>
+        </article>
+    </section>
+
+    <section class="hre-panel">
+        <div class="hre-panel-heading">
+            <div>
+                <h2>Danh sách nhân viên</h2>
+                <p>Tra cứu và quản lý hồ sơ nhân sự trong công ty.</p>
+            </div>
+            <button type="button" class="hre-outline-btn" id="hreExport">
+                <i class="bi bi-download"></i> Xuất danh sách
+            </button>
+        </div>
+
+        <div class="hre-toolbar">
+            <div class="hre-search">
+                <i class="bi bi-search"></i>
+                <input type="text" id="hreSearch" placeholder="Tìm theo mã, tên hoặc email nhân viên..." />
+            </div>
+            <select id="hreDepartment" aria-label="Lọc phòng ban">
+                <option value="">Tất cả phòng ban</option>
+                <option>Ban Giám đốc</option>
+                <option>Phòng Nhân sự</option>
+                <option>Phòng Kế toán</option>
+                <option>Phòng Công nghệ thông tin</option>
+                <option>Phòng Kinh doanh</option>
+            </select>
+            <select id="hreStatus" aria-label="Lọc trạng thái">
+                <option value="">Tất cả trạng thái</option>
+                <option value="active">Đang làm việc</option>
+                <option value="inactive">Đã nghỉ việc</option>
+            </select>
+        </div>
+
+        <div class="hre-table-wrap">
+            <table class="hre-table">
+                <thead>
+                    <tr>
+                        <th>NHÂN VIÊN</th>
+                        <th>MÃ NHÂN VIÊN</th>
+                        <th>PHÒNG BAN</th>
+                        <th>CHỨC VỤ</th>
+                        <th>NGÀY VÀO LÀM</th>
+                        <th>TRẠNG THÁI</th>
+                        <th>THAO TÁC</th>
+                    </tr>
+                </thead>
+                <tbody id="hreEmployeeRows">
+                    <tr id="hreEmptyRow">
+                        <td colspan="7">
+                            <div class="hre-empty">
+                                <div class="hre-empty-icon"><i class="bi bi-people"></i></div>
+                                <strong>Chưa có dữ liệu nhân viên</strong>
+                                <span>Danh sách hồ sơ nhân viên sẽ được hiển thị tại đây khi dữ liệu được kết nối hoặc thêm mới.</span>
+                                <button type="button" class="hre-empty-action" id="hreEmptyAdd">＋ Thêm nhân viên đầu tiên</button>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="hre-table-footer">
+            <span id="hreResultCount">Chưa có dữ liệu để hiển thị</span>
+            <div class="hre-pagination">
+                <button type="button" disabled>‹</button><span id="hrePageLabel">0 / 0</span><button type="button" disabled>›</button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Add employee modal: frontend demo only -->
+<div class="hre-modal-backdrop" id="hreModal" aria-hidden="true">
+    <section class="hre-modal" role="dialog" aria-modal="true" aria-labelledby="hreModalTitle">
+        <div class="hre-modal-header">
+            <div>
+                <span class="hre-modal-eyebrow">HỒ SƠ NHÂN SỰ</span>
+                <h2 id="hreModalTitle">Thêm nhân viên mới</h2>
+                <p>Nhập thông tin cơ bản để tạo hồ sơ nhân viên.</p>
+            </div>
+            <button type="button" class="hre-modal-close" id="hreCloseModal" aria-label="Đóng">&times;</button>
+        </div>
+
+        <form id="hreEmployeeForm">
+            @Html.AntiForgeryToken()
+            <div class="hre-modal-body">
+                <div class="hre-form-section">
+                    <div class="hre-form-section-title"><i class="bi bi-person-vcard"></i> Thông tin cá nhân</div>
+                    <div class="hre-form-grid">
+                        <div class="hre-form-field">
+                            <label for="hreFullName">Họ và tên <span>*</span></label>
+                            <input id="hreFullName" name="fullName" type="text" placeholder="Nhập họ và tên" required maxlength="120" />
+                        </div>
+                        <div class="hre-form-field">
+                            <label for="hreCode">Mã nhân viên <span>*</span></label>
+                            <input id="hreCode" name="code" type="text" placeholder="Ví dụ: QT001" required maxlength="20" />
+                        </div>
+                        <div class="hre-form-field">
+                            <label for="hreEmail">Email</label>
+                            <input id="hreEmail" name="email" type="email" placeholder="name@company.com" />
+                        </div>
+                        <div class="hre-form-field">
+                            <label for="hrePhone">Số điện thoại</label>
+                            <input id="hrePhone" name="phone" type="tel" placeholder="Nhập số điện thoại" />
+                        </div>
+                        <div class="hre-form-field">
+                            <label for="hreBirthDate">Ngày sinh</label>
+                            <input id="hreBirthDate" name="birthDate" type="date" />
+                        </div>
+                        <div class="hre-form-field">
+                            <label for="hreGender">Giới tính</label>
+                            <select id="hreGender" name="gender">
+                                <option value="">Chọn giới tính</option>
+                                <option>Nam</option>
+                                <option>Nữ</option>
+                                <option>Khác</option>
+                            </select>
+                        </div>
+                        <div class="hre-form-field">
+                            <label for="hreAddress">Địa chỉ</label>
+                            <input id="hreAddress"
+                                   name="address"
+                                   type="text"
+                                   placeholder="Nhập địa chỉ"
+                                   maxlength="300" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hre-form-section">
+                    <div class="hre-form-section-title"><i class="bi bi-briefcase"></i> Thông tin công việc</div>
+                    <div class="hre-form-grid">
+                        <div class="hre-form-field">
+                            <label for="hreDepartmentInput">Phòng ban <span>*</span></label>
+                            <select id="hreDepartmentInput" name="departmentId" required>
+                                <option value="">Chọn phòng ban</option>
+                            </select>
+                        </div>
+                        <div class="hre-form-field">
+                            <label for="hrePosition">Chức vụ <span>*</span></label>
+                            <select id="hrePosition" name="positionId" required>
+                                <option value="">Chọn chức vụ</option>
+                            </select>
+                        </div>
+                        <div class="hre-form-field">
+                            <label for="hreStartDate">Ngày vào làm <span>*</span></label>
+                            <input id="hreStartDate" name="startDate" type="date" required />
+                        </div>
+                        <div class="hre-form-field">
+                            <label for="hreWorkStatus">Trạng thái</label>
+                            <select id="hreWorkStatus" name="status">
+                                <option value="active">Đang làm việc</option>
+                                <option value="inactive">Đã nghỉ việc</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <p class="hre-modal-note">
+                    <i class="bi bi-info-circle"></i>
+                    Thông tin nhân viên sẽ được lưu vào cơ sở dữ liệu sau khi xác nhận.
+                </p>
+            </div>
+
+            <div class="hre-modal-footer">
+                <button type="button" class="hre-cancel-btn" id="hreCancelModal">Hủy</button>
+                <button type="submit" class="hre-submit-btn"><i class="bi bi-check2"></i> Thêm nhân viên</button>
+            </div>
+        </form>
+    </section>
+</div>
+
+
+<!-- Employee details modal: frontend UI only -->
+<div class="hre-modal-backdrop" id="hreDetailsModal" aria-hidden="true">
+    <section class="hre-modal hre-record-modal" role="dialog" aria-modal="true" aria-labelledby="hreDetailsTitle">
+        <div class="hre-modal-header">
+            <div>
+                <span class="hre-modal-eyebrow">HỒ SƠ NHÂN SỰ</span>
+                <h2 id="hreDetailsTitle">Chi tiết nhân viên</h2>
+                <p>Thông tin cá nhân và quá trình công tác.</p>
+            </div>
+            <button type="button" class="hre-modal-close" data-hre-close="hreDetailsModal" aria-label="Đóng">&times;</button>
+        </div>
+        <div class="hre-modal-body">
+            <div class="hre-record-identity">
+                <span class="hre-record-avatar" id="hreDetailsAvatar">N</span>
+                <div><strong id="hreDetailsName">—</strong><span id="hreDetailsCode">—</span></div>
+                <span class="hre-status" id="hreDetailsStatus">—</span>
+            </div>
+            <div class="hre-record-section">
+                <h3><i class="bi bi-person-vcard"></i> Thông tin cá nhân</h3>
+                <div class="hre-record-grid">
+                    <div><small>Email</small><strong id="hreDetailsEmail">—</strong></div>
+                    <div><small>Số điện thoại</small><strong id="hreDetailsPhone">—</strong></div>
+                    <div><small>Ngày sinh</small><strong id="hreDetailsBirthDate">—</strong></div>
+                    <div><small>Giới tính</small><strong id="hreDetailsGender">—</strong></div>
+                    <div><small>Địa chỉ</small><strong id="hreDetailsAddress">—</strong></div>
+                </div>
+            </div>
+            <div class="hre-record-section">
+                <h3><i class="bi bi-briefcase"></i> Thông tin công việc</h3>
+                <div class="hre-record-grid">
+                    <div><small>Phòng ban</small><strong id="hreDetailsDepartment">—</strong></div>
+                    <div><small>Chức vụ</small><strong id="hreDetailsPosition">—</strong></div>
+                    <div><small>Ngày vào làm</small><strong id="hreDetailsStartDate">—</strong></div>
+                </div>
+            </div>
+        </div>
+        <div class="hre-modal-footer">
+            <button type="button" class="hre-cancel-btn" data-hre-close="hreDetailsModal">Đóng</button>
+        </div>
+    </section>
+</div>
+
+<!-- Employee edit modal: frontend UI only; save awaits Backend -->
+<div class="hre-modal-backdrop" id="hreEditModal" aria-hidden="true">
+    <section class="hre-modal hre-record-modal" role="dialog" aria-modal="true" aria-labelledby="hreEditTitle">
+        <div class="hre-modal-header">
+            <div>
+                <span class="hre-modal-eyebrow">CẬP NHẬT HỒ SƠ</span>
+                <h2 id="hreEditTitle">Chỉnh sửa nhân viên</h2>
+                <p>Điều chỉnh thông tin cá nhân và công việc.</p>
+            </div>
+            <button type="button" class="hre-modal-close" data-hre-close="hreEditModal" aria-label="Đóng">&times;</button>
+        </div>
+        <form id="hreEditEmployeeForm">
+            @Html.AntiForgeryToken()
+
+            <input type="hidden" id="hreEditEmployeeId" />
+
+            <div class="hre-modal-body">
+
+                <!-- THÔNG TIN CÁ NHÂN -->
+                <div class="hre-form-section">
+                    <div class="hre-form-section-title">
+                        <i class="bi bi-person-vcard"></i>
+                        Thông tin cá nhân
+                    </div>
+
+                    <div class="hre-form-grid">
+
+                        <div class="hre-form-field">
+                            <label for="hreEditFullName">Họ và tên <span>*</span></label>
+                            <input id="hreEditFullName"
+                                   type="text"
+                                   maxlength="150"
+                                   required />
+                        </div>
+
+                        <div class="hre-form-field">
+                            <label for="hreEditCode">Mã nhân viên <span>*</span></label>
+                            <input id="hreEditCode"
+                                   type="text"
+                                   maxlength="20"
+                                   required />
+                        </div>
+
+                        <div class="hre-form-field">
+                            <label for="hreEditEmail">Email</label>
+                            <input id="hreEditEmail" type="email" maxlength="256" />
+                        </div>
+
+                        <div class="hre-form-field">
+                            <label for="hreEditPhone">Số điện thoại</label>
+                            <input id="hreEditPhone" type="tel" maxlength="20" />
+                        </div>
+
+                        <div class="hre-form-field">
+                            <label for="hreEditBirthDate">Ngày sinh</label>
+                            <input id="hreEditBirthDate" type="date" />
+                        </div>
+
+                        <div class="hre-form-field">
+                            <label for="hreEditGender">Giới tính</label>
+                            <select id="hreEditGender">
+                                <option value="">Chọn giới tính</option>
+                                <option value="Nam">Nam</option>
+                                <option value="Nữ">Nữ</option>
+                                <option value="Khác">Khác</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- THÔNG TIN CÔNG VIỆC -->
+                <div class="hre-form-section">
+                    <div class="hre-form-section-title">
+                        <i class="bi bi-briefcase"></i>
+                        Thông tin công việc
+                    </div>
+
+                    <div class="hre-form-grid">
+
+                        <div class="hre-form-field">
+                            <label for="hreEditDepartment">Phòng ban <span>*</span></label>
+                            <select id="hreEditDepartment" required>
+                                <option value="">Chọn phòng ban</option>
+                            </select>
+                        </div>
+
+                        <div class="hre-form-field">
+                            <label for="hreEditPosition">Chức vụ <span>*</span></label>
+                            <select id="hreEditPosition" required>
+                                <option value="">Chọn chức vụ</option>
+                            </select>
+                        </div>
+
+                        <div class="hre-form-field">
+                            <label for="hreEditStartDate">Ngày vào làm <span>*</span></label>
+                            <input id="hreEditStartDate"
+                                   type="date"
+                                   required />
+                        </div>
+
+                        <div class="hre-form-field">
+                            <label for="hreEditStatus">Trạng thái</label>
+                            <select id="hreEditStatus">
+                                <option value="active">Đang làm việc</option>
+                                <option value="inactive">Đã nghỉ việc</option>
+                            </select>
+                        </div>
+
+                    </div>
+                </div>
+
+                <p class="hre-modal-note">
+                    <i class="bi bi-info-circle"></i>
+                    Thông tin sau khi lưu sẽ được cập nhật vào cơ sở dữ liệu.
+                </p>
+
+            </div>
+
+            <div class="hre-modal-footer">
+                <button type="button"
+                        class="hre-cancel-btn"
+                        data-hre-close="hreEditModal">
+                    Đóng
+                </button>
+
+                <button type="submit" class="hre-submit-btn">
+                    <i class="bi bi-check2"></i> Lưu thay đổi
+                </button>
+            </div>
+        </form>
+    </section>
+</div>
+<!-- Employee QR Code Modal -->
+<div class="hre-modal-backdrop" id="hreQrModal" aria-hidden="true">
+    <section class="hre-modal hre-record-modal"
+             role="dialog"
+             aria-modal="true"
+             aria-labelledby="hreQrTitle">
+
+        <div class="hre-modal-header">
+            <div>
+                <span class="hre-modal-eyebrow">MÃ ĐIỂM DANH CÁ NHÂN</span>
+                <h2 id="hreQrTitle">QR nhân viên</h2>
+                <p>Sử dụng mã QR này để xác thực điểm danh.</p>
+            </div>
+
+            <button type="button"
+                    class="hre-modal-close"
+                    data-hre-close="hreQrModal"
+                    aria-label="Đóng">
+                &times;
+            </button>
+        </div>
+
+        <div class="hre-modal-body">
+            <div class="hre-qr-employee">
+                <strong id="hreQrEmployeeName">—</strong>
+                <span id="hreQrEmployeeCode">—</span>
+            </div>
+
+            <div class="hre-qr-image-wrap">
+                <img id="hreQrImage"
+                     src=""
+                     alt="Mã QR điểm danh nhân viên" />
+            </div>
+
+            <p class="hre-modal-note">
+                <i class="bi bi-info-circle"></i>
+                Mã QR này gắn với tài khoản nhân viên. Không chia sẻ cho người khác.
+            </p>
+        </div>
+
+        <div class="hre-modal-footer">
+            <button type="button"
+                    class="hre-cancel-btn"
+                    data-hre-close="hreQrModal">
+                Đóng
+            </button>
+
+            <button type="button"
+                    class="hre-submit-btn"
+                    id="hreQrDownload">
+                <i class="bi bi-download"></i> Tải mã QR
+            </button>
+        </div>
+    </section>
+</div>
+
+@section Scripts {
+    <script src="~/js/mba_hr-employees.js" asp-append-version="true" ></script>
+}
+}

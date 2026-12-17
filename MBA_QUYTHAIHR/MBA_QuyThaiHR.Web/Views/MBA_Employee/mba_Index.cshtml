@@ -1,0 +1,227 @@
+﻿
+@{
+    ViewData["Title"] = "Employee Dashboard";
+}
+
+@section Styles {
+    <link rel="stylesheet" href="~/css/desktopcss/mba_employee.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/mbcss/mba_employee_mobile.css" asp-append-version="true" />
+}
+
+<div class="emp-dashboard">
+
+    <!-- Page Header -->
+    <div class="emp-page-header">
+        <div>
+            <span class="emp-eyebrow">EMPLOYEE PORTAL</span>
+            <h1>My Workspace</h1>
+            <p>Welcome back! Here's your personal workspace overview.</p>
+        </div>
+
+        <div class="emp-header-right">
+            <div class="emp-date">
+                <span class="emp-date-label">TODAY</span>
+                <strong>@DateTime.Now.ToString("dd/MM/yyyy")</strong>
+            </div>
+            <div class="emp-avatar" id="empAvatar">E</div>
+        </div>
+    </div>
+
+    <!-- Welcome Banner -->
+    <section class="emp-welcome">
+        <div class="emp-welcome-content">
+            <span class="emp-welcome-label">PERSONAL WORKSPACE</span>
+            <h2 id="empWelcomeName">Welcome to your workspace!</h2>
+                <p id="empWelcomeDescription">
+                    Manage your attendance, leave requests and personal information in one place.
+                </p>
+            </div>
+        <div class="emp-welcome-icon">
+            <i class="bi bi-person-workspace"></i>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="emp-stats-grid">
+
+        <div class="emp-stat-card">
+            <div class="emp-stat-top">
+                <span>Attendance This Month</span>
+                <div class="emp-stat-icon blue">
+                    <i class="bi bi-calendar-check"></i>
+                </div>
+            </div>
+            <div class="emp-stat-value" id="empAttendanceCount">—</div>
+            <div class="emp-stat-note">Attendance records</div>
+        </div>
+
+        <div class="emp-stat-card">
+            <div class="emp-stat-top">
+                <span>Leave Balance</span>
+                <div class="emp-stat-icon purple">
+                    <i class="bi bi-calendar2-minus"></i>
+                </div>
+            </div>
+           <div class="emp-stat-value" id="empApprovedLeaveRequests">—</div>
+            <div class="emp-stat-note">Remaining leave days</div>
+        </div>
+
+        <div class="emp-stat-card">
+            <div class="emp-stat-top">
+                <span>Pending Requests</span>
+                <div class="emp-stat-icon orange">
+                    <i class="bi bi-hourglass-split"></i>
+                </div>
+            </div>
+           <div class="emp-stat-value" id="empPendingRequests">—</div>
+            <div class="emp-stat-note">Requests awaiting approval</div>
+        </div>
+
+        <div class="emp-stat-card">
+            <div class="emp-stat-top">
+                <span>Monthly Working Days</span>
+                <div class="emp-stat-icon green">
+                    <i class="bi bi-briefcase"></i>
+                </div>
+            </div>
+          <div class="emp-stat-value" id="empWorkingDays">—</div>
+            <div class="emp-stat-note">Recorded working days</div>
+        </div>
+
+    </section>
+
+    <!-- Main Content -->
+    <div class="emp-main-grid">
+
+        <!-- Attendance -->
+        <section class="emp-panel emp-attendance-panel">
+            <div class="emp-panel-header">
+                <div>
+                    <h3>My Attendance</h3>
+                    <p>Keep track of your working time</p>
+                </div>
+                <span class="emp-panel-icon">
+                    <i class="bi bi-clock-history"></i>
+                </span>
+            </div>
+
+            <div class="emp-attendance-status">
+                <div class="emp-status-indicator"></div>
+                <div>
+                   <strong id="empAttendanceStatus">Attendance Overview</strong>
+                    <span id="empAttendanceMessage">
+                        Attendance information will appear here
+                    </span>
+                </div>
+            </div>
+
+            <div class="emp-attendance-details">
+                <div class="emp-attendance-item">
+                    <span>Check-in</span>
+                    <strong id="empCheckIn">—</strong>
+                </div>
+                <div class="emp-attendance-item">
+                    <span>Check-out</span>
+                   <strong id="empCheckOut">—</strong>
+                </div>
+                <div class="emp-attendance-item">
+                    <span>Working Hours</span>
+                   <strong id="empWorkingHours">—</strong>
+                </div>
+            </div>
+
+            <div class="emp-panel-footer">
+                <span>Attendance records are updated by the system.</span>
+            </div>
+        </section>
+
+        <!-- Personal Information -->
+        <section class="emp-panel emp-profile-panel">
+            <div class="emp-panel-header">
+                <div>
+                    <h3>My Information</h3>
+                    <p>Your personal employee profile</p>
+                </div>
+                <span class="emp-panel-icon">
+                    <i class="bi bi-person-vcard"></i>
+                </span>
+            </div>
+
+            <div class="emp-profile-placeholder">
+                <div class="emp-profile-avatar">
+                    <i class="bi bi-person"></i>
+                </div>
+                <strong id="empProfileName">Employee Profile</strong>
+            <span id="empProfileCode">Personal information will appear here</span>
+            </div>
+
+            <div class="emp-profile-info">
+                <div>
+                    <span>Employee ID</span>
+                    <strong id="empProfileEmployeeId">—</strong>
+                </div>
+                <div>
+                    <span>Department</span>
+                    <strong id="empProfileDepartment">—</strong>
+                </div>
+                <div>
+                    <span>Position</span>
+                   <strong id="empProfilePosition">—</strong>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Bottom Content -->
+    <div class="emp-bottom-grid">
+
+        <!-- My Requests -->
+        <section class="emp-panel">
+            <div class="emp-panel-header">
+                <div>
+                    <h3>My Requests</h3>
+                    <p>Track your submitted requests</p>
+                </div>
+                <span class="emp-panel-icon">
+                    <i class="bi bi-file-earmark-text"></i>
+                </span>
+            </div>
+
+            <div class="emp-empty-state">
+                <div class="emp-empty-icon">
+                    <i class="bi bi-inbox"></i>
+                </div>
+                <strong>No request information</strong>
+                <span>Your leave and other requests will appear here.</span>
+            </div>
+        </section>
+
+        <!-- Notifications -->
+        <section class="emp-panel">
+            <div class="emp-panel-header">
+                <div>
+                    <h3>Notifications</h3>
+                    <p>Latest announcements and updates</p>
+                </div>
+                <span class="emp-panel-icon">
+                    <i class="bi bi-bell"></i>
+                </span>
+            </div>
+
+            <div class="emp-empty-state">
+                <div class="emp-empty-icon">
+                    <i class="bi bi-bell-slash"></i>
+                </div>
+                <strong>No notifications</strong>
+                <span>New announcements will appear here.</span>
+            </div>
+        </section>
+
+    </div>
+
+</div>
+@section Scripts {
+    <script src="~/js/mba_employee-dashboard.js" asp-append-version="true"
+        data-endpoint-dashboard-data="@Url.Action("DashboardData", "MBA_Employee")"></script>
+}

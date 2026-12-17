@@ -1,0 +1,612 @@
+﻿
+/* ==========================================
+   EMPLOYEE SALARY - MOBILE
+   File: mba_employee-salary_mobile.css
+   Desktop CSS remains separate.
+========================================== */
+
+@media (max-width: 767.98px) {
+
+    /* PAGE */
+    .ems-page {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 18px 14px 28px;
+        overflow-x: hidden;
+        box-sizing: border-box;
+    }
+
+    /* HEADER */
+    .ems-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .ems-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+    }
+
+    .ems-header h1 {
+        font-size: 22px;
+        line-height: 1.3;
+        margin: 7px 0;
+    }
+
+    .ems-header p {
+        max-width: 220px;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .ems-header-date {
+        flex-shrink: 0;
+        text-align: right;
+        padding-top: 16px;
+    }
+
+        .ems-header-date span {
+            display: block;
+            font-size: 9px;
+        }
+
+        .ems-header-date strong {
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+    /* PANELS */
+    .ems-panel {
+        width: 100%;
+        min-width: 0;
+        padding: 16px 14px;
+        margin-bottom: 15px;
+        border-radius: 14px;
+        box-sizing: border-box;
+    }
+
+    .ems-panel-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+        .ems-panel-heading h2 {
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .ems-panel-heading p {
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+    .ems-heading-icon {
+        width: 35px;
+        height: 35px;
+        min-width: 35px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* SALARY PERIOD */
+    .ems-period-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+        .ems-period-heading h2 {
+            font-size: 15px;
+        }
+
+        .ems-period-heading p {
+            max-width: 230px;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+    .ems-period-picker {
+        width: 100%;
+        min-width: 0;
+    }
+
+        .ems-period-picker input {
+            width: 100%;
+            min-width: 0;
+            min-height: 42px;
+            font-size: 12px;
+            box-sizing: border-box;
+        }
+
+    /* NET SALARY HIGHLIGHT */
+    .ems-salary-highlight {
+        width: 100%;
+        min-width: 0;
+        padding: 19px 16px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        box-sizing: border-box;
+    }
+
+        .ems-salary-highlight > div:first-child {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .ems-salary-highlight span {
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .ems-salary-highlight strong {
+            display: block;
+            font-size: 27px;
+            margin: 10px 0 7px;
+        }
+
+        .ems-salary-highlight small {
+            display: block;
+            max-width: 190px;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+    .ems-salary-highlight-icon {
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        font-size: 22px;
+    }
+
+    /* SUMMARY CARDS */
+    .ems-summary-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        width: 100%;
+        margin-top: 12px;
+    }
+
+    .ems-summary-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        min-width: 0;
+        min-height: 140px;
+        padding: 13px 11px;
+        border-radius: 11px;
+        gap: 8px;
+        box-sizing: border-box;
+    }
+
+    .ems-summary-icon {
+        width: 33px;
+        height: 33px;
+        min-width: 33px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 9px;
+        font-size: 14px;
+    }
+
+    .ems-summary-card > span {
+        font-size: 11px;
+        line-height: 1.4;
+        overflow-wrap: break-word;
+    }
+
+    .ems-summary-card > strong {
+        font-size: 22px;
+        line-height: 1.2;
+    }
+
+    .ems-summary-card > small {
+        font-size: 10px;
+        line-height: 1.4;
+    }
+
+    /* SALARY BREAKDOWN */
+    .ems-breakdown {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+        width: 100%;
+    }
+
+    .ems-breakdown-group {
+        width: 100%;
+        min-width: 0;
+        padding: 13px;
+        border-radius: 11px;
+        box-sizing: border-box;
+    }
+
+    .ems-breakdown-title {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 10px;
+        font-size: 12px;
+    }
+
+    .ems-breakdown-row,
+    .ems-breakdown-total {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 11px 0;
+    }
+
+        .ems-breakdown-row span,
+        .ems-breakdown-total span {
+            min-width: 0;
+            font-size: 11px;
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+        }
+
+        .ems-breakdown-row strong,
+        .ems-breakdown-total strong {
+            flex-shrink: 0;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+    /* NET TOTAL */
+    .ems-net-total {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 15px 13px;
+        margin-top: 14px;
+        border-radius: 11px;
+    }
+
+        .ems-net-total > div {
+            min-width: 0;
+        }
+
+        .ems-net-total span {
+            display: block;
+            font-size: 10px;
+            letter-spacing: 0.8px;
+        }
+
+        .ems-net-total small {
+            display: block;
+            font-size: 10px;
+            line-height: 1.5;
+            margin-top: 5px;
+        }
+
+        .ems-net-total > strong {
+            flex-shrink: 0;
+            font-size: 19px;
+            white-space: nowrap;
+        }
+
+    /* PAYMENT INFORMATION */
+    .ems-payment-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+        width: 100%;
+    }
+
+    .ems-payment-item {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 7px;
+        min-width: 0;
+        padding: 13px;
+        border-radius: 10px;
+        box-sizing: border-box;
+    }
+
+        .ems-payment-item > span {
+            font-size: 10px;
+            line-height: 1.4;
+        }
+
+        .ems-payment-item > strong {
+            max-width: 100%;
+            font-size: 12px;
+            overflow-wrap: anywhere;
+        }
+
+    .ems-payment-status {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+    }
+
+    /* PAYROLL HISTORY */
+    .ems-export {
+        flex-shrink: 0;
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    /* FILTERS */
+    .ems-filters {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        width: 100%;
+        margin-bottom: 16px;
+    }
+
+    .ems-field {
+        width: 100%;
+        min-width: 0;
+    }
+
+        .ems-field label {
+            display: block;
+            font-size: 11px;
+            margin-bottom: 7px;
+        }
+
+        .ems-field select {
+            width: 100%;
+            min-width: 0;
+            min-height: 42px;
+            font-size: 12px;
+            box-sizing: border-box;
+        }
+
+    .ems-search-button {
+        width: 100%;
+        min-height: 42px;
+        justify-content: center;
+        font-size: 12px;
+    }
+
+    /* TABLE */
+    .ems-table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 9px;
+    }
+
+    .ems-table {
+        width: 100%;
+        min-width: 800px;
+    }
+
+        .ems-table th,
+        .ems-table td {
+            padding: 11px 10px;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+    .ems-empty {
+        min-width: 260px;
+        padding: 25px 12px;
+        white-space: normal;
+    }
+
+    .ems-empty-icon {
+        width: 43px;
+        height: 43px;
+        font-size: 19px;
+    }
+
+    .ems-empty strong {
+        font-size: 12px;
+    }
+
+    .ems-empty span {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    /* PAGINATION */
+    .ems-pagination {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding-top: 13px;
+    }
+
+        .ems-pagination > span {
+            font-size: 10px;
+        }
+
+        .ems-pagination > div {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .ems-pagination button {
+            min-width: 34px;
+            min-height: 34px;
+        }
+
+    /* INFORMATION */
+    .ems-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 13px;
+        border-radius: 11px;
+        margin-top: 5px;
+    }
+
+        .ems-note > i {
+            flex-shrink: 0;
+            font-size: 16px;
+        }
+
+        .ems-note strong {
+            font-size: 11px;
+        }
+
+        .ems-note p {
+            font-size: 10px;
+            line-height: 1.6;
+            margin-top: 5px;
+        }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+
+    .ems-page {
+        padding-left: 11px;
+        padding-right: 11px;
+    }
+
+    .ems-header h1 {
+        font-size: 20px;
+    }
+
+    .ems-header p {
+        max-width: 180px;
+        font-size: 10px;
+    }
+
+    .ems-header-date strong {
+        font-size: 10px;
+    }
+
+    .ems-panel {
+        padding: 14px 11px;
+    }
+
+    .ems-summary-grid {
+        gap: 8px;
+    }
+
+    .ems-summary-card {
+        min-height: 135px;
+        padding: 11px 9px;
+    }
+
+        .ems-summary-card > span {
+            font-size: 10px;
+        }
+
+        .ems-summary-card > small {
+            font-size: 9px;
+        }
+
+    .ems-salary-highlight {
+        padding: 16px 12px;
+    }
+
+    .ems-salary-highlight-icon {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+    }
+
+    .ems-panel-heading h2 {
+        font-size: 14px;
+    }
+}
+
+/* ==========================================
+   EMPLOYEE SALARY - READABILITY POLISH
+   MOBILE ONLY
+========================================== */
+
+@media (max-width: 767.98px) {
+
+    /* Chữ phụ */
+    .ems-panel-heading p,
+    .ems-period-heading p,
+    .ems-summary-card > small,
+    .ems-net-total small,
+    .ems-payment-item > span,
+    .ems-empty span,
+    .ems-pagination > span,
+    .ems-note p {
+        color: #64748b;
+    }
+
+    /* Chi tiết lương */
+    .ems-breakdown-row span,
+    .ems-breakdown-row strong,
+    .ems-breakdown-total span,
+    .ems-breakdown-total strong,
+    .ems-payment-item > strong {
+        font-size: 12px;
+    }
+
+    /* Bộ lọc và bảng */
+    .ems-field label,
+    .ems-field select,
+    .ems-table th,
+    .ems-table td {
+        color: #334155;
+    }
+
+    .ems-table th {
+        font-size: 11px;
+    }
+
+    .ems-table td {
+        font-size: 12px;
+    }
+
+    /* Nút thao tác */
+    .ems-export,
+    .ems-search-button {
+        opacity: 1;
+        cursor: pointer;
+    }
+
+        .ems-export:disabled,
+        .ems-search-button:disabled,
+        .ems-pagination button:disabled {
+            opacity: .55;
+            cursor: not-allowed;
+        }
+
+    /* Nội dung */
+    .ems-empty strong,
+    .ems-note strong {
+        color: #1e293b;
+    }
+}
+
+/* Màn hình nhỏ */
+@media (max-width: 380px) {
+
+    .ems-table th {
+        font-size: 10px;
+    }
+
+    .ems-table td {
+        font-size: 11px;
+    }
+}

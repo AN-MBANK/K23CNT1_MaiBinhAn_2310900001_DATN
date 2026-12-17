@@ -1,0 +1,1179 @@
+
+/* =====================================================
+   QUYTHAI HR - GLOBAL STYLES
+===================================================== */
+
+:root {
+    --qt-primary: #155eef;
+    --qt-primary-soft: #eaf1ff;
+    --qt-ink: #17233c;
+    --qt-muted: #68758b;
+    --qt-border: #e5eaf2;
+    --qt-bg: #f4f7fc;
+    --qt-sidebar-width: 258px;
+}
+
+/* =====================================================
+   BASE
+===================================================== */
+
+html {
+    font-size: 14px;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 15px;
+    }
+}
+
+body {
+    margin: 0;
+    color: var(--qt-ink);
+    background: var(--qt-bg);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+.app-shell {
+    display: flex;
+    align-items: stretch;
+    min-height: 100vh;
+}
+
+/* =====================================================
+   SIDEBAR - MAIN CONTAINER
+===================================================== */
+
+.app-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1040;
+    display: flex;
+    flex-direction: column;
+    width: var(--qt-sidebar-width);
+    height: 100vh;
+    height: 100dvh;
+    box-sizing: border-box;
+    padding: 14px 14px 10px;
+    overflow: hidden;
+    background: #fff;
+    border-right: 1px solid var(--qt-border);
+}
+/* =====================================================
+   SIDEBAR - BRAND
+===================================================== */
+
+.brand-lockup {
+    padding: 0 8px 12px;
+}
+
+.company-switcher {
+    padding: 8px;
+}
+
+.brand-mark {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    border-radius: 12px;
+    color: #fff;
+    background: linear-gradient(145deg, #087e91, #075b70);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.brand-copy,
+.company-switcher > span:nth-child(2),
+.user-copy {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+}
+
+    .brand-copy strong {
+        font-size: 19px;
+        line-height: 1.1;
+    }
+
+    .brand-copy small,
+    .company-switcher small,
+    .user-copy small {
+        color: var(--qt-muted);
+        font-size: 11px;
+    }
+
+/* =====================================================
+   SIDEBAR - COMPANY SWITCHER
+===================================================== */
+
+.company-switcher {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 10px;
+    border: 1px solid var(--qt-border);
+    border-radius: 12px;
+    background: #fbfcff;
+}
+
+.company-avatar {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    place-items: center;
+    border-radius: 9px;
+    background: #edf2fa;
+    color: #40516d;
+    font-weight: 700;
+}
+
+.company-switcher strong {
+    font-size: 12px;
+}
+
+.company-chevron {
+    margin-left: auto;
+    color: var(--qt-muted);
+}
+
+/* =====================================================
+   SIDEBAR - NAVIGATION
+===================================================== */
+
+.sidebar-section-label {
+    margin: 27px 4px 9px;
+    color: #78849a;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .09em;
+}
+
+/* Vùng menu cuộn độc lập */
+.sidebar-nav {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 1px;
+    min-width: 0;
+    min-height: 0;
+    overflow: hidden;
+    padding: 0 3px;
+}
+/* Tiêu đề nhóm */
+.sidebar-group-title,
+.sidebar-group-label {
+    display: block;
+    flex: 0 0 auto;
+    margin: 10px 7px 3px;
+    color: #8792a5;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    line-height: 1.2;
+}
+
+/* Menu link */
+.sidebar-nav .sidebar-link {
+    display: flex;
+    flex: 0 0 auto;
+    min-height: 29px;
+    box-sizing: border-box;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 4px 8px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    color: #33415c;
+    background: transparent;
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 18px;
+}
+
+
+    /* Hover */
+    .sidebar-nav .sidebar-link:hover {
+        color: var(--qt-primary);
+        background: #f5f8ff;
+    }
+
+    /* Active */
+    .sidebar-nav .sidebar-link.active {
+        color: var(--qt-primary);
+        background: var(--qt-primary-soft);
+        border-color: transparent;
+    }
+
+/* Icon */
+.sidebar-nav .nav-icon {
+    display: inline-grid;
+    width: 20px;
+    height: 20px;
+    flex: 0 0 20px;
+    place-items: center;
+    color: #566680;
+    font-size: 18px;
+    line-height: 1;
+}
+
+.sidebar-nav .sidebar-link.active .nav-icon {
+    color: var(--qt-primary);
+}
+
+/* Scrollbar Chrome / Edge */
+.sidebar-nav::-webkit-scrollbar {
+    width: 5px;
+}
+
+
+/* =====================================================
+   SIDEBAR - BOTTOM
+===================================================== */
+
+.sidebar-bottom {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    margin-top: auto;
+    overflow: hidden;
+}
+
+    .sidebar-bottom > .sidebar-link {
+        min-height: 29px;
+        padding: 5px 8px;
+        font-size: 11.5px;
+    }
+
+.sidebar-user {
+    margin-top: 7px;
+    padding: 8px 5px 0;
+}
+/* =====================================================
+   SIDEBAR - USER PROFILE
+===================================================== */
+
+.sidebar-user {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 10px;
+    margin-top: 13px;
+    padding: 14px 5px 0;
+    border-top: 1px solid var(--qt-border);
+}
+
+.user-avatar,
+.topbar-avatar {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    flex: 0 0 36px;
+    place-items: center;
+    border-radius: 50%;
+    color: #174dbb;
+    background: #e6eeff;
+    font-weight: 800;
+}
+
+.user-copy {
+    flex: 1;
+}
+
+    .user-copy strong {
+        overflow: hidden;
+        max-width: 135px;
+        color: var(--qt-ink);
+        font-size: 12px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+.icon-button {
+    border: 0;
+    background: transparent;
+    color: #52617a;
+    font-size: 20px;
+}
+
+/* =====================================================
+   MAIN CONTENT
+===================================================== */
+
+.app-main {
+    min-width: 0;
+    min-height: 100vh;
+    margin-left: var(--qt-sidebar-width);
+}
+/* =====================================================
+   TOPBAR
+===================================================== */
+
+.app-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    display: flex;
+    height: 66px;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    border-bottom: 1px solid var(--qt-border);
+    background: rgba(255,255,255,.96);
+    backdrop-filter: blur(12px);
+}
+
+.breadcrumb-line {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    color: var(--qt-muted);
+    font-size: 12px;
+}
+
+    .breadcrumb-line strong {
+        color: var(--qt-ink);
+        font-size: 13px;
+    }
+
+.breadcrumb-separator {
+    color: #aab4c4;
+    font-size: 20px;
+}
+
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.topbar-role {
+    color: var(--qt-muted);
+    font-size: 12px;
+}
+
+.mobile-menu-button {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: var(--qt-ink);
+    font-size: 22px;
+}
+
+/* =====================================================
+   PAGE CONTENT
+===================================================== */
+
+.app-content {
+    width: 100%;
+    max-width: 1680px;
+    min-height: calc(100vh - 112px);
+    margin: 0 auto;
+    padding: 28px 30px 36px;
+}
+
+.app-footer {
+    padding: 13px 30px;
+    border-top: 1px solid var(--qt-border);
+    color: #8a95a8;
+    font-size: 11px;
+}
+
+    .app-footer span {
+        padding: 0 5px;
+    }
+
+/* =====================================================
+   PAGE HEADING
+===================================================== */
+
+.page-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 23px;
+}
+
+    .page-heading h1 {
+        margin: 0 0 6px;
+        color: #15213a;
+        font-size: clamp(23px, 2.2vw, 30px);
+        font-weight: 750;
+        letter-spacing: -.035em;
+    }
+
+    .page-heading p {
+        margin: 0;
+        color: var(--qt-muted);
+        font-size: 13px;
+    }
+
+.page-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.btn-qt-primary {
+    border-color: var(--qt-primary);
+    color: #fff;
+    background: var(--qt-primary);
+    box-shadow: 0 3px 8px rgba(21,94,239,.14);
+}
+
+    .btn-qt-primary:hover {
+        border-color: #0e4ecb;
+        color: #fff;
+        background: #0e4ecb;
+    }
+
+.btn-qt-light {
+    border: 1px solid var(--qt-border);
+    color: #34435e;
+    background: #fff;
+}
+
+/* =====================================================
+   DASHBOARD
+===================================================== */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.dashboard-card,
+.content-panel {
+    border: 1px solid var(--qt-border);
+    border-radius: 15px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(25,45,80,.035);
+}
+
+.dashboard-card {
+    min-height: 132px;
+    padding: 18px;
+}
+
+.dashboard-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #4c5a72;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.dashboard-card-icon {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border-radius: 10px;
+    color: var(--qt-primary);
+    background: var(--qt-primary-soft);
+    font-size: 17px;
+}
+
+.dashboard-card-value {
+    margin-top: 12px;
+    color: #17233c;
+    font-size: 27px;
+    font-weight: 750;
+    letter-spacing: -.04em;
+}
+
+.dashboard-card-note {
+    margin-top: 2px;
+    color: #8a95a8;
+    font-size: 11px;
+}
+
+.dashboard-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(300px, .9fr);
+    gap: 16px;
+    margin-top: 17px;
+}
+
+.content-panel {
+    padding: 19px;
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+    .panel-heading h2 {
+        margin: 0;
+        color: #1a2740;
+        font-size: 16px;
+        font-weight: 750;
+    }
+
+    .panel-heading span {
+        color: var(--qt-muted);
+        font-size: 11px;
+    }
+
+/* =====================================================
+   EMPTY STATE
+===================================================== */
+
+.empty-state {
+    display: flex;
+    min-height: 170px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    border: 1px dashed #dce4f0;
+    border-radius: 11px;
+    background: #fbfcff;
+    text-align: center;
+}
+
+.empty-state-icon {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    margin-bottom: 9px;
+    border-radius: 12px;
+    color: #5274b7;
+    background: #edf3ff;
+    font-size: 20px;
+}
+
+.empty-state strong {
+    color: #33415c;
+    font-size: 12px;
+}
+
+.empty-state p {
+    max-width: 350px;
+    margin: 5px 0 0;
+    color: #8792a5;
+    font-size: 11px;
+}
+
+/* =====================================================
+   ROLE WELCOME
+===================================================== */
+
+.role-welcome {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+    padding: 20px;
+    border: 1px solid #dce7ff;
+    border-radius: 15px;
+    background: linear-gradient(110deg, #f0f5ff, #fff);
+}
+
+.role-welcome-icon {
+    display: grid;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    place-items: center;
+    border-radius: 14px;
+    color: #155eef;
+    background: #dfeaff;
+    font-size: 22px;
+}
+
+.role-welcome h2 {
+    margin: 0 0 4px;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.role-welcome p {
+    margin: 0;
+    color: var(--qt-muted);
+    font-size: 12px;
+}
+
+/* =====================================================
+   RESPONSIVE - TABLET
+===================================================== */
+
+@media (max-width: 1100px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* =====================================================
+   RESPONSIVE - MOBILE
+===================================================== */
+
+@media (max-width: 767.98px) {
+
+    .app-sidebar {
+        transform: translateX(-100%);
+        box-shadow: 12px 0 28px rgba(20,35,60,.12);
+    }
+
+    .app-shell.sidebar-open .app-sidebar {
+        transform: translateX(0);
+    }
+
+    .app-shell.sidebar-open::after {
+        position: fixed;
+        inset: 0;
+        z-index: 1030;
+        background: rgba(13,25,45,.35);
+        content: "";
+    }
+
+    .app-main {
+        margin-left: 0;
+    }
+
+    .app-topbar {
+        height: 58px;
+        justify-content: flex-start;
+        gap: 12px;
+        padding: 0 16px;
+    }
+
+    .mobile-menu-button {
+        display: inline-grid;
+        width: 30px;
+        place-items: center;
+    }
+
+    .breadcrumb-line {
+        flex: 1;
+        gap: 8px;
+    }
+
+    .topbar-role {
+        display: none;
+    }
+
+    .app-content {
+        min-height: calc(100vh - 103px);
+        padding: 22px 16px 28px;
+    }
+
+    .app-footer {
+        padding: 12px 16px;
+    }
+
+    .page-heading {
+        flex-direction: column;
+    }
+
+    .dashboard-columns {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE - SMALL MOBILE
+===================================================== */
+
+@media (max-width: 480px) {
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-card {
+        min-height: 112px;
+    }
+
+    .page-actions {
+        width: 100%;
+    }
+
+        .page-actions .btn {
+            flex: 1;
+        }
+}
+
+
+/* =====================================================
+   DESKTOP SIDEBAR - STABLE HIERARCHICAL MENU
+   Groups keep their natural height; links never flex-grow
+   or shrink independently, preventing overlap.
+===================================================== */
+@media (min-width: 768px) {
+    .app-sidebar {
+        position: fixed;
+        inset: 0 auto 0 0;
+        z-index: 1040;
+        display: flex;
+        flex-direction: column;
+        width: var(--qt-sidebar-width);
+        height: 100vh;
+        height: 100dvh;
+        box-sizing: border-box;
+        padding: 12px 14px 10px;
+        overflow: hidden;
+        background: #fff;
+        border-right: 1px solid var(--qt-border);
+        transition: none;
+    }
+
+    .brand-lockup {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 11px;
+        padding: 0 8px 12px;
+        color: var(--qt-ink);
+    }
+
+    .brand-mark {
+        width: 42px;
+        height: 42px;
+        flex: 0 0 42px;
+    }
+
+    .company-switcher {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        padding: 9px 10px;
+    }
+
+    .app-sidebar > .sidebar-group-title {
+        flex: 0 0 auto;
+        margin: 12px 4px 7px;
+    }
+
+    /* Admin nav has one overview link followed by four real groups. */
+    .sidebar-nav {
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: column;
+        gap: 0;
+        min-width: 0;
+        min-height: 0;
+        overflow: visible;
+        padding: 0 2px;
+    }
+
+    /* Responsive row height: scales with viewport height, with safe bounds. */
+    .sidebar-nav {
+        --qt-menu-row-height: clamp(21px, calc(4.8dvh - 15.8px), 29px);
+    }
+
+        .sidebar-nav > .sidebar-link {
+            display: flex;
+            flex: 0 0 var(--qt-menu-row-height);
+            height: var(--qt-menu-row-height);
+            min-height: var(--qt-menu-row-height);
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 2px;
+            padding: 2px 9px;
+            font-size: 12.5px;
+            line-height: 17px;
+        }
+
+    /* IMPORTANT: groups take their natural height; never shrink or overlap. */
+    .sidebar-menu-group {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        min-height: max-content;
+        width: 100%;
+        margin: 0;
+        padding: 3px 0 5px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+        .sidebar-menu-group:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .sidebar-menu-group > .sidebar-group-title {
+            display: block;
+            flex: 0 0 auto;
+            margin: 3px 8px 3px;
+            padding-left: 2px;
+            color: #7d899e;
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: .09em;
+            line-height: 14px;
+        }
+
+        /* Child links have a fixed row height and a visible hierarchy indent. */
+        .sidebar-menu-group > .sidebar-link {
+            display: flex;
+            flex: 0 0 var(--qt-menu-row-height);
+            height: var(--qt-menu-row-height);
+            min-height: var(--qt-menu-row-height);
+            box-sizing: border-box;
+            align-items: center;
+            gap: 10px;
+            margin: 0 0 1px 10px;
+            padding: 2px 9px;
+            border: 1px solid transparent;
+            border-radius: 7px;
+            color: #33415c;
+            font-size: 12.5px;
+            font-weight: 600;
+            line-height: 17px;
+        }
+
+            .sidebar-menu-group > .sidebar-link:hover {
+                color: var(--qt-primary);
+                background: #f5f8ff;
+            }
+
+            .sidebar-menu-group > .sidebar-link.active {
+                color: var(--qt-primary);
+                background: var(--qt-primary-soft);
+            }
+
+        .sidebar-menu-group .nav-icon,
+        .sidebar-nav > .sidebar-link .nav-icon {
+            display: inline-grid;
+            width: 19px;
+            height: 19px;
+            flex: 0 0 19px;
+            place-items: center;
+            font-size: 17px;
+            line-height: 1;
+        }
+
+    /* Utilities for non-admin roles; Admin utilities are in System group. */
+    .sidebar-bottom {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        gap: 2px;
+        margin-top: auto;
+        padding-top: 8px;
+        border-top: 1px solid var(--qt-border);
+        overflow: visible;
+    }
+
+        .sidebar-bottom > .sidebar-link {
+            display: flex;
+            flex: 0 0 29px;
+            min-height: 29px;
+            align-items: center;
+            padding: 4px 9px;
+            border-radius: 7px;
+            font-size: 12px;
+        }
+
+    .sidebar-user {
+        display: none;
+    }
+
+    .app-main {
+        min-width: 0;
+        min-height: 100vh;
+        margin-left: var(--qt-sidebar-width);
+    }
+}
+
+/* Tighten only vertical spacing on short desktop screens; never overlap groups. */
+@media (min-width: 768px) and (max-height: 800px) {
+    .app-sidebar {
+        padding-top: 8px;
+        padding-bottom: 7px;
+    }
+
+    .brand-lockup {
+        padding-bottom: 7px;
+    }
+
+    .app-sidebar > .sidebar-group-title {
+        margin-top: 7px;
+        margin-bottom: 4px;
+    }
+
+    .sidebar-menu-group {
+        padding-top: 1px;
+        padding-bottom: 3px;
+    }
+
+        .sidebar-menu-group > .sidebar-group-title {
+            margin-top: 1px;
+            margin-bottom: 2px;
+            line-height: 12px;
+        }
+}
+
+/* =====================================================
+   DESKTOP - SIDEBAR SCROLLS WITH MAIN CONTENT
+===================================================== */
+
+@media (min-width: 768px) {
+
+    .app-shell {
+        display: flex;
+        align-items: stretch;
+        min-height: 100vh;
+    }
+
+    .app-sidebar {
+        position: relative;
+        inset: auto;
+        flex: 0 0 258px;
+        width: 258px;
+        height: auto;
+        min-height: 100vh;
+        align-self: stretch;
+        overflow: visible;
+    }
+
+    .sidebar-nav {
+        flex: 0 0 auto;
+        min-height: auto;
+        overflow: visible;
+    }
+
+        .sidebar-nav .sidebar-link {
+            flex: 0 0 auto;
+            min-height: 36px;
+            height: auto;
+        }
+
+    .app-main {
+        flex: 1 1 auto;
+        min-width: 0;
+        min-height: 100vh;
+        margin-left: 0;
+    }
+}
+
+/* =====================================================
+   TOPBAR - ACCOUNT ALIGNMENT FIX
+===================================================== */
+
+.app-topbar {
+    display: flex;
+    height: 66px;
+    min-height: 66px;
+    flex: 0 0 66px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: nowrap;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+
+    .app-topbar .breadcrumb-line {
+        display: flex;
+        flex: 1 1 auto;
+        min-width: 0;
+        align-items: center;
+        white-space: nowrap;
+    }
+
+    .app-topbar .topbar-actions {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: row;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 14px;
+        height: 100%;
+        white-space: nowrap;
+    }
+
+    .app-topbar .topbar-account {
+        display: flex;
+        flex-direction: row;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        height: 100%;
+        color: var(--qt-ink);
+        text-decoration: none;
+    }
+
+    .app-topbar .topbar-avatar {
+        display: grid;
+        flex: 0 0 40px;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        border-radius: 50%;
+        font-size: 16px;
+    }
+
+    .app-topbar .topbar-account-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 3px;
+        min-width: 0;
+        line-height: 1.2;
+    }
+
+        .app-topbar .topbar-account-copy strong {
+            display: block;
+            max-width: 180px;
+            color: var(--qt-ink);
+            font-size: 13px;
+            font-weight: 700;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .app-topbar .topbar-account-copy small {
+            display: block;
+            color: var(--qt-muted);
+            font-size: 11px;
+        }
+
+    .app-topbar .topbar-logout-form {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        margin: 0;
+    }
+
+/* SIDEBAR - SOFT BLUE GRAY PANEL */
+
+@media (min-width: 768px) {
+    .app-sidebar {
+        background-color: #F1F5FB;
+        border-right: 1px solid #E1E8F2;
+    }
+
+    .company-switcher {
+        background-color: #FFFFFF;
+        border-color: #E1E8F2;
+    }
+
+    .sidebar-nav .sidebar-link:hover {
+        background-color: #E9EFF8;
+    }
+
+    .sidebar-nav .sidebar-link.active {
+        background-color: #E2EBFF;
+        color: #1457D9;
+    }
+
+    .sidebar-bottom {
+        background-color: transparent;
+    }
+}
+
+/* =====================================================
+   SIDEBAR - DISTINCT DARK NAVY THEME
+===================================================== */
+
+@media (min-width: 768px) {
+
+    .app-sidebar {
+        background: #172B4D !important;
+        border-right: 1px solid #263D60 !important;
+        --qt-ink: #F8FAFC;
+        --qt-muted: #B8C7DC;
+        --qt-border: #344968;
+    }
+
+        .app-sidebar .brand-copy strong {
+            color: #FFFFFF !important;
+        }
+
+        .app-sidebar .brand-copy small {
+            color: #B8C7DC !important;
+        }
+
+        .app-sidebar .company-switcher {
+            background: #263D60 !important;
+            border-color: #3A5275 !important;
+            color: #FFFFFF !important;
+        }
+
+            .app-sidebar .company-switcher strong {
+                color: #FFFFFF !important;
+            }
+
+            .app-sidebar .company-switcher small {
+                color: #B8C7DC !important;
+            }
+
+        .app-sidebar .sidebar-group-title,
+        .app-sidebar .sidebar-group-label {
+            color: #AFC1DC !important;
+        }
+
+        .app-sidebar .sidebar-link {
+            color: #E8EEF8 !important;
+            background: transparent;
+        }
+
+            .app-sidebar .sidebar-link i,
+            .app-sidebar .sidebar-link svg {
+                color: #B8C7DC;
+            }
+
+            .app-sidebar .sidebar-link:hover {
+                color: #FFFFFF !important;
+                background: #263D60 !important;
+            }
+
+            .app-sidebar .sidebar-link.active {
+                color: #FFFFFF !important;
+                background: #2859A5 !important;
+            }
+
+                .app-sidebar .sidebar-link.active i,
+                .app-sidebar .sidebar-link.active svg {
+                    color: #FFFFFF !important;
+                }
+
+        .app-sidebar .sidebar-bottom {
+            border-color: #344968 !important;
+        }
+
+        .app-sidebar .sidebar-user,
+        .app-sidebar .sidebar-user strong {
+            color: #FFFFFF !important;
+        }
+
+            .app-sidebar .sidebar-user small {
+                color: #B8C7DC !important;
+            }
+}
+/* Active state - Sidebar bottom */
+.sidebar-bottom > .sidebar-link.active {
+    color: var(--qt-primary);
+    background: var(--qt-primary-soft);
+    border-color: transparent;
+}
+
+    .sidebar-bottom > .sidebar-link.active .nav-icon {
+        color: var(--qt-primary);
+    }

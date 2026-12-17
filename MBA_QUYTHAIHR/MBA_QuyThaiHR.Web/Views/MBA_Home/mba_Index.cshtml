@@ -1,0 +1,236 @@
+﻿@{
+    ViewData["Title"] = "MBA-QuyThaiHR - nền tảng quản trị nhân sự";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="MBA-QuyThaiHR - Chương trình quản lý nhân sự, Chấm công và tính lương. " />
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/css/mbcss/mba_home_mobile.css" media="(max-width: 768px)" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/desktopcss/mba_home.css" asp-append-version="true" />
+</head>
+<body class="landing-body">
+    <header class="landing-header">
+        <div class="landing-container landing-nav">
+            <a class="landing-brand" asp-controller="MBA_Home" asp-action="mba_Index" aria-label="MBA-QUYTHAIHR">
+                <img src="~/images/mba_logo.png"
+                     alt="MBA-QUYTHAIHR"
+                     class="landing-logo" />   
+                <span class="landing-brand-copy">
+                    <i class="bi bi-buildings"></i>
+                    <strong>MBA-QUYTHAIHR</strong>
+                    <small>Chương trình quản trị nhân sự</small>
+                </span>
+            </a>
+
+            <nav class="landing-nav-links">
+                <a class="landing-nav-link" asp-controller="MBA_Home" asp-action="mba_Index">Trang chủ</a>
+                <a class="landing-nav-link" asp-controller="MBA_Home" asp-action="mba_Settings">Cài đặt</a>
+                <a class="landing-nav-link" asp-controller="MBA_Home" asp-action="mba_Help">Hướng dẫn</a>
+                <a class="landing-nav-link" asp-controller="MBA_Home" asp-action="mba_Contact">Liên hệ hỗ trợ</a>
+                <a class="landing-nav-link" asp-controller="MBA_Home" asp-action="mba_About">Về chúng tôi</a>
+            </nav>
+            <a class="landing-login-btn" asp-controller="MBA_Account" asp-action="mba_Login">
+                <i class="bi bi-box-arrow-in-right"></i>
+                <span>Đăng nhập</span>
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <section class="landing-hero" id="home">
+            <div class="landing-container landing-hero-grid">
+                <div class="landing-hero-copy">
+                    <span class="landing-eyebrow">Chào mừng bạn đến với MBA-QuyThaiHR</span>
+                    <span class="landing-hero-description">Quản Trị nhân sự </span>
+                    <h1>
+                        Quản lý nhân sự<br />
+                        <em>Chấm công và tính lương</em>
+                    </h1>
+                    <p class="landing-hero-subtitle">Chương trình quản lý nhân sự, chấm công và tính lương chuyên nghiệp</p>
+
+                    <div class="landing-hero-actions">
+                        <a class="landing-primary-btn" asp-controller="MBA_Account" asp-action="mba_Login">
+                            truy cập hệ thống
+                            <i class="bi bi-arrow-right"></i>
+
+                        </a>
+                        <a class="landing-secondary-btn" href="#features">Tìm hiểu thêm các tính năng</a>
+                    </div>
+                    <div class="landing-trt-line">
+                        <span> <i class="bi bi-shield-check"></i> Không gian nội bộ</span>
+                        <span class="landing-trust-dot"></span>
+                        <span><i class="bi bi-person-lock"></i> Phân quyền tài khoản</span>
+                    </div>
+                </div>
+                <div class="landing-visual" aria-label="Minh họa giao diện quản lý nhân sự">
+                    <div class="landing-visual-glow"></div>
+                    <div class="landing-orbit landing-orbit-one"> </div>
+                    <div c;lass="landing-orbit landing-orbit-two"> </div>
+                    <div class="landing-dashboard">
+                        <div class="landing-dashboard-top">
+                            <div class="landing-dashboard-brand">
+                                <span class="mini-brand-mark"><i class="bi bi-buildings"></i></span>
+                                <span><b>MBA-QUYTHAIHR</b><small>Chương trình quản trị nhân sự</small></span>
+                            </div>
+                            <span class="landing-dashboard-dots"><i></i> <i></i> <i></i></span>
+                        </div>
+                        <div class="landing-dashboard-welcome">
+                            <span> Khu vực quản trị </span>
+                            <strong>Quản trị nhân sự</strong>
+                            <small>Chào mừng bạn đến với hệ thống quản trị nhân sự<br /> tổng quản hoạt dộng hệ thống</small>
+                        </div>
+                        <div class="landing-stat-grid">
+                            <div class="landing-stat-card">
+                                <span class="stat-icon  stat-blue"><i class="bi bi-people"></i></span>
+                                <small>Nhân sự</small>
+                                <b>Hồ sơ</b>
+                                <span class="stat-line"></span>
+                            </div>
+                            <div class="landing-stat-card">
+                                <span class="stat-icon stat-green"><i class="bi bi-calendar2-check"></i></span>
+                                <small>Chấm công</small>
+                                <b>thời gian</b>
+                                <span class="stat-line  stat-line-green"></span>
+                            </div>
+                            <div class="landing-stat-card">
+                                <span class="stat-icon stat-violet"><i class="bi bi-calendar2-minus"></i></span>
+                                <small>Nghỉ phép</small>
+                                <b>Đơn nghỉ</b>
+                                <span class="stat-line stat-line-violet"></span>
+                            </div>
+                            <div class="landing-stat-card">
+                                <span class="stat-icon stat-orange"><i class="bi bi-wallet2"></i></span>
+                                <small>Lương</small>
+                                <b>Bảng lương</b>
+                                <span class="stat-line stat-line-orange"></span>
+                            </div>
+                        </div>
+
+                        <div class="landing-dashboard-bottom">
+                            <span class="dashboard-check"><i class="bi bi-check-lg"></i></span>
+                            <span><b>Chào mừng bạn đến với hệ thống quản lý </b> <small>Các nghiệp vụ trên hệ thống</small></span>
+                            <i class="bi bi-arrow-up-right"></i>
+                        </div>
+                    </div>
+                    <div class="landing-float-card landing-float-left">
+                        <span class="float-icon"><i class="bi bi-check-lg"></i></span>
+                        <span><b>phân quyền</b><small>Vai trò</small></span>
+                    </div>
+                    <div class="landing-float-card landing-float-right">
+                        <span class="float-live"></span>
+                        <span><b>theo dõi</b><small>Sẵn sàng truy cập</small></span>
+                    </div>
+                </div>
+            </div>
+            <div class="landing-hero-bottom"></div>
+        </section>
+        
+        <section class="landing-feature">
+            <div class="landing-container">
+                <div class="landing-section-heading">
+                    <span class="landing-section-kicker">CÁC PHÂN HỆ CHÍNH</span>
+                    <h2>Công cụ của các tác nhân </h2>
+                    <p>Các nhóm chức năng được tổ chức theo nghiệp vụ và vai trò sử dụng</p>
+                </div>
+
+                <div class="landing-feature-grid">
+                    <article class="landing-feature-card  feature-blue" >
+                        <span class="feature-icon "><i class="bi bi-people"></i></span>
+                        <span class="feature-number">1 / People</span>
+                        <h3>Quản lý Nhân sự</h3>
+                        <p>Quản lý hồ sơ nhân sự, phòng ban, chức vụ, hợp đồng lao động, các thông tin liên quan đến nhân viên, lưu trữ</p>
+                        <span class="feature-arrow"><i class="bi bi-arrow-up-right"></i></span>
+                    </article>
+                    <article class="landing-feature-card feature-green">
+                        <span class="feature-icon"><i class="bi bi-calendar2-check"></i></span>
+                        <span class="feature-number">2 / Time</span>
+                        <h3>Chấm công</h3>
+                        <p>Quản lý chấm công, theo dõi thời gian làm việc, nghỉ phép, tăng ca, và các thông tin liên quan đến thời gian làm việc của nhân viên</p>
+                        <span class="feature-arrow"><i class="bi bi-arrow-up-right"></i></span>
+                    </article>
+                    <article class="landing-feature-card feature-violet">
+                        <span class="feature-icon"><i class="bi bi-calendar2-minus"></i></span>
+                        <span class="feature-number">3 / Leave</span>
+                        <h3>Quản lý nghỉ phép</h3>
+                        <p>Quản lý các đơn xin nghỉ phép, phê duyệt, từ chối, theo dõi số ngày nghỉ còn lại của nhân viên</p>
+                        <span class="feature-arrow"><i class="bi bi-arrow-up-right"></i></span>
+                    </article>
+                    <article class="landing-feature-card feature-orange">
+                        <span class="feature-icon"><i class="bi bi-wallet2"></i></span>
+                        <span class="feature-number">4 / Payroll</span>
+                        <h3>Quản lý lương</h3>
+                        <p>Quản lý bảng lương, tính toán lương, thưởng, phụ cấp, trích nộp bảo hiểm, thuế thu nhập cá nhân và các khoản liên quan đến lương</p>
+                        <span class="feature-arrow"><i class="bi bi-arrow-up-right"></i></span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="landing-workflow" id="workflow">
+            <div class="landing-container  landing-worflow-inner">
+                <div class="workflow-copy">
+                    <span class="landing-section-kicker">Bắt đầu sử dụng</span>
+                    <h2>truy cập phép<br />
+                        <span>Không gian làm việc </span>
+                    </h2>
+                    <p>
+                        Mỗi tài khoản sử dụng được cấp đều thông qua hệ thống 
+                        Các chức năng được phân quyền theo vai trò và chức năng của từng người dùng. 
+                        Hệ thống cung cấp các công cụ để quản lý nhân sự, chấm công, nghỉ phép và tính lương một cách hiệu quả.
+                    </p>
+                    <a class="landing-primary-btn" asp-controller="MBA_Account" asp-action="mba_Login">
+                        Đăng nhập <i class="bi bi-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="workflow-steps">
+                    <div class="workflow-step">
+                        <span class="workflow-step-no">01</span>
+                        <span class="workflow-step-icon"><i class="bi bi-person-card"></i></span>
+                        <span><b>sử dụng tài khoản</b><small>đăng nhập tài khoản được cấp</small></span>
+                    </div>
+                    <div class="workflow-connecter"></div>
+                    <div class="workflow-step">
+                        <span class="workflow-step-no">02</span>
+                        <span class="workflow-step-icon"><i class="bi bi-shield-check"></i></span>
+                        <span><b>Xác nhận quyền truy cập</b><small>Phân loại không gian làm việc theo vai trò</small></span>
+                    </div>
+                    <div class="workflow-connecter"></div>
+                    <div class="workflow-step">
+                        <span class="workflow-step-no">03</span>
+                        <span class="workflow-step-icon"><i class="bi bi-grid"></i></span>
+                        <span><b>bắt đầu làm</b><small>các phân hệ phụ hợp </small></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <footer class="landing-footer">
+        <div class="landing-container landing-footer-inner">
+            <div class="landing-footer-brand">
+                <span class="mini-brand-mark"><i class="bi bi-buildings"></i></span>
+                <span><b>MBA-QUYTHAIHR</b><small>Chương trình quản trị nhân sự</small></span>
+            </div>
+            <div class="landing-footer-links">
+                <a class="landing-footer-link" asp-controller="MBA_Home" asp-action="mba_Index">Trang chủ</a>
+                <a class="landing-footer-link" asp-controller="MBA_Home" asp-action="mba_Settings">Cài đặt</a>
+                <a class="landing-footer-link" asp-controller="MBA_Home" asp-action="mba_Help">Hướng dẫn</a>
+                <a class="landing-footer-link" asp-controller="MBA_Home" asp-action="mba_Contact">Liên hệ hỗ trợ</a>
+                <a class="landing-footer-link" asp-controller="MBA_Home" asp-action="mba_About">Về chúng tôi</a>
+            </div>
+            <div class="landing-footer-copy">
+              <span class="landing-copyright"> @DateTime.Now.Year MBA-QuyThaiHR. Hệ thống quản lý.</span>
+              <a class="landing-footer-login" asp-controller="MBA_Account" asp-action="mba_Login">Đăng nhập<i class="bi bi-arrow-up-right"></i></a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+ 

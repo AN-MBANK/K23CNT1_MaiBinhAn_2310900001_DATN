@@ -1,0 +1,89 @@
+@{
+    ViewData["Title"] = "Hợp đồng lao động";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/desktopcss/mba_hr-contracts.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/mbcss/mba_hr-contracts_mobile.css"
+          asp-append-version="true" />
+}
+<div class="hr-contract-page">
+    <div class="hr-contract-header">
+        <div>
+            <span class="hr-contract-subtitle">HUMAN RESOURCES</span>
+            <h1>Quản lý hợp đồng lao động</h1>
+            <p>Theo dõi thông tin, thời hạn và tình trạng hợp đồng của nhân viên.</p>
+        </div>
+        <button class="hr-contract-add" type="button" id="hrContractOpenModal">
+            <i class="bi bi-plus-lg"></i> Thêm hợp đồng
+        </button>
+    </div>
+
+    <div class="hr-contract-stats">
+        <div class="hr-contract-stat"><div class="hr-contract-stat-icon blue"><i class="bi bi-file-earmark-text"></i></div><div><span>Tổng hợp đồng</span><strong id="hrContractTotal">0</strong><small>Tất cả hợp đồng</small></div></div>
+        <div class="hr-contract-stat"><div class="hr-contract-stat-icon green"><i class="bi bi-check-circle"></i></div><div><span>Đang hiệu lực</span><strong id="hrContractActive">0</strong><small>Hợp đồng hiện tại</small></div></div>
+        <div class="hr-contract-stat"><div class="hr-contract-stat-icon orange"><i class="bi bi-clock-history"></i></div><div><span>Sắp hết hạn</span><strong id="hrContractSoon">0</strong><small>Còn tối đa 30 ngày</small></div></div>
+        <div class="hr-contract-stat"><div class="hr-contract-stat-icon red"><i class="bi bi-x-circle"></i></div><div><span>Đã hết hạn</span><strong id="hrContractExpired">0</strong><small>Hợp đồng hết hiệu lực</small></div></div>
+    </div>
+
+    <section class="hr-contract-panel">
+        <div class="hr-contract-panel-header"><div><h2>Danh sách hợp đồng</h2><p>Thông tin hợp đồng lao động của nhân viên</p></div>
+            <button type="button" class="hr-contract-export" id="hrContractExport"><i class="bi bi-download"></i> Xuất danh sách</button>
+        </div>
+        <div class="hr-contract-filters">
+            <div class="hr-contract-search"><i class="bi bi-search"></i><input type="text" id="hrContractSearch" placeholder="Tìm mã hợp đồng, tên hoặc mã nhân viên..." /></div>
+            <select id="hrContractType" aria-label="Lọc loại hợp đồng"><option value="">Tất cả loại hợp đồng</option><option>Không xác định thời hạn</option><option>Xác định thời hạn</option><option>Thử việc</option><option>Thời vụ</option></select>
+            <select id="hrContractStatus" aria-label="Lọc trạng thái"><option value="">Tất cả trạng thái</option><option value="active">Đang hiệu lực</option><option value="soon">Sắp hết hạn</option><option value="expired">Đã hết hạn</option><option value="inactive">Đã ngừng</option></select>
+        </div>
+        <div class="hr-contract-table-wrap">
+            <table class="hr-contract-table"><thead><tr><th>Mã hợp đồng</th><th>Nhân viên</th><th>Loại hợp đồng</th><th>Ngày bắt đầu</th><th>Ngày kết thúc</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+                <tbody id="hrContractRows"><tr><td colspan="7"><div class="hr-contract-empty"><i class="bi bi-file-earmark-x"></i><strong>Chưa có dữ liệu hợp đồng</strong><span>Thêm hợp đồng đầu tiên để xem trước danh sách.</span><button type="button" class="hr-contract-empty-action" id="hrContractEmptyAdd">＋ Thêm hợp đồng đầu tiên</button></div></td></tr></tbody>
+            </table>
+        </div>
+        <div class="hr-contract-pagination"><span id="hrContractResultCount">Chưa có dữ liệu để hiển thị</span><div><button type="button" disabled><i class="bi bi-chevron-left"></i></button><span id="hrContractPageLabel">0 / 0</span><button type="button" disabled><i class="bi bi-chevron-right"></i></button></div></div>
+    </section>
+    <section class="hr-contract-reminder"><div class="hr-contract-reminder-icon"><i class="bi bi-bell"></i></div><div><strong>Theo dõi thời hạn hợp đồng</strong><p>Hợp đồng còn tối đa 30 ngày trước ngày kết thúc được đánh dấu sắp hết hạn trong bản xem trước này.</p></div></section>
+</div>
+
+<div class="hrc-modal-backdrop" id="hrContractModal" aria-hidden="true">
+    <section class="hrc-modal" role="dialog" aria-modal="true" aria-labelledby="hrcModalTitle">
+        <div class="hrc-modal-header"><div><span>HỒ SƠ NHÂN SỰ</span><h2 id="hrcModalTitle">Thêm hợp đồng mới</h2><p>Nhập thông tin hợp đồng và nhân viên liên quan.</p></div><button type="button" class="hrc-modal-close" id="hrContractClose" aria-label="Đóng">&times;</button></div>
+        <form id="hrContractForm">
+            @Html.AntiForgeryToken()
+           <input type="hidden" id="hrcId" value="0" />
+            <div class="hrc-modal-body">
+                <div class="hrc-form-section"><div class="hrc-section-title"><i class="bi bi-file-earmark-text"></i> Thông tin hợp đồng</div><div class="hrc-form-grid">
+                    <div class="hrc-field"><label for="hrcCode">Mã hợp đồng <span>*</span></label><input id="hrcCode" name="code" placeholder="Ví dụ: HD-2026-001" maxlength="30" required /></div>
+                    <div class="hrc-field"><label for="hrcType">Loại hợp đồng <span>*</span></label><select id="hrcType" name="type" required><option value="">Chọn loại hợp đồng</option><option>Không xác định thời hạn</option><option>Xác định thời hạn</option><option>Thử việc</option><option>Thời vụ</option></select></div>
+                    <div class="hrc-field"><label for="hrcStart">Ngày bắt đầu <span>*</span></label><input id="hrcStart" name="start" type="date" required /></div>
+                    <div class="hrc-field"><label for="hrcEnd">Ngày kết thúc</label><input id="hrcEnd" name="end" type="date" /><small>Để trống nếu hợp đồng không xác định thời hạn.</small></div>
+                    <div class="hrc-field"><label for="hrcSalary">Mức lương thỏa thuận (VNĐ)</label><input id="hrcSalary" name="salary" type="number" min="0" step="1000" placeholder="Ví dụ: 12000000" /></div>
+                    <div class="hrc-field">
+                        <label for="hrcNotes">Ghi chú</label>
+                        <textarea id="hrcNotes" name="notes" maxlength="1000"
+                                  placeholder="Thông tin bổ sung về hợp đồng"></textarea>
+                    </div>
+                <div class="hrc-form-section"><div class="hrc-section-title"><i class="bi bi-person-vcard"></i> Nhân viên liên quan</div><div class="hrc-form-grid">
+                    <div class="hrc-field">
+                        <label for="hrcEmployee">Nhân viên <span>*</span></label>
+                        <select id="hrcEmployee" name="employeeId" required>
+                            <option value="">Đang tải danh sách nhân viên...</option>
+                        </select>
+                    </div>                    
+                </div></div>
+            </div>
+            <div class="hrc-modal-footer"><button type="button" class="hrc-cancel" id="hrContractCancel">Hủy</button>
+                <button type="submit" class="hrc-submit" id="hrcSubmit">
+                    <i class="bi bi-check2"></i> Thêm hợp đồng
+                </button>
+            </form>
+    </section>
+</div>
+
+@section Scripts {
+<script src="~/js/mba_hr-contracts.js" asp-append-version="true" ></script>
+}

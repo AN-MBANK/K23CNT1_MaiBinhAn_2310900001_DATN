@@ -1,0 +1,510 @@
+﻿
+/* =========================================
+   MBA-QUYTHAIHR - ACCOUNTANT PAYROLL MOBILE
+   File: mba_accountant-payroll_mobile.css
+   ========================================= */
+
+/* TABLET */
+@media (max-width: 850px) {
+    .acp-page {
+        padding: 22px 18px;
+    }
+
+    .acp-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+    }
+
+    .acp-filter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .acp-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+    .acp-page {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 15px 12px;
+        overflow-x: clip;
+    }
+
+    /* PAGE HEADING */
+    .acp-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+        margin-bottom: 18px;
+    }
+
+    .acp-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.2px;
+    }
+
+    .acp-heading h1 {
+        font-size: 22px;
+        line-height: 1.35;
+    }
+
+    .acp-heading p {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .acp-primary-btn {
+        width: 100%;
+        min-height: 42px;
+        justify-content: center;
+        font-size: 11px;
+    }
+
+    /* FILTER PANEL */
+    .acp-filter {
+        min-width: 0;
+        padding: 14px;
+        margin-bottom: 15px;
+        border-radius: 12px;
+    }
+
+    .acp-filter-title {
+        gap: 8px;
+        margin-bottom: 12px;
+        font-size: 12px;
+    }
+
+    .acp-filter-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+        .acp-filter-grid > div {
+            min-width: 0;
+        }
+
+            .acp-filter-grid > div:first-child {
+                grid-column: 1 / -1;
+            }
+
+        .acp-filter-grid label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 10px;
+        }
+
+        .acp-filter-grid input,
+        .acp-filter-grid select {
+            width: 100%;
+            min-width: 0;
+            height: 39px;
+            padding: 0 8px;
+            font-size: 11px;
+        }
+
+    .acp-filter-btn {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-height: 41px;
+        justify-content: center;
+        font-size: 11px;
+    }
+
+    /* STATISTICS: 2 COLUMNS */
+    .acp-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .acp-stat {
+        min-width: 0;
+        min-height: 135px;
+        padding: 13px 11px;
+        border-radius: 11px;
+    }
+
+    .acp-stat-top {
+        align-items: flex-start;
+        gap: 6px;
+    }
+
+        .acp-stat-top span {
+            min-width: 0;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .acp-stat-top i {
+            width: 30px;
+            height: 30px;
+            flex: 0 0 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+        }
+
+    .acp-stat > strong {
+        display: block;
+        margin: 13px 0 5px;
+        font-size: 22px;
+        line-height: 1.2;
+    }
+
+    .acp-stat > small {
+        display: block;
+        font-size: 9px;
+        line-height: 1.5;
+    }
+
+    /* PAYROLL LIST PANEL */
+    .acp-panel {
+        min-width: 0;
+        padding: 14px 12px;
+        margin-bottom: 13px;
+        border-radius: 12px;
+    }
+
+    .acp-panel-heading {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 11px;
+        margin-bottom: 13px;
+    }
+
+        .acp-panel-heading h2 {
+            font-size: 14px;
+            line-height: 1.4;
+        }
+
+        .acp-panel-heading p {
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+    .acp-light-btn {
+        width: 100%;
+        min-height: 39px;
+        justify-content: center;
+        font-size: 11px;
+    }
+
+    /* SEARCH */
+    .acp-search {
+        width: 100%;
+        min-width: 0;
+        height: 41px;
+        margin-bottom: 12px;
+        padding: 0 10px;
+    }
+
+        .acp-search input {
+            width: 100%;
+            min-width: 0;
+            font-size: 11px;
+        }
+
+            .acp-search input::placeholder {
+                font-size: 10px;
+            }
+
+    /* TABLE: INDEPENDENT HORIZONTAL SCROLL */
+    .acp-table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+    }
+
+    .acp-table {
+        width: 1050px;
+        min-width: 1050px;
+        table-layout: auto;
+    }
+
+        .acp-table th {
+            padding: 12px 10px;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .acp-table td {
+            padding: 12px 10px;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+    .acp-empty {
+        min-height: 150px;
+        padding: 18px 12px;
+        white-space: normal;
+        text-align: center;
+    }
+
+        .acp-empty > i {
+            font-size: 27px;
+        }
+
+        .acp-empty strong {
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .acp-empty span {
+            max-width: 270px;
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+    /* NOTE */
+    .acp-note {
+        padding: 12px;
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    /* CREATE PAYROLL MODAL */
+    .acp-payroll-modal .modal-dialog {
+        width: auto;
+        max-width: none;
+        height: calc(100dvh - 16px);
+        max-height: calc(100dvh - 16px);
+        margin: 8px;
+    }
+
+    .acp-payroll-modal .modal-content {
+        height: 100%;
+        max-height: 100%;
+        border-radius: 13px;
+        overflow: hidden;
+    }
+
+    .acp-payroll-modal .modal-header {
+        flex: 0 0 auto;
+        gap: 10px;
+        padding: 14px;
+    }
+
+    .acp-payroll-modal .modal-title {
+        font-size: 17px;
+        line-height: 1.4;
+    }
+
+    .acp-modal-subtitle {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .acp-payroll-modal .modal-body {
+        min-height: 0;
+        padding: 14px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .acp-form-section {
+        margin-bottom: 18px;
+    }
+
+    .acp-form-section-heading {
+        gap: 9px;
+        margin-bottom: 12px;
+    }
+
+    .acp-form-icon {
+        width: 33px;
+        height: 33px;
+        flex: 0 0 33px;
+        font-size: 14px;
+    }
+
+    .acp-form-section-heading h3 {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    .acp-form-section-heading p {
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    .acp-form-grid,
+    .acp-form-grid-3,
+    .acp-form-grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .acp-form-field {
+        min-width: 0;
+    }
+
+        .acp-form-field label {
+            font-size: 11px;
+        }
+
+        .acp-form-field input,
+        .acp-form-field select,
+        .acp-form-field textarea {
+            width: 100%;
+            min-width: 0;
+            min-height: 41px;
+            font-size: 12px;
+        }
+
+    .acp-input-suffix {
+        min-width: 0;
+    }
+
+        .acp-input-suffix input {
+            min-width: 0;
+        }
+
+    .acp-payroll-summary-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 9px;
+    }
+
+    .acp-summary-item {
+        padding: 12px;
+    }
+
+        .acp-summary-item span {
+            font-size: 10px;
+        }
+
+        .acp-summary-item strong {
+            font-size: 13px;
+        }
+
+    .acp-payroll-modal .modal-footer {
+        flex: 0 0 auto;
+        gap: 8px;
+        padding: 12px 14px;
+        flex-wrap: wrap;
+    }
+
+        .acp-payroll-modal .modal-footer > button {
+            flex: 1 1 120px;
+            min-height: 40px;
+            font-size: 11px;
+        }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+    .acp-page {
+        padding: 13px 10px;
+    }
+
+    .acp-heading h1 {
+        font-size: 20px;
+    }
+
+    .acp-filter {
+        padding: 12px;
+    }
+
+    .acp-stat {
+        min-height: 128px;
+        padding: 11px 9px;
+    }
+
+    .acp-stat-top span {
+        font-size: 9px;
+    }
+
+    .acp-stat > strong {
+        font-size: 20px;
+    }
+
+    .acp-panel {
+        padding: 12px 10px;
+    }
+
+    .acp-payroll-modal .modal-header,
+    .acp-payroll-modal .modal-body {
+        padding: 12px;
+    }
+}
+/* ==============================
+   PAYROLL PAGINATION - MOBILE
+============================== */
+
+@media (max-width: 600px) {
+
+    .acp-pagination {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-top: 12px;
+    }
+
+    .acp-pagination-info {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 10px;
+    }
+
+        .acp-pagination-info select {
+            min-width: 115px;
+            height: 36px;
+            padding: 0 8px;
+            border-radius: 7px;
+            font-size: 10px;
+        }
+
+    .acp-pagination-controls {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+        .acp-pagination-controls button {
+            min-width: 32px;
+            height: 32px;
+            padding: 0 8px;
+            border-radius: 7px;
+            font-size: 11px;
+        }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+
+    .acp-pagination-info {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+        .acp-pagination-info select {
+            width: 100%;
+        }
+
+    .acp-pagination-controls {
+        gap: 4px;
+    }
+
+        .acp-pagination-controls button {
+            min-width: 29px;
+            height: 30px;
+            padding: 0 6px;
+            font-size: 10px;
+        }
+}

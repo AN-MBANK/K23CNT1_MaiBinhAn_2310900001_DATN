@@ -1,0 +1,758 @@
+﻿
+/* =====================================
+   HR CONTRACTS - DESKTOP
+===================================== */
+
+.hr-contract-page {
+    width: 100%;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    color: #1e293b;
+}
+
+/* HEADER */
+
+.hr-contract-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.hr-contract-subtitle {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.hr-contract-header h1 {
+    margin: 0 0 8px;
+    color: #172554;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.hr-contract-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.hr-contract-add {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 8px;
+    background: #2563eb;
+    color: white;
+    font-size: 12px;
+    font-weight: 650;
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+/* STATISTICS */
+
+.hr-contract-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.hr-contract-stat {
+    min-height: 115px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .025);
+}
+
+.hr-contract-stat-icon {
+    width: 45px;
+    height: 45px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 19px;
+}
+
+    .hr-contract-stat-icon.blue {
+        background: #eff6ff;
+        color: #2563eb;
+    }
+
+    .hr-contract-stat-icon.green {
+        background: #ecfdf5;
+        color: #059669;
+    }
+
+    .hr-contract-stat-icon.orange {
+        background: #fff7ed;
+        color: #ea580c;
+    }
+
+    .hr-contract-stat-icon.red {
+        background: #fef2f2;
+        color: #dc2626;
+    }
+
+.hr-contract-stat > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hr-contract-stat span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.hr-contract-stat strong {
+    color: #1e293b;
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+.hr-contract-stat small {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+/* PANEL */
+
+.hr-contract-panel {
+    min-width: 0;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .025);
+}
+
+.hr-contract-panel-header {
+    margin-bottom: 20px;
+}
+
+    .hr-contract-panel-header h2 {
+        margin: 0 0 6px;
+        color: #1e293b;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .hr-contract-panel-header p {
+        margin: 0;
+        color: #94a3b8;
+        font-size: 12px;
+    }
+
+/* FILTERS */
+
+.hr-contract-filters {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.hr-contract-search {
+    flex: 1;
+    min-width: 200px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 0 12px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    color: #94a3b8;
+}
+
+    .hr-contract-search input {
+        width: 100%;
+        border: none;
+        outline: none;
+        background: transparent;
+        color: #475569;
+        font-size: 12px;
+    }
+
+        .hr-contract-search input::placeholder {
+            color: #a0aaba;
+        }
+
+.hr-contract-filters select {
+    height: 40px;
+    min-width: 165px;
+    padding: 0 10px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.hr-contract-filter-button {
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 14px;
+    border: 1px solid #dbe5f5;
+    border-radius: 8px;
+    background: #f5f8ff;
+    color: #315fbd;
+    font-size: 12px;
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+/* TABLE */
+
+.hr-contract-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.hr-contract-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+    .hr-contract-table thead {
+        background: #f8fafc;
+    }
+
+    .hr-contract-table th {
+        padding: 14px 12px;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 700;
+        text-align: left;
+        border-bottom: 1px solid #e8edf5;
+    }
+
+    .hr-contract-table td {
+        padding: 12px;
+        color: #475569;
+        font-size: 12px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+/* EMPTY STATE */
+
+.hr-contract-empty {
+    min-height: 190px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    text-align: center;
+    white-space: normal;
+}
+
+    .hr-contract-empty i {
+        color: #94a3b8;
+        font-size: 28px;
+    }
+
+    .hr-contract-empty strong {
+        color: #475569;
+        font-size: 13px;
+    }
+
+    .hr-contract-empty span {
+        color: #94a3b8;
+        font-size: 11px;
+    }
+
+/* PAGINATION */
+
+.hr-contract-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid #f1f5f9;
+}
+
+    .hr-contract-pagination > span {
+        color: #94a3b8;
+        font-size: 11px;
+    }
+
+    .hr-contract-pagination > div {
+        display: flex;
+        gap: 7px;
+    }
+
+    .hr-contract-pagination button {
+        width: 32px;
+        height: 32px;
+        border: 1px solid #e2e8f0;
+        border-radius: 7px;
+        background: #fff;
+        color: #94a3b8;
+        opacity: .6;
+        cursor: not-allowed;
+    }
+
+/* REMINDER */
+
+.hr-contract-reminder {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 16px 18px;
+    border: 1px solid #e8edf5;
+    border-radius: 11px;
+    background: #fff;
+}
+
+.hr-contract-reminder-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #fff7ed;
+    color: #ea580c;
+    font-size: 18px;
+}
+
+.hr-contract-reminder strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #334155;
+    font-size: 12px;
+}
+
+.hr-contract-reminder p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+
+/* =====================================
+   HR CONTRACTS - FRONTEND MODAL
+===================================== */
+.hr-contract-add {
+    opacity: 1;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+    .hr-contract-add:hover {
+        background: #1d4ed8;
+        transform: translateY(-1px);
+    }
+
+.hr-contract-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.hr-contract-export {
+    height: 36px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 0 12px;
+    border: 1px solid #dbe5f5;
+    border-radius: 8px;
+    background: #fff;
+    color: #315fbd;
+    font-size: 11px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+    .hr-contract-export:hover {
+        background: #f5f8ff;
+    }
+
+.hr-contract-filters select {
+    color: #475569;
+}
+
+.hr-contract-search input {
+    color: #475569;
+}
+
+.hr-contract-empty-action {
+    margin-top: 8px;
+    padding: 9px 13px;
+    border: 0;
+    border-radius: 7px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 650;
+    cursor: pointer;
+}
+
+.hrc-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(15,23,42,.55);
+    backdrop-filter: blur(3px);
+}
+
+    .hrc-modal-backdrop.is-open {
+        display: flex;
+    }
+
+body.hrc-modal-open {
+    overflow: hidden;
+}
+
+.hrc-modal {
+    width: min(760px,100%);
+    max-height: calc(100vh - 48px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid #e8edf5;
+    border-radius: 16px;
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(15,23,42,.25);
+    animation: hrcModalIn .18s ease-out;
+}
+
+@keyframes hrcModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(.99);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.hrc-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px 26px 18px;
+    border-bottom: 1px solid #eef2f7;
+}
+
+    .hrc-modal-header span {
+        color: #2563eb;
+        font-size: 10px;
+        font-weight: 750;
+        letter-spacing: 1.3px;
+    }
+
+    .hrc-modal-header h2 {
+        margin: 6px 0;
+        color: #172554;
+        font-size: 21px;
+        font-weight: 750;
+    }
+
+    .hrc-modal-header p {
+        margin: 0;
+        color: #64748b;
+        font-size: 12px;
+    }
+
+.hrc-modal-close {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    border: 0;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+    .hrc-modal-close:hover {
+        background: #e2e8f0;
+        color: #1e293b;
+    }
+
+.hrc-modal-body {
+    padding: 20px 26px;
+    overflow-y: auto;
+}
+
+.hrc-form-section + .hrc-form-section {
+    margin-top: 22px;
+    padding-top: 18px;
+    border-top: 1px solid #eef2f7;
+}
+
+.hrc-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+    .hrc-section-title i {
+        color: #2563eb;
+        font-size: 16px;
+    }
+
+.hrc-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px 16px;
+}
+
+.hrc-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+    .hrc-field label {
+        color: #475569;
+        font-size: 11px;
+        font-weight: 650;
+    }
+
+        .hrc-field label span {
+            color: #dc2626;
+        }
+
+    .hrc-field input, .hrc-field select {
+        width: 100%;
+        height: 40px;
+        padding: 0 11px;
+        border: 1px solid #dbe3ee;
+        border-radius: 8px;
+        outline: none;
+        background: #fff;
+        color: #334155;
+        font: inherit;
+        font-size: 12px;
+    }
+
+        .hrc-field input:focus, .hrc-field select:focus {
+            border-color: #6093f5;
+            box-shadow: 0 0 0 3px rgba(37,99,235,.1);
+        }
+
+        .hrc-field input::placeholder {
+            color: #a0aaba;
+        }
+
+    .hrc-field small {
+        color: #94a3b8;
+        font-size: 10px;
+    }
+
+.hrc-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 18px 0 0;
+    padding: 11px 12px;
+    border-radius: 8px;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 10px;
+    line-height: 1.55;
+}
+
+    .hrc-note i {
+        color: #3b82f6;
+        font-size: 13px;
+    }
+
+.hrc-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    padding: 15px 26px;
+    border-top: 1px solid #eef2f7;
+    background: #fff;
+}
+
+.hrc-cancel, .hrc-submit {
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 15px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.hrc-cancel {
+    border: 1px solid #dbe3ee;
+    background: #fff;
+    color: #64748b;
+}
+
+.hrc-submit {
+    border: 1px solid #2563eb;
+    background: #2563eb;
+    color: #fff;
+}
+
+    .hrc-submit:hover {
+        background: #1d4ed8;
+    }
+
+.hrc-code {
+    display: inline-flex;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: #eff6ff;
+    color: #2457ad;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.hrc-person {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+    .hrc-person strong {
+        color: #334155;
+        font-size: 12px;
+    }
+
+    .hrc-person small {
+        color: #94a3b8;
+        font-size: 10px;
+    }
+
+.hrc-status {
+    display: inline-flex;
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+    .hrc-status.active {
+        background: #ecfdf5;
+        color: #059669;
+    }
+
+    .hrc-status.soon {
+        background: #fff7ed;
+        color: #ea580c;
+    }
+
+    .hrc-status.expired {
+        background: #fef2f2;
+        color: #dc2626;
+    }
+
+.hrc-delete {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #fee2e2;
+    border-radius: 7px;
+    background: #fff;
+    color: #dc2626;
+    cursor: pointer;
+}
+
+    .hrc-delete:hover {
+        background: #fef2f2;
+    }
+
+.hr-contract-pagination > div {
+    align-items: center;
+}
+
+    .hr-contract-pagination > div span {
+        color: #64748b;
+        font-size: 11px;
+    }
+
+@media (max-width: 680px) {
+    .hr-contract-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .hr-contract-stats {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .hr-contract-filters {
+        flex-wrap: wrap;
+    }
+
+    .hr-contract-search {
+        flex-basis: 100%;
+    }
+
+    .hr-contract-panel-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .hrc-modal-backdrop {
+        padding: 12px;
+    }
+
+    .hrc-modal {
+        max-height: calc(100vh - 24px);
+    }
+
+    .hrc-modal-header, .hrc-modal-body {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .hrc-modal-footer {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .hrc-form-grid {
+        grid-template-columns: 1fr;
+    }
+}

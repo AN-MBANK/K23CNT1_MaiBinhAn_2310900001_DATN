@@ -1,0 +1,546 @@
+﻿
+/* =================================
+   ACCOUNTANT DASHBOARD - DESKTOP
+================================= */
+
+.accountant-dashboard {
+    width: 100%;
+    padding: 28px;
+    color: #1e293b;
+}
+
+/* HEADER */
+
+.acc-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 32px;
+}
+
+.acc-subtitle {
+    display: inline-block;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-bottom: 8px;
+}
+
+.acc-page-header h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin: 0 0 8px;
+    color: #172554;
+}
+
+.acc-page-header p {
+    color: #64748b;
+    font-size: 14px;
+    margin: 0;
+}
+
+.acc-header-right {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.acc-date {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    text-align: right;
+}
+
+    .acc-date span {
+        font-size: 12px;
+        color: #94a3b8;
+    }
+
+    .acc-date strong {
+        font-size: 14px;
+        color: #334155;
+    }
+
+.acc-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-left: 24px;
+    border-left: 1px solid #e2e8f0;
+}
+
+    .acc-user > div:last-child {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .acc-user strong {
+        font-size: 13px;
+        color: #1e293b;
+    }
+
+    .acc-user span {
+        font-size: 12px;
+        color: #94a3b8;
+    }
+
+.acc-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dbeafe;
+    color: #2563eb;
+    font-weight: 700;
+    font-size: 14px;
+}
+
+/* SECTION */
+
+.acc-section-heading {
+    margin-bottom: 16px;
+}
+
+    .acc-section-heading h2 {
+        font-size: 18px;
+        font-weight: 700;
+        margin: 0 0 5px;
+        color: #1e293b;
+    }
+
+    .acc-section-heading p {
+        color: #94a3b8;
+        font-size: 13px;
+        margin: 0;
+    }
+
+/* STATISTICS */
+
+.acc-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.acc-stat-card {
+    min-height: 135px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+}
+
+.acc-stat-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+.acc-blue {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.acc-green {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.acc-orange {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+.acc-purple {
+    background: #f5f3ff;
+    color: #7c3aed;
+}
+
+.acc-stat-content {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+    .acc-stat-content span {
+        color: #64748b;
+        font-size: 13px;
+    }
+
+    .acc-stat-content strong {
+        font-size: 27px;
+        line-height: 1.2;
+        color: #1e293b;
+    }
+
+    .acc-stat-content small {
+        font-size: 11px;
+        color: #94a3b8;
+    }
+
+/* PANELS */
+
+.acc-main-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.acc-panel {
+    background: #fff;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.025);
+    min-width: 0;
+}
+
+.acc-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+    .acc-panel-header h2 {
+        font-size: 16px;
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0 0 6px;
+    }
+
+    .acc-panel-header p {
+        font-size: 12px;
+        color: #94a3b8;
+        margin: 0;
+    }
+
+.acc-panel-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f1f5f9;
+    border-radius: 10px;
+    font-size: 17px;
+}
+
+/* PAYROLL OVERVIEW */
+
+.acc-payroll-overview {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    padding: 16px;
+    background: #f8fafc;
+    border-radius: 10px;
+}
+
+.acc-payroll-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    text-align: center;
+}
+
+    .acc-payroll-item span {
+        color: #64748b;
+        font-size: 12px;
+    }
+
+    .acc-payroll-item strong {
+        color: #334155;
+        font-size: 20px;
+    }
+
+.acc-payroll-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+}
+
+.acc-dot-gray {
+    background: #94a3b8;
+}
+
+.acc-dot-orange {
+    background: #f59e0b;
+}
+
+.acc-dot-green {
+    background: #10b981;
+}
+
+.acc-empty-chart {
+    min-height: 155px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.acc-chart-icon {
+    width: 46px;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eff6ff;
+    border-radius: 50%;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.acc-empty-chart strong {
+    color: #475569;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.acc-empty-chart p {
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 0;
+}
+
+/* PAYMENT */
+
+.acc-payment-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.acc-payment-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 17px 0;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+    .acc-payment-item:last-child {
+        border-bottom: none;
+    }
+
+.acc-payment-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    font-size: 17px;
+}
+
+.acc-payment-green {
+    background: #ecfdf5;
+    color: #059669;
+}
+
+.acc-payment-orange {
+    background: #fff7ed;
+    color: #ea580c;
+}
+
+.acc-payment-blue {
+    background: #eff6ff;
+    color: #2563eb;
+}
+
+.acc-payment-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+}
+
+    .acc-payment-info strong {
+        color: #334155;
+        font-size: 13px;
+    }
+
+    .acc-payment-info span {
+        color: #94a3b8;
+        font-size: 11px;
+    }
+
+.acc-payment-value {
+    color: #334155;
+    font-size: 15px;
+}
+
+/* BOTTOM GRID */
+
+.acc-bottom-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 20px;
+}
+
+.acc-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.acc-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+    .acc-table thead {
+        background: #f8fafc;
+    }
+
+    .acc-table th {
+        padding: 13px 12px;
+        text-align: left;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .acc-table td {
+        padding: 12px;
+        border-bottom: 1px solid #f1f5f9;
+        color: #475569;
+        font-size: 12px;
+    }
+
+.acc-table-empty {
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+    .acc-table-empty span {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    .acc-table-empty strong {
+        color: #475569;
+        font-size: 13px;
+        margin-bottom: 6px;
+    }
+
+    .acc-table-empty p {
+        color: #94a3b8;
+        font-size: 12px;
+        margin: 0;
+    }
+
+/* EMPTY STATE */
+
+.acc-empty-state {
+    min-height: 170px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+}
+
+.acc-empty-icon {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8fafc;
+    border-radius: 50%;
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+.acc-empty-state strong {
+    color: #475569;
+    font-size: 13px;
+    margin-bottom: 7px;
+}
+
+.acc-empty-state p {
+    color: #94a3b8;
+    font-size: 12px;
+    margin: 0;
+}
+/* PAYROLL STATUS CHART */
+
+.acc-chart-area {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    margin-top: 28px;
+    padding: 20px 5px;
+}
+
+.acc-chart-row {
+    display: grid;
+    grid-template-columns: 115px minmax(0, 1fr) 28px;
+    align-items: center;
+    gap: 12px;
+}
+
+    .acc-chart-row > span {
+        color: #64748b;
+        font-size: 12px;
+    }
+
+    .acc-chart-row > strong {
+        color: #334155;
+        font-size: 12px;
+        text-align: right;
+    }
+
+.acc-chart-track {
+    height: 12px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #f1f5f9;
+}
+
+.acc-chart-bar {
+    width: 0;
+    height: 100%;
+    border-radius: 20px;
+    transition: width .5s ease;
+}
+
+.acc-bar-gray {
+    background: #94a3b8;
+}
+
+.acc-bar-orange {
+    background: #f59e0b;
+}
+
+.acc-bar-green {
+    background: #10b981;
+}

@@ -1,0 +1,136 @@
+﻿@{
+    ViewData["Title"] = "Quản lý ca làm việc";
+}
+
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/desktopcss/mba_hr-shifts.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/mbcss/mba_hr-shifts_mobile.css"
+          asp-append-version="true" />
+}
+
+
+<div class="hrs-page">
+    <div class="hrs-heading">
+        <div>
+            <span class="hrs-eyebrow">HUMAN RESOURCES</span>
+            <h1>Quản lý ca làm việc</h1>
+            <p>Thiết lập thời gian làm việc và quản lý các ca trong công ty.</p>
+        </div>
+        <button class="hrs-add-button" id="hrsOpenAdd" type="button">
+            <i class="bi bi-plus-lg"></i> Thêm ca làm việc
+        </button>
+    </div>
+
+    <section class="hrs-stats">
+        <article class="hrs-stat-card"><div class="hrs-stat-icon blue"><i class="bi bi-calendar-week"></i></div><div><span>Tổng số ca</span><strong id="hrsTotal">0</strong><small>Các ca đã thiết lập</small></div></article>
+        <article class="hrs-stat-card"><div class="hrs-stat-icon green"><i class="bi bi-check-circle"></i></div><div><span>Ca đang hoạt động</span><strong id="hrsActiveCount">0</strong><small>Ca làm việc hiện hành</small></div></article>
+        <article class="hrs-stat-card"><div class="hrs-stat-icon purple"><i class="bi bi-clock"></i></div><div><span>Tổng thời lượng</span><strong id="hrsHours">0 giờ</strong><small>Tổng thời lượng các ca đang hoạt động</small></div></article>
+    </section>
+
+    <section class="hrs-panel">
+        <div class="hrs-panel-heading"><div><h2>Danh sách ca làm việc</h2><p>Thông tin thời gian và quy định của từng ca</p></div><span class="hrs-panel-label"><i class="bi bi-clock-history"></i> Shift Management</span></div>
+        <div class="hrs-filter-row">
+            <div class="hrs-search"><i class="bi bi-search"></i><input id="hrsSearch" type="text" placeholder="Tìm tên hoặc mã ca làm việc..." /></div>
+            <select id="hrsStatus"><option value="">Tất cả trạng thái</option><option value="active">Đang hoạt động</option><option value="inactive">Ngừng hoạt động</option></select>
+        </div>
+        <div class="hrs-table-wrap">
+            <table class="hrs-table">
+                <thead>
+                    <tr>
+                        <th>MÃ CA</th>
+                        <th>TÊN CA LÀM VIỆC</th>
+                        <th>GIỜ BẮT ĐẦU</th>
+                        <th>GIỜ KẾT THÚC</th>
+                        <th>NGHỈ GIỮA CA</th>
+                        <th>ÂN HẠN ĐI MUỘN</th>
+                        <th>ÂN HẠN VỀ SỚM</th>
+                        <th>THỜI LƯỢNG</th>
+                        <th>TRẠNG THÁI</th>
+                        <th>THAO TÁC</th>
+                    </tr>
+                </thead>
+                <tbody id="hrsRows"><tr><td colspan="10"><div class="hrs-empty"><i class="bi bi-calendar-x"></i><strong>Chưa có dữ liệu ca làm việc</strong><span>Thêm ca làm việc để hiển thị danh sách tại đây.</span><button type="button" class="hrs-empty-add" id="hrsEmptyAdd">+ Thêm ca làm việc</button></div></td></tr></tbody>
+            </table>
+        </div>
+        <div class="hrs-table-footer"><span id="hrsCountLabel">0 ca làm việc</span><div><button type="button" disabled>‹</button><span id="hrsPageLabel">1 / 1</span><button type="button" disabled>›</button></div></div>
+    </section>
+
+    <section class="hrs-note"><i class="bi bi-info-circle"></i><div><strong>Thông tin ca làm việc</strong><p>Ca làm việc sẽ được liên kết với dữ liệu chấm công để xác định thời gian làm việc và tình trạng đi muộn. Dữ liệu trên trang hiện là bản xem trước giao diện, chưa lưu vào cơ sở dữ liệu.</p></div></section>
+</div>
+
+<div class="hrs-modal-backdrop" id="hrsModal" aria-hidden="true">
+    <section class="hrs-modal" role="dialog" aria-modal="true" aria-labelledby="hrsModalTitle">
+        <div class="hrs-modal-head"><div><span class="hrs-modal-eyebrow">SHIFT CONFIGURATION</span><h2 id="hrsModalTitle">Thêm ca làm việc</h2><p>Khai báo khung giờ và trạng thái của ca.</p></div><button type="button" class="hrs-modal-close" id="hrsClose" aria-label="Đóng">&times;</button></div>
+        <form id="hrsForm" novalidate>
+            @Html.AntiForgeryToken()
+            <input type="hidden" id="hrsEditId" />
+
+            <div class="hrs-form-grid">
+                <label class="hrs-field">
+                    <span>Mã ca <b>*</b></span>
+                    <input id="hrsCode" maxlength="20"
+                           placeholder="Ví dụ: HC01" required />
+                </label>
+
+                <label class="hrs-field">
+                    <span>Tên ca làm việc <b>*</b></span>
+                    <input id="hrsName" maxlength="100"
+                           placeholder="Ví dụ: Ca hành chính" required />
+                </label>
+
+                <label class="hrs-field">
+                    <span>Giờ bắt đầu <b>*</b></span>
+                    <input id="hrsStart" type="time" value="08:00" required />
+                </label>
+
+                <label class="hrs-field">
+                    <span>Giờ kết thúc <b>*</b></span>
+                    <input id="hrsEnd" type="time" value="17:00" required />
+                </label>
+
+                <label class="hrs-field">
+                    <span>Nghỉ giữa ca (phút)</span>
+                    <input id="hrsBreak" type="number"
+                           min="0" max="720" value="60" />
+                </label>
+
+                <label class="hrs-field">
+                    <span>Ân hạn đi muộn (phút)</span>
+                    <input id="hrsLateGrace" type="number"
+                           min="0" max="720" value="0" />
+                </label>
+
+                <label class="hrs-field">
+                    <span>Ân hạn về sớm (phút)</span>
+                    <input id="hrsEarlyGrace" type="number"
+                           min="0" max="720" value="0" />
+                </label>
+
+                <label class="hrs-field">
+                    <span>Trạng thái</span>
+                    <select id="hrsStatusValue">
+                        <option value="active">Đang hoạt động</option>
+                        <option value="inactive">Ngừng hoạt động</option>
+                    </select>
+                </label>
+
+
+            </div>
+
+            <div class="hrs-duration-preview"><i class="bi bi-clock"></i><span>Thời lượng làm việc dự kiến:</span><strong id="hrsDurationPreview">8 giờ</strong><small>(đã trừ thời gian nghỉ)</small></div>
+            <div class="hrs-form-error" id="hrsError" role="alert"></div>
+            <div class="hrs-modal-footer"><span>* Trường bắt buộc</span><div><button type="button" class="hrs-btn-secondary" id="hrsCancel">Hủy</button><button type="submit" class="hrs-btn-primary"><i class="bi bi-check2"></i> Lưu ca làm việc</button></div></div>
+        </form>
+    </section>
+</div>
+
+
+@section Scripts {
+    <script src="~/js/mba_hr-shifts.js" asp-append-version="true" data-endpoint-shiftsdata="@Url.Action("ShiftsData", "MBA_HR")" data-endpoint-createshift="@Url.Action("CreateShift", "MBA_HR")" data-endpoint-updateshift="@Url.Action("UpdateShift", "MBA_HR")" data-endpoint-deleteshift="@Url.Action("DeleteShift", "MBA_HR")"></script>
+}
+

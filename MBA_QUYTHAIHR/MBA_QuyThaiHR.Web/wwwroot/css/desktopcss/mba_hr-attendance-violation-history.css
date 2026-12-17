@@ -1,0 +1,429 @@
+﻿
+/* =========================================
+   HR ATTENDANCE VIOLATION HISTORY - DESKTOP
+========================================= */
+
+.hvah-page {
+    width: 100%;
+    min-width: 0;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    color: #1e293b;
+}
+
+/* HEADER */
+
+.hvah-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.hvah-eyebrow {
+    display: block;
+    margin-bottom: 7px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.hvah-heading h1 {
+    margin: 0;
+    color: #172033;
+    font-size: 27px;
+    font-weight: 750;
+}
+
+.hvah-heading p {
+    margin: 7px 0 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.hvah-refresh {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+    .hvah-refresh:hover {
+        border-color: #2563eb;
+        color: #2563eb;
+        background: #f8faff;
+    }
+
+/* STATISTICS */
+
+.hvah-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.hvah-stat {
+    min-width: 0;
+    min-height: 125px;
+    padding: 19px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid #edf1f6;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .025);
+}
+
+.hvah-stat-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-size: 19px;
+}
+
+    .hvah-stat-icon.blue {
+        color: #2563eb;
+        background: #eff6ff;
+    }
+
+    .hvah-stat-icon.orange {
+        color: #ea580c;
+        background: #fff7ed;
+    }
+
+    .hvah-stat-icon.purple {
+        color: #7c3aed;
+        background: #f5f3ff;
+    }
+
+    .hvah-stat-icon.red {
+        color: #dc2626;
+        background: #fef2f2;
+    }
+
+.hvah-stat > div:last-child {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hvah-stat span {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.hvah-stat strong {
+    color: #1e293b;
+    font-size: 25px;
+    font-weight: 750;
+    line-height: 1.2;
+}
+
+.hvah-stat small {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+/* COMMON PANEL */
+
+.hvah-panel {
+    min-width: 0;
+    padding: 22px;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, .025);
+}
+
+.hvah-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+    .hvah-panel-heading h2 {
+        margin: 0;
+        color: #1e293b;
+        font-size: 16px;
+        font-weight: 700;
+    }
+
+    .hvah-panel-heading p {
+        margin: 5px 0 0;
+        color: #94a3b8;
+        font-size: 12px;
+    }
+
+.hvah-panel-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: #f1f5f9;
+    color: #475569;
+    font-size: 17px;
+}
+
+.hvah-record-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+/* FILTERS */
+
+.hvah-filters {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1.2fr 1.1fr auto;
+    align-items: end;
+    gap: 13px;
+    padding: 16px;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+
+.hvah-filter {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+    .hvah-filter label {
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 600;
+    }
+
+    .hvah-filter input,
+    .hvah-filter select {
+        width: 100%;
+        min-width: 0;
+        height: 39px;
+        padding: 0 10px;
+        border: 1px solid #e2e8f0;
+        border-radius: 7px;
+        outline: none;
+        background: #fff;
+        color: #475569;
+        font-size: 11px;
+        transition: .2s ease;
+    }
+
+        .hvah-filter input:focus,
+        .hvah-filter select:focus {
+            border-color: #93b4f5;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, .08);
+        }
+
+.hvah-filter-button {
+    height: 39px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 7px;
+    background: #2563eb;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+    .hvah-filter-button:hover {
+        background: #1d4ed8;
+    }
+
+/* TABLE */
+
+.hvah-table-wrap {
+    width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    border-radius: 9px;
+}
+
+.hvah-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+    .hvah-table thead {
+        background: #f8fafc;
+    }
+
+    .hvah-table th {
+        padding: 14px 12px;
+        border-bottom: 1px solid #e8edf4;
+        color: #64748b;
+        font-size: 10px;
+        font-weight: 700;
+        text-align: left;
+    }
+
+    .hvah-table td {
+        padding: 13px 12px;
+        border-bottom: 1px solid #f1f5f9;
+        color: #475569;
+        font-size: 11px;
+    }
+
+    .hvah-table tbody tr {
+        transition: background .15s ease;
+    }
+
+        .hvah-table tbody tr:hover {
+            background: #fafcff;
+        }
+
+/* EMPTY STATE */
+
+.hvah-empty {
+    min-height: 210px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    text-align: center;
+    white-space: normal;
+}
+
+    .hvah-empty > i {
+        margin-bottom: 4px;
+        color: #94a3b8;
+        font-size: 35px;
+    }
+
+    .hvah-empty strong {
+        color: #475569;
+        font-size: 13px;
+    }
+
+    .hvah-empty span {
+        color: #94a3b8;
+        font-size: 11px;
+    }
+
+/* TABLE FOOTER */
+
+.hvah-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 16px;
+    padding-top: 15px;
+    border-top: 1px solid #f1f5f9;
+}
+
+    .hvah-footer > span,
+    .hvah-footer > div {
+        color: #94a3b8;
+        font-size: 11px;
+    }
+
+    .hvah-footer > div {
+        display: flex;
+        align-items: center;
+        gap: 9px;
+    }
+
+    .hvah-footer button {
+        width: 32px;
+        height: 32px;
+        border: 1px solid #e2e8f0;
+        border-radius: 7px;
+        background: #fff;
+        color: #94a3b8;
+        cursor: not-allowed;
+    }
+
+/* INFORMATION NOTE */
+
+.hvah-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px 17px;
+    border-radius: 10px;
+    background: #f5f7fb;
+    color: #64748b;
+}
+
+    .hvah-note > i {
+        flex-shrink: 0;
+        color: #5274b5;
+        font-size: 17px;
+    }
+
+    .hvah-note strong {
+        display: block;
+        margin-bottom: 5px;
+        color: #334155;
+        font-size: 12px;
+    }
+
+    .hvah-note p {
+        margin: 0;
+        font-size: 11px;
+        line-height: 1.7;
+    }
+
+/* RESPONSIVE DESKTOP / TABLET */
+
+@media (max-width: 1100px) {
+    .hvah-page {
+        padding: 24px 20px;
+    }
+
+    .hvah-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hvah-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .hvah-filter-button {
+        width: 100%;
+    }
+}

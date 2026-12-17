@@ -1,0 +1,181 @@
+﻿@{
+    ViewData["Title"] = "Tong quan he thong";
+
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/desktopcss/mba_admin.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/mbcss/mba_admin_mobile.css" asp-append-version="true" />
+}
+
+<div class="admin-dashboard">
+    <section class="admin-welcome">
+        <div class="admin-welcome-copy">
+            <div class="admin-eyebrow"> Quan Tri He Thong</div>
+            <h1> Tong quan </h1>
+            <p>
+                Xin Chao, @User.Identity?.Name.
+                Theo doi tai khoan, phan quyen va hoat dong .
+            </p>
+            <div class="admin-date-line">
+                @DateTime.Now.ToString("dddd, dd/MM/yyyy")
+                <span>.</span>MBA_QUYTHAIHR
+            </div>
+        </div>
+        <div class=" admin-welcome-actions">
+            <span class="admin-date-chip">
+                <span aria-hidden="true">▤</span>@DateTime.Now.ToString("MM/yyyy")
+            </span>
+            <a asp-controller="MBA_Admin" asp-action="mba_Reports" class="admin-action-button admin-action-link">
+                Xem Bao cao
+                <span>→</span>
+            </a>
+        </div>
+    </section>
+
+    <section class=" admin-kpi-grid" aria-label="Thong Ke Tai Khoan">
+        <article class=" admin-kpi-card">
+            <div class="admin-kpi-heading">
+                <span>Tong Tai Khoan</span>
+                <span class="admin-kpi-icon blue">👤</span>
+            </div>
+            <div class="admin-kpi-value" id="adminTotalUsers">-</div>
+            <div class="admin-kpi-foot">Tong So Tai Khoan Trong He Thong</div>
+        </article>
+
+        <article class=" admin-kpi-card">
+            <div class="admin-kpi-heading">
+                <span>Dang Hoat Dong</span>
+                <span class="admin-kpi-icon teal">✔️</span>
+            </div>
+            <div class="admin-kpi-value" id="adminActiveUsers">-</div>
+            <div class="admin-kpi-foot">Tai Khoan Chua Bi Khoa</div>
+        </article>
+
+        <article class=" admin-kpi-card">
+            <div class="admin-kpi-heading">
+                <span>Tai Khoan Bi Khoa</span>
+                <span class="admin-kpi-icon amber">🔒</span>
+            </div>
+            <div class="admin-kpi-value" id="adminLockedUsers">-</div>
+            <div class="admin-kpi-foot">Tai Khoan Dang Trong Trang Thai Khoa</div>
+        </article>
+
+        <article class=" admin-kpi-card">
+            <div class="admin-kpi-heading">
+                <span>Vai Tro</span>
+                <span class="admin-kpi-icon violet">▥</span>
+            </div>
+            <div class="admin-kpi-value" id="adminTotalRoles">-</div>
+            <div class="admin-kpi-foot">Cac Nhom Quyen Duoc Thiet Lap</div>
+        </article>
+
+    </section>
+
+    <section class="admin-main-grid">
+        <article class="admin-panel">
+            <div class="admin-panel-heading">
+                <div>
+                    <h2> Co cau tai khoan theo vai tro</h2>
+                    <p>Phan bo nguoi dung theo nhom quyen duoc cap</p>
+                </div>
+                <span class="admin-panel-tag">Phan Quyen</span>
+            </div>
+            
+            <div id="adminRoleStatistic" class="admin-role-list">
+                <div class="admin-data-loading"> Dang tai du lieu ....</div>
+            </div>
+        </article>
+
+        <article class="admin-panel">
+            <div class="admin-panel-heading">
+                <div>
+                    <h2>Tinh Trang Tai khoan</h2>
+                    <p>Doi chieu trang thai hoat dong hien tai</p>
+                </div>
+                <span class="admin-panel-tag">Tai Khoan</span>
+            </div>
+            <div class="admin-account-summary">
+                <div class="admin-account-summary-item">
+                    <span class="admin-status-dot active">🦾</span>
+                    <span>Dang hoat dong</span>
+                    <strong id="adminActiveSummary">-</strong>
+                </div>
+
+                <div class="admin-account-summary-item">
+                    <span class="admin-status-dot locked">🔒</span>
+                    <span>Dang bi khoa</span>
+                    <strong id="adminLockedSummary">-</strong>
+                </div>
+
+                <div class="admin-account-summary-item">
+                    <span class="admin-status-dot total">👥</span>
+                    <span>Tong Tai Khoan</span>
+                    <strong id="adminTotalSummary">-</strong>
+                </div>
+            </div>
+
+            <div class="admin-account-note">
+                <span aria-hidden="true">❗</span>
+                <p>
+                    Trang thai tai kkhoan duoc xac dinh tu thong tin khoa dang nhap cua Asp.Net Core Identity.
+                </p>
+            </div>
+        </article>
+    </section>
+
+    <section class="admin-panel admin-activity-panel">
+        <div class="admin-panel-heading">
+            <div>
+                <h2>Nhat Ky hoat dong gan day.</h2>
+                <p>Cac thao tac da duoc ghi nhan trong nhat ky he thong</p>
+            </div>
+            <a asp-controller="MBA_Admin" asp-action="mba_Reports" class="admin-text-link">
+                Xem Bao Cao
+                <span>→</span>
+            </a>
+        </div>
+
+        <div class="admin-table-wrap">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Nguoi Thuc Hien</th>
+                        <th>Thao Tac</th>
+                        <th>Doi Tuong</th>
+                        <th>Chi Tiet</th>
+                        <th>Thoi Gian</th>
+                    </tr>
+                </thead>
+                <tbody id="amdinRecentActivities">
+                    <tr>
+                        <td colspan="5">
+                            <div class="admin-table-empty">
+                                Dang tai nhat ky hoat dong...
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="admin-quick-links">
+        <div>
+            <h2>Quan Tri He Thong</h2>
+            <p>Cac Khu Vuc cau hinh vaf theo doi cho quan tri vien</p>
+        </div>
+        
+        <a asp-controller="MBA_Admin" asp-action="mba_Reports">
+            <span>▤</span>
+            <strong>Bao Cao He Thong</strong>
+            <small> Thong Ke Tai Khoan va hoat dong</small>
+            <b>→</b>
+        </a>
+    </section>
+</div>
+@section Script {
+    
+    
+    <script src="~/js/mba_admin-dashboard.js" data-endpoint-dashboard-data="@Url.Action("DashboardData", "MBA_Admin")" asp-append-version="true"></script>
+
+}

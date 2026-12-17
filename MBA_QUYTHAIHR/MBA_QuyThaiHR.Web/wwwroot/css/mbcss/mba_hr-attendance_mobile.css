@@ -1,0 +1,700 @@
+﻿
+/* =========================================
+   MBA-QUYTHAIHR - HR ATTENDANCE MOBILE
+   File: mba_hr-attendance_mobile.css
+   ========================================= */
+
+/* TABLET */
+@media (max-width: 850px) {
+    .hra-page {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 22px 18px;
+    }
+
+    .hra-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .hra-heading-actions {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .hra-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .hra-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+
+    .hra-page {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 20px 14px;
+        overflow-x: clip;
+    }
+
+    /* HEADER */
+    .hra-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .hra-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.3px;
+        margin-bottom: 7px;
+    }
+
+    .hra-heading h1 {
+        font-size: 23px;
+        line-height: 1.3;
+    }
+
+    .hra-heading p {
+        max-width: 340px;
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    .hra-heading-actions {
+        display: grid;
+        grid-template-columns: 1fr;
+        width: 100%;
+        gap: 9px;
+    }
+
+        .hra-export-btn,
+        .hra-heading-actions .hra-primary-btn {
+            width: 100%;
+            min-height: 42px;
+            justify-content: center;
+            font-size: 11px;
+        }
+
+    /* STATISTICS */
+    .hra-stats {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+    .hra-stat-card {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        width: 100%;
+        min-width: 0;
+        min-height: 125px;
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .hra-stat-icon {
+        width: 35px;
+        height: 35px;
+        flex-shrink: 0;
+        border-radius: 10px;
+        font-size: 16px;
+    }
+
+    .hra-stat-card > div:last-child {
+        width: 100%;
+        min-width: 0;
+    }
+
+    .hra-stat-card span {
+        display: block;
+        font-size: 10px;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+    }
+
+    .hra-stat-card strong {
+        display: block;
+        margin: 4px 0;
+        font-size: 22px;
+        line-height: 1.25;
+    }
+
+    .hra-stat-card small {
+        display: block;
+        font-size: 9px;
+        line-height: 1.45;
+        overflow-wrap: anywhere;
+    }
+
+    /* ATTENDANCE PANEL */
+    .hra-panel {
+        width: 100%;
+        min-width: 0;
+        padding: 15px 12px;
+        border-radius: 13px;
+    }
+
+    .hra-panel-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 16px;
+    }
+
+        .hra-panel-heading h2 {
+            font-size: 15px;
+            line-height: 1.4;
+        }
+
+        .hra-panel-heading p {
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+    .hra-record-label {
+        flex-shrink: 0;
+        max-width: 100px;
+        font-size: 10px;
+        line-height: 1.5;
+        text-align: right;
+    }
+
+    /* FILTERS */
+    .hra-filters {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 11px;
+        width: 100%;
+        margin-bottom: 15px;
+    }
+
+    .hra-filter-group,
+    .hra-filter-search {
+        width: 100%;
+        min-width: 0;
+    }
+
+        .hra-filter-group label,
+        .hra-filter-search label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 10px;
+        }
+
+        .hra-filter-group input,
+        .hra-filter-group select,
+        .hra-search-box {
+            width: 100%;
+            min-width: 0;
+            height: 42px;
+            font-size: 11px;
+        }
+
+    .hra-search-box {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 0 11px;
+    }
+
+        .hra-search-box input {
+            width: 100%;
+            min-width: 0;
+            font-size: 11px;
+        }
+
+            .hra-search-box input::placeholder {
+                font-size: 10px;
+            }
+
+    /* TABLE - HORIZONTAL SCROLL */
+    .hra-table-wrap {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        border-radius: 9px;
+    }
+
+    .hra-table {
+        width: 1050px;
+        min-width: 1050px;
+        table-layout: auto;
+    }
+
+        .hra-table th {
+            padding: 12px 10px;
+            font-size: 10px;
+            white-space: nowrap;
+        }
+
+        .hra-table td {
+            padding: 11px 10px;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+    .hra-empty-row td {
+        white-space: normal;
+    }
+
+    .hra-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 190px;
+        padding: 20px 12px;
+        text-align: center;
+    }
+
+    .hra-empty-icon {
+        margin-bottom: 10px;
+        font-size: 28px;
+    }
+
+    .hra-empty strong {
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .hra-empty span {
+        max-width: 260px;
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    .hra-empty-action {
+        max-width: 100%;
+        margin-top: 12px;
+        font-size: 11px;
+    }
+
+    /* TABLE FOOTER */
+    .hra-table-footer {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding-top: 13px;
+    }
+
+        .hra-table-footer > span {
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+    .hra-pagination {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        width: 100%;
+        gap: 9px;
+    }
+
+        .hra-pagination button {
+            min-width: 34px;
+            min-height: 34px;
+        }
+
+        .hra-pagination span {
+            font-size: 10px;
+        }
+
+    /* INFORMATION NOTE */
+    .hra-note {
+        display: flex;
+        align-items: flex-start;
+        gap: 11px;
+        padding: 14px;
+        margin-top: 15px;
+        border-radius: 12px;
+    }
+
+    .hra-note-icon {
+        flex-shrink: 0;
+        font-size: 17px;
+    }
+
+    .hra-note strong {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .hra-note p {
+        font-size: 10px;
+        line-height: 1.65;
+    }
+
+    /* MODAL */
+    .hra-modal-backdrop {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+        /* Chỉ mở modal khi người dùng nhấn nút */
+        .hra-modal-backdrop.is-open {
+            display: flex;
+        }
+
+    .hra-modal {
+        width: 100%;
+        max-width: 100%;
+        max-height: calc(100dvh - 20px);
+        margin: auto;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+    .hra-modal-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 16px;
+    }
+
+        .hra-modal-header h2 {
+            font-size: 17px;
+            line-height: 1.4;
+        }
+
+        .hra-modal-header p {
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+    .hra-modal-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .hra-modal-close {
+        flex-shrink: 0;
+    }
+
+    .hra-modal-body {
+        max-height: calc(100dvh - 175px);
+        padding: 15px;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .hra-form-section-title {
+        margin-bottom: 12px;
+        font-size: 12px;
+        line-height: 1.5;
+    }
+
+    .hra-form-grid,
+    .hra-form-grid-3 {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+    }
+
+    .hra-form-field {
+        width: 100%;
+        min-width: 0;
+    }
+
+        .hra-form-field label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 11px;
+        }
+
+        .hra-form-field input,
+        .hra-form-field select,
+        .hra-form-field textarea {
+            width: 100%;
+            min-width: 0;
+            min-height: 42px;
+            font-size: 12px;
+        }
+
+        .hra-form-field textarea {
+            min-height: 85px;
+            padding: 10px;
+        }
+
+    .hra-form-note-field {
+        margin-top: 12px;
+    }
+
+    .hra-form-error,
+    .hra-modal-hint {
+        font-size: 10px;
+        line-height: 1.6;
+    }
+
+    .hra-modal-footer {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 12px 15px;
+    }
+
+        .hra-secondary-btn,
+        .hra-modal-footer .hra-primary-btn {
+            flex: 1 1 120px;
+            min-height: 41px;
+            justify-content: center;
+            font-size: 11px;
+        }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+
+    .hra-page {
+        padding: 16px 11px;
+    }
+
+    .hra-heading h1 {
+        font-size: 21px;
+    }
+
+    .hra-stat-card {
+        min-height: 116px;
+        padding: 10px;
+    }
+
+        .hra-stat-card strong {
+            font-size: 20px;
+        }
+
+    .hra-panel {
+        padding: 13px 10px;
+    }
+
+    .hra-record-label {
+        max-width: 85px;
+        font-size: 9px;
+    }
+
+    .hra-modal-header {
+        padding: 13px;
+    }
+
+    .hra-modal-body {
+        padding: 12px;
+    }
+}
+@media (max-width: 600px) {
+
+    /* FIX EMPTY STATE - ATTENDANCE TABLE */
+    .hra-empty-row td {
+        white-space: normal;
+        padding: 12px !important;
+    }
+
+    .hra-empty {
+        width: min(calc(100vw - 100px), 360px);
+        max-width: 100%;
+        min-height: 145px;
+        margin: 0;
+        padding: 20px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+        .hra-empty strong {
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .hra-empty span {
+            max-width: 280px;
+            font-size: 10px;
+            line-height: 1.6;
+        }
+
+    .hra-empty-action {
+        margin-top: 12px;
+    }
+}
+/* =========================================
+   ATTENDANCE TABLE - MOBILE FINAL FIX
+   ========================================= */
+
+@media (max-width: 600px) {
+
+    /* Khung bảng cuộn ngang độc lập */
+    .hra-table-wrap {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto !important;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        touch-action: pan-x pan-y;
+        scrollbar-width: thin;
+    }
+
+    /* Giữ nguyên kích thước 9 cột */
+    .hra-table {
+        width: 1050px !important;
+        min-width: 1050px !important;
+        table-layout: auto;
+    }
+
+        .hra-table th,
+        .hra-table td {
+            white-space: nowrap;
+        }
+
+    /* Trạng thái bảng trống */
+    .hra-empty-row td {
+        padding: 12px !important;
+        white-space: normal !important;
+    }
+
+    .hra-empty {
+        width: 100%;
+        max-width: 420px;
+        min-height: 190px;
+        margin: 0 auto;
+        padding: 22px 14px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        white-space: normal;
+    }
+
+        .hra-empty strong,
+        .hra-empty span {
+            max-width: 100%;
+            white-space: normal;
+            overflow-wrap: break-word;
+            text-align: center;
+        }
+
+    .hra-empty-action {
+        max-width: 100%;
+        margin-top: 12px;
+        white-space: normal;
+    }
+}
+
+/* =========================================
+   QR USB SCANNER - MOBILE
+========================================= */
+
+@media (max-width: 850px) {
+    .hra-scanner-panel {
+        gap: 17px;
+        padding: 20px;
+        margin-bottom: 18px;
+    }
+
+    .hra-scanner-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+    }
+
+    .hra-scanner-content {
+        gap: 14px;
+        padding: 17px;
+    }
+
+    .hra-scanner-icon {
+        width: 52px;
+        height: 52px;
+        font-size: 23px;
+    }
+}
+
+@media (max-width: 600px) {
+    .hra-scanner-panel {
+        gap: 15px;
+        padding: 15px 13px;
+        border-radius: 13px;
+    }
+
+    .hra-scanner-eyebrow {
+        font-size: 9px;
+    }
+
+    .hra-scanner-heading h2 {
+        font-size: 16px;
+    }
+
+    .hra-scanner-heading p {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .hra-scanner-status {
+        padding: 8px 11px;
+        font-size: 10px;
+    }
+
+    .hra-scanner-content {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 13px;
+        padding: 14px;
+    }
+
+    .hra-scanner-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 11px;
+        font-size: 20px;
+    }
+
+    .hra-scanner-input-wrap {
+        width: 100%;
+    }
+
+        .hra-scanner-input-wrap label {
+            font-size: 11px;
+        }
+
+        .hra-scanner-input-wrap input {
+            height: 43px;
+            font-size: 12px;
+        }
+
+        .hra-scanner-input-wrap small {
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+    .hra-scanner-result {
+        align-items: flex-start;
+        font-size: 11px;
+        line-height: 1.5;
+    }
+}

@@ -1,0 +1,40 @@
+# Build output
+**/bin/
+**/obj/
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# Test output
+**/TestResults/
+coverage/
+coverage.*
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+*.cache
+
+# Local configuration / secrets
+appsettings.Development.json
+appsettings.*.local.json
+secrets.json
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local databases and backups (review before committing any DB artifact)
+*.mdf
+*.ldf
+*.bak

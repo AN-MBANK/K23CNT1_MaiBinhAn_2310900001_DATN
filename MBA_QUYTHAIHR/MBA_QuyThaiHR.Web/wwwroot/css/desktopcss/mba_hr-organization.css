@@ -1,0 +1,590 @@
+﻿
+/* =====================================
+   HR ORGANIZATION - DESKTOP
+===================================== */
+
+.hr-org-page {
+    width: 100%;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    color: #1e293b;
+}
+
+.hr-org-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.hr-org-subtitle {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: #2563eb;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.hr-org-header h1 {
+    margin: 0 0 8px;
+    color: #172554;
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.hr-org-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.hr-org-header-icon {
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 25px;
+}
+
+/* OVERVIEW */
+
+.hr-org-overview {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.hr-org-stat {
+    min-height: 112px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .025);
+}
+
+.hr-org-stat-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 20px;
+}
+
+    .hr-org-stat-icon.blue,
+    .hr-org-heading-icon.blue {
+        background: #eff6ff;
+        color: #2563eb;
+    }
+
+    .hr-org-stat-icon.purple,
+    .hr-org-heading-icon.purple {
+        background: #f5f3ff;
+        color: #7c3aed;
+    }
+
+    .hr-org-stat-icon.green {
+        background: #ecfdf5;
+        color: #059669;
+    }
+
+.hr-org-stat > div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.hr-org-stat span {
+    color: #64748b;
+    font-size: 12px;
+}
+
+.hr-org-stat strong {
+    color: #1e293b;
+    font-size: 24px;
+    line-height: 1.2;
+}
+
+.hr-org-stat small {
+    color: #94a3b8;
+    font-size: 10px;
+}
+
+/* PANELS */
+
+.hr-org-panel {
+    min-width: 0;
+    padding: 22px;
+    background: #fff;
+    border: 1px solid #e8edf5;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, .025);
+}
+
+.hr-org-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.hr-org-title-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hr-org-heading-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-size: 19px;
+}
+
+.hr-org-title-group h2 {
+    margin: 0 0 5px;
+    color: #1e293b;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.hr-org-title-group p {
+    margin: 0;
+    color: #94a3b8;
+    font-size: 12px;
+}
+
+.hr-org-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 0 14px;
+    border: 0;
+    border-radius: 8px;
+    background: #eaf0ff;
+    color: #315fbd;
+    font-size: 12px;
+    font-weight: 650;
+    opacity: 1;
+    cursor: pointer;
+    transition: background .18s ease, transform .18s ease;
+}
+
+    .hr-org-action:hover {
+        background: #dce7ff;
+        transform: translateY(-1px);
+    }
+
+/* TABLE */
+
+.hr-org-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.hr-org-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+}
+
+    .hr-org-table thead {
+        background: #f8fafc;
+    }
+
+    .hr-org-table th {
+        padding: 14px 13px;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 700;
+        text-align: left;
+        border-bottom: 1px solid #e8edf5;
+    }
+
+    .hr-org-table td {
+        padding: 12px;
+        color: #475569;
+        font-size: 12px;
+        border-bottom: 1px solid #f1f5f9;
+    }
+
+    .hr-org-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+/* EMPTY STATE */
+
+.hr-org-empty {
+    min-height: 165px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    text-align: center;
+    white-space: normal;
+}
+
+    .hr-org-empty i {
+        color: #94a3b8;
+        font-size: 27px;
+    }
+
+    .hr-org-empty strong {
+        color: #475569;
+        font-size: 13px;
+    }
+
+    .hr-org-empty span {
+        color: #94a3b8;
+        font-size: 11px;
+    }
+
+/* NOTE */
+
+.hr-org-note {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 16px;
+    border-radius: 10px;
+    background: #f5f7fb;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+    .hr-org-note i {
+        color: #5274b5;
+        font-size: 16px;
+        flex-shrink: 0;
+    }
+
+
+/* CREATE MODALS - FRONTEND ONLY */
+body.hr-org-modal-open {
+    overflow: hidden;
+}
+
+.hr-org-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(15, 23, 42, .52);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .2s ease, visibility .2s ease;
+}
+
+    .hr-org-modal-backdrop.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+.hr-org-modal {
+    width: min(100%, 650px);
+    max-height: min(88vh, 760px);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 24px 70px rgba(15, 23, 42, .24);
+    transform: translateY(10px);
+    transition: transform .2s ease;
+}
+
+.hr-org-modal-backdrop.is-open .hr-org-modal {
+    transform: translateY(0);
+}
+
+.hr-org-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 23px 26px 19px;
+    border-bottom: 1px solid #edf1f7;
+    flex: 0 0 auto;
+}
+
+.hr-org-modal-eyebrow {
+    display: inline-block;
+    margin-bottom: 7px;
+    color: #4772c5;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.25px;
+}
+
+.hr-org-modal-header h2 {
+    margin: 0 0 6px;
+    color: #172554;
+    font-size: 20px;
+    font-weight: 750;
+}
+
+.hr-org-modal-header p {
+    margin: 0;
+    color: #8290a5;
+    font-size: 12px;
+}
+
+.hr-org-modal-close {
+    width: 34px;
+    height: 34px;
+    flex: 0 0 34px;
+    border: 0;
+    border-radius: 9px;
+    background: #f1f5f9;
+    color: #64748b;
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+    .hr-org-modal-close:hover {
+        background: #e2e8f0;
+        color: #1e293b;
+    }
+
+.hr-org-modal-body {
+    min-height: 0;
+    padding: 22px 26px;
+    overflow-y: auto;
+    flex: 1 1 auto;
+}
+
+.hr-org-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px 16px;
+}
+
+.hr-org-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.hr-org-field-full {
+    grid-column: 1 / -1;
+}
+
+.hr-org-field label {
+    color: #334155;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+    .hr-org-field label span {
+        color: #e05252;
+    }
+
+.hr-org-field input,
+.hr-org-field select,
+.hr-org-field textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 10px 12px;
+    border: 1px solid #dce3ed;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #334155;
+    font: inherit;
+    font-size: 12px;
+    transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+.hr-org-field textarea {
+    min-height: 88px;
+    resize: vertical;
+}
+
+    .hr-org-field input::placeholder,
+    .hr-org-field textarea::placeholder {
+        color: #a3afbf;
+    }
+
+    .hr-org-field input:focus,
+    .hr-org-field select:focus,
+    .hr-org-field textarea:focus {
+        border-color: #7da0e8;
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, .11);
+    }
+
+.hr-org-modal-hint {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 19px 0 0;
+    padding: 11px 12px;
+    border-radius: 8px;
+    background: #f5f8fd;
+    color: #718096;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+    .hr-org-modal-hint i {
+        color: #5274b5;
+        font-size: 14px;
+    }
+
+.hr-org-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 16px 26px;
+    border-top: 1px solid #edf1f7;
+    background: #fff;
+    flex: 0 0 auto;
+}
+
+    .hr-org-modal-footer button {
+        min-height: 38px;
+        padding: 0 15px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 650;
+    }
+
+.hr-org-modal-cancel {
+    border: 1px solid #dce3ed;
+    background: #fff;
+    color: #64748b;
+    cursor: pointer;
+}
+
+    .hr-org-modal-cancel:hover {
+        background: #f8fafc;
+    }
+
+.hr-org-modal-submit {
+    border: 0;
+    background: #2563eb;
+    color: #fff;
+    cursor: pointer;
+    transition: background .18s ease, transform .18s ease;
+}
+
+    .hr-org-modal-submit:hover:not(:disabled) {
+        background: #1d4ed8;
+        transform: translateY(-1px);
+    }
+
+    .hr-org-modal-submit:disabled {
+        background: #dce5f5;
+        color: #8292ad;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    .hr-org-modal-submit i {
+        margin-right: 5px;
+    }
+.hr-org-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.hr-org-delete-department {
+    border: 1px solid #fecaca;
+    background: #fff1f2;
+    color: #dc2626;
+    cursor: pointer;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+    .hr-org-delete-department:hover {
+        background: #fee2e2;
+    }
+/* ========================================
+   ORGANIZATION TABLE ACTION BUTTONS
+======================================== */
+
+.hr-org-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+    .hr-org-actions button {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        padding: 8px 12px;
+        border: 1px solid transparent;
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+    }
+
+/* EDIT BUTTON */
+.hr-org-edit-department,
+.hr-org-edit-position {
+    color: #2563eb !important;
+    background: #eff6ff !important;
+    border-color: #dbeafe !important;
+}
+
+    .hr-org-edit-department:hover,
+    .hr-org-edit-position:hover {
+        color: #ffffff !important;
+        background: #2563eb !important;
+        border-color: #2563eb !important;
+    }
+
+/* DELETE BUTTON */
+.hr-org-delete-department,
+.hr-org-delete-position {
+    color: #dc2626 !important;
+    background: #fef2f2 !important;
+    border-color: #fecaca !important;
+}
+
+    .hr-org-delete-department:hover,
+    .hr-org-delete-position:hover {
+        color: #ffffff !important;
+        background: #dc2626 !important;
+        border-color: #dc2626 !important;
+    }
+
+/* ICON */
+.hr-org-actions button i {
+    font-size: 13px;
+}

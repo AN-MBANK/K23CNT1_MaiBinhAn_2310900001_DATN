@@ -1,0 +1,410 @@
+
+/* =========================================
+   MBA-QUYTHAIHR - ADMIN MOBILE
+   File: mba_adminmobile.css
+   ========================================= */
+
+/* TABLET */
+@media (max-width: 850px) {
+
+    .admin-dashboard {
+        gap: 18px;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .admin-main-grid,
+    .admin-bottom-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .admin-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+
+    .admin-panel {
+        min-width: 0;
+    }
+
+    .admin-table-wrap {
+        max-width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .admin-table {
+        min-width: 620px;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+
+    .admin-dashboard {
+        gap: 15px;
+    }
+
+    /* WELCOME */
+    .admin-welcome {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 18px;
+        border-radius: 13px;
+    }
+
+    .admin-eyebrow {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .admin-welcome h1 {
+        font-size: 21px;
+        line-height: 1.35;
+    }
+
+    .admin-welcome-copy p {
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .admin-date-line {
+        margin-top: 10px;
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .admin-welcome-actions {
+        display: flex;
+        width: 100%;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .admin-date-chip,
+    .admin-action-button {
+        padding: 9px 11px;
+        font-size: 11px;
+    }
+
+    /* KPI */
+    .admin-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .admin-kpi-card {
+        padding: 13px;
+        border-radius: 12px;
+    }
+
+    .admin-kpi-heading {
+        align-items: flex-start;
+        gap: 6px;
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    .admin-kpi-icon {
+        flex: 0 0 32px;
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        font-size: 17px;
+    }
+
+    .admin-kpi-value {
+        margin-top: 13px;
+        font-size: 23px;
+    }
+
+    .admin-kpi-value small {
+        font-size: 10px;
+    }
+
+    .admin-kpi-foot {
+        margin-top: 6px;
+        font-size: 10px;
+        line-height: 1.5;
+    }
+
+    /* PANELS */
+    .admin-main-grid,
+    .admin-bottom-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    .admin-panel {
+        padding: 15px;
+        border-radius: 13px;
+    }
+
+    .admin-panel-heading {
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .admin-panel-heading h2,
+    .admin-quick-links h2 {
+        font-size: 15px;
+        line-height: 1.4;
+    }
+
+    .admin-panel-heading p,
+    .admin-quick-links > div > p {
+        font-size: 11px;
+        line-height: 1.5;
+    }
+
+    .admin-panel-tag {
+        padding: 5px 8px;
+        font-size: 9px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    /* ATTENDANCE CHART */
+    .admin-empty-chart {
+        min-height: 175px;
+        padding: 15px 8px;
+    }
+
+    .admin-chart-symbol {
+        width: 46px;
+        height: 46px;
+        font-size: 24px;
+    }
+
+    .admin-empty-chart strong,
+    .admin-approval-empty strong {
+        font-size: 12px;
+    }
+
+    .admin-empty-chart p,
+    .admin-approval-empty p {
+        font-size: 11px;
+        line-height: 1.6;
+    }
+
+    .admin-chart-legend {
+        gap: 10px;
+        padding-top: 12px;
+    }
+
+    .admin-chart-legend span {
+        font-size: 10px;
+    }
+
+    /* PAYROLL */
+    .admin-payroll-amount {
+        margin-top: 17px;
+        font-size: 27px;
+    }
+
+    .admin-payroll-lines {
+        margin-top: 17px;
+    }
+
+    .admin-payroll-lines div {
+        gap: 8px;
+        padding: 11px 0;
+        font-size: 11px;
+    }
+
+    .admin-payroll-empty > p {
+        font-size: 11px;
+    }
+
+    /* RECENT ACTIVITY TABLE */
+    .admin-table-wrap {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        border-radius: 8px;
+    }
+
+    .admin-table {
+        min-width: 600px;
+    }
+
+    .admin-table th {
+        padding: 11px 9px;
+        font-size: 10px;
+    }
+
+    .admin-table td {
+        padding: 13px 9px;
+        font-size: 11px;
+    }
+
+    .admin-table-empty {
+        padding: 22px 10px;
+        white-space: normal;
+        line-height: 1.6;
+    }
+
+    /* APPROVAL */
+    .admin-pending-count {
+        min-width: 29px;
+        height: 29px;
+        font-size: 12px;
+    }
+
+    .admin-approval-empty {
+        min-height: 140px;
+        padding: 10px 0;
+    }
+
+    .admin-approval-empty > span {
+        font-size: 28px;
+    }
+
+    /* QUICK LINKS */
+    .admin-quick-links {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px;
+    }
+
+    .admin-quick-links > div {
+        grid-column: 1;
+        margin-bottom: 3px;
+    }
+
+    .admin-quick-links > a {
+        grid-template-columns: 38px minmax(0, 1fr) auto;
+        gap: 3px 10px;
+        padding: 13px;
+        border-radius: 11px;
+    }
+
+    .admin-quick-links > a > span {
+        width: 38px;
+        height: 38px;
+        font-size: 19px;
+    }
+
+    .admin-quick-links > a strong {
+        font-size: 11px;
+    }
+
+    .admin-quick-links > a small {
+        font-size: 10px;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 380px) {
+
+    .admin-welcome {
+        padding: 15px;
+    }
+
+    .admin-welcome h1 {
+        font-size: 19px;
+    }
+
+    .admin-kpi-card {
+        padding: 11px;
+    }
+
+    .admin-kpi-heading {
+        font-size: 10px;
+    }
+
+    .admin-kpi-icon {
+        flex-basis: 29px;
+        width: 29px;
+        height: 29px;
+    }
+
+    .admin-kpi-value {
+        font-size: 21px;
+    }
+
+    .admin-panel {
+        padding: 13px;
+    }
+
+    .admin-panel-heading h2 {
+        font-size: 14px;
+    }
+}
+
+/* =========================================
+   ADMIN SYSTEM DASHBOARD - RESPONSIVE
+========================================= */
+
+@media (max-width: 850px) {
+    .admin-role-list {
+        min-height: 180px;
+    }
+
+    .admin-activity-panel .admin-table {
+        min-width: 700px;
+    }
+}
+
+@media (max-width: 600px) {
+    .admin-action-link {
+        justify-content: center;
+        min-height: 38px;
+    }
+
+    .admin-role-list {
+        gap: 17px;
+        min-height: 160px;
+    }
+
+    .admin-role-info {
+        font-size: 12px;
+    }
+
+        .admin-role-info strong {
+            font-size: 13px;
+        }
+
+    .admin-role-track {
+        height: 8px;
+    }
+
+    .admin-account-summary-item {
+        padding: 13px 0;
+        font-size: 12px;
+    }
+
+        .admin-account-summary-item strong {
+            font-size: 14px;
+        }
+
+    .admin-account-note {
+        margin-top: 14px;
+        padding: 11px;
+    }
+
+        .admin-account-note p {
+            font-size: 10px;
+        }
+
+    .admin-activity-panel .admin-table {
+        min-width: 680px;
+    }
+
+    .admin-quick-links {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 380px) {
+    .admin-role-info {
+        font-size: 11px;
+    }
+
+    .admin-account-summary-item {
+        gap: 8px;
+        font-size: 11px;
+    }
+}

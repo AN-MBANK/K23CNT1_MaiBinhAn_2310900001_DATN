@@ -1,0 +1,520 @@
+@{
+    ViewData["Title"] = "Phòng ban & Chức vụ";
+}
+
+@section Styles {
+    <link rel="stylesheet"
+          href="~/css/desktopcss/mba_hr-organization.css"
+          asp-append-version="true" />
+
+    <link rel="stylesheet"
+          href="~/css/mbcss/mba_hr-organization_mobile.css"
+          asp-append-version="true" />
+}
+
+<div class="hr-org-page">
+    @Html.AntiForgeryToken()
+
+    <div class="hr-org-header">
+        <div>
+            <span class="hr-org-subtitle">HUMAN RESOURCES</span>
+            <h1>Phòng ban & Chức vụ</h1>
+            <p>Quản lý cơ cấu tổ chức và các vị trí công việc trong công ty.</p>
+        </div>
+
+        <div class="hr-org-header-icon">
+            <i class="bi bi-diagram-3"></i>
+        </div>
+    </div>
+
+    <div class="hr-org-overview">
+        <div class="hr-org-stat">
+            <div class="hr-org-stat-icon blue">
+                <i class="bi bi-building"></i>
+            </div>
+            <div>
+                <span>Tổng phòng ban</span>
+                <strong id="hrOrgTotalDepartments">—</strong>
+                <small>Đơn vị trực thuộc công ty</small>
+            </div>
+        </div>
+
+        <div class="hr-org-stat">
+            <div class="hr-org-stat-icon purple">
+                <i class="bi bi-person-workspace"></i>
+            </div>
+            <div>
+                <span>Tổng chức vụ</span>
+                <strong id="hrOrgTotalPositions">—</strong>
+                <small>Các chức vụ trong tổ chức</small>
+            </div>
+        </div>
+
+        <div class="hr-org-stat">
+            <div class="hr-org-stat-icon green">
+                <i class="bi bi-people"></i>
+            </div>
+            <div>
+                <span>Nhân sự trực thuộc</span>
+                <strong id="hrOrgTotalDepartmentEmployees">—</strong>
+                <small>Nhân viên thuộc các phòng ban</small>
+            </div>
+        </div>
+    </div>
+
+    <section class="hr-org-panel">
+        <div class="hr-org-panel-heading">
+            <div class="hr-org-title-group">
+                <div class="hr-org-heading-icon blue">
+                    <i class="bi bi-buildings"></i>
+                </div>
+                <div>
+                    <h2>Danh sách phòng ban</h2>
+                    <p>Thông tin các đơn vị trong công ty</p>
+                </div>
+            </div>
+
+            <button class="hr-org-action" type="button" id="hrOrgOpenDepartment">
+                <i class="bi bi-plus-lg"></i>
+                Thêm phòng ban
+            </button>
+        </div>
+
+        <div class="hr-org-table-wrap">
+            <table class="hr-org-table">
+                <thead>
+                    <tr>
+                        <th>Mã phòng ban</th>
+                        <th>Tên phòng ban</th>
+                        <th>Trưởng phòng</th>
+                        <th>Số nhân viên</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="hrOrgDepartmentTableBody">
+                    <tr>
+                        <td colspan="6">
+                            <div class="hr-org-empty">
+                                <i class="bi bi-arrow-repeat"></i>
+                                <strong>Đang tải dữ liệu phòng ban...</strong>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="hr-org-panel">
+        <div class="hr-org-panel-heading">
+            <div class="hr-org-title-group">
+                <div class="hr-org-heading-icon purple">
+                    <i class="bi bi-person-badge"></i>
+                </div>
+                <div>
+                    <h2>Danh sách chức vụ</h2>
+                    <p>Quản lý các chức danh và vị trí công việc</p>
+                </div>
+            </div>
+
+            <button class="hr-org-action" type="button" id="hrOrgOpenPosition">
+                <i class="bi bi-plus-lg"></i>
+                Thêm chức vụ
+            </button>
+        </div>
+
+        <div class="hr-org-table-wrap">
+            <table class="hr-org-table">
+                <thead>
+                    <tr>
+                        <th>Mã chức vụ</th>
+                        <th>Tên chức vụ</th>
+                        <th>Số nhân viên</th>
+                        <th>Mô tả</th>
+                        <th>Trạng thái</th>
+                        <th>Thao tác</th>
+                    </tr>
+                </thead>
+                <tbody id="hrOrgPositionTableBody">
+                    <tr>
+                        <td colspan="6">
+                            <div class="hr-org-empty">
+                                <i class="bi bi-arrow-repeat"></i>
+                                <strong>Đang tải dữ liệu phòng ban...</strong>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+
+    <!-- CREATE DEPARTMENT MODAL: FRONTEND UI ONLY -->
+    <div class="hr-org-modal-backdrop" id="hrOrgDepartmentModal" aria-hidden="true">
+        <section class="hr-org-modal" role="dialog" aria-modal="true" aria-labelledby="hrOrgDepartmentTitle">
+            <div class="hr-org-modal-header">
+                <div>
+                    <span class="hr-org-modal-eyebrow">ORGANIZATION MANAGEMENT</span>
+                    <h2 id="hrOrgDepartmentTitle">Thêm phòng ban</h2>
+                    <p>Khai báo thông tin cơ bản của phòng ban mới.</p>
+                </div>
+                <button class="hr-org-modal-close" type="button" data-org-close="department" aria-label="Đóng">&times;</button>
+            </div>
+            <div class="hr-org-modal-body">
+                <div class="hr-org-form-grid">
+                    <div class="hr-org-field">
+                        <label for="hrOrgDepartmentCode">Mã phòng ban <span>*</span></label>
+                        <input id="hrOrgDepartmentCode" type="text" placeholder="Ví dụ: PB001" />
+                    </div>
+                    <div class="hr-org-field">
+                        <label for="hrOrgDepartmentName">Tên phòng ban <span>*</span></label>
+                        <input id="hrOrgDepartmentName" type="text" placeholder="Nhập tên phòng ban" />
+                    </div>
+                    <div class="hr-org-field hr-org-field-full">
+                        <label for="hrOrgDepartmentManager">Trưởng phòng</label>
+                        <select id="hrOrgDepartmentManager">
+                            <option value="">-- Chưa bổ nhiệm trưởng phòng --</option>
+                        </select>
+                        <small>Chọn nhân viên đang hoạt động trong hệ thống.</small>
+                    </div>
+                    <div class="hr-org-field hr-org-field-full">
+                        <label for="hrOrgDepartmentDescription">Mô tả</label>
+                        <textarea id="hrOrgDepartmentDescription" rows="3" placeholder="Mô tả chức năng, nhiệm vụ của phòng ban"></textarea>
+                    </div>
+                    <div class="hr-org-field">
+                        <label for="hrOrgDepartmentStatus">Trạng thái</label>
+                        <select id="hrOrgDepartmentStatus"><option value="active">Đang hoạt động</option><option value="inactive">Ngừng hoạt động</option></select>
+                    </div>
+                </div>
+                <p class="hr-org-modal-hint">
+                    <i class="bi bi-info-circle"></i>
+                    Nhập thông tin phòng ban và nhấn Lưu để tạo mới.
+                </p>
+            </div>
+            <div class="hr-org-modal-footer">
+                <button type="button" class="hr-org-modal-cancel" data-org-close="department">Hủy</button>
+                <button type="button"
+                        class="hr-org-modal-submit"
+                        id="hrOrgSaveDepartment">
+                    <i class="bi bi-check2"></i> Lưu phòng ban
+                </button>
+            </div>
+        </section>
+    </div>
+
+    <!-- EDIT DEPARTMENT MODAL -->
+    <div class="hr-org-modal-backdrop"
+         id="hrOrgEditDepartmentModal"
+         aria-hidden="true">
+
+        <section class="hr-org-modal"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="hrOrgEditDepartmentTitle">
+
+            <div class="hr-org-modal-header">
+                <div>
+                    <span class="hr-org-modal-eyebrow">
+                        ORGANIZATION MANAGEMENT
+                    </span>
+                    <h2 id="hrOrgEditDepartmentTitle">
+                        Chỉnh sửa phòng ban
+                    </h2>
+                    <p>Cập nhật thông tin và bổ nhiệm trưởng phòng.</p>
+                </div>
+
+                <button class="hr-org-modal-close"
+                        type="button"
+                        data-org-close="edit-department"
+                        aria-label="Đóng">
+                    &times;
+                </button>
+            </div>
+
+            <div class="hr-org-modal-body">
+
+                <input type="hidden" id="hrOrgEditDepartmentId" />
+
+                <div class="hr-org-form-grid">
+
+                    <div class="hr-org-field">
+                        <label for="hrOrgEditDepartmentCode">
+                            Mã phòng ban <span>*</span>
+                        </label>
+                        <input id="hrOrgEditDepartmentCode"
+                               type="text"
+                               placeholder="Nhập mã phòng ban" />
+                    </div>
+
+                    <div class="hr-org-field">
+                        <label for="hrOrgEditDepartmentName">
+                            Tên phòng ban <span>*</span>
+                        </label>
+                        <input id="hrOrgEditDepartmentName"
+                               type="text"
+                               placeholder="Nhập tên phòng ban" />
+                    </div>
+
+                    <div class="hr-org-field hr-org-field-full">
+                        <label for="hrOrgEditDepartmentManager">
+                            Trưởng phòng
+                        </label>
+                        <select id="hrOrgEditDepartmentManager">
+                            <option value="">
+                                -- Chưa bổ nhiệm trưởng phòng --
+                            </option>
+                        </select>
+                        <small>
+                            Chỉ hiển thị nhân viên đang hoạt động
+                            thuộc phòng ban này.
+                        </small>
+                    </div>
+
+                    <div class="hr-org-field hr-org-field-full">
+                        <label for="hrOrgEditDepartmentDescription">
+                            Mô tả
+                        </label>
+                        <textarea id="hrOrgEditDepartmentDescription"
+                                  rows="3"
+                                  placeholder="Mô tả chức năng, nhiệm vụ của phòng ban"></textarea>
+                    </div>
+
+                    <div class="hr-org-field">
+                        <label for="hrOrgEditDepartmentStatus">
+                            Trạng thái
+                        </label>
+                        <select id="hrOrgEditDepartmentStatus">
+                            <option value="active">Đang hoạt động</option>
+                            <option value="inactive">Ngừng hoạt động</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <p class="hr-org-modal-hint">
+                    <i class="bi bi-info-circle"></i>
+                    Kiểm tra thông tin trước khi lưu thay đổi.
+                </p>
+
+            </div>
+
+            <div class="hr-org-modal-footer">
+                <button type="button"
+                        class="hr-org-modal-cancel"
+                        data-org-close="edit-department">
+                    Hủy
+                </button>
+
+                <button type="button"
+                        class="hr-org-modal-submit"
+                        id="hrOrgUpdateDepartment">
+                    <i class="bi bi-check2"></i>
+                    Lưu thay đổi
+                </button>
+            </div>
+
+        </section>
+    </div>
+    <!-- END EDIT DEPARTMENT MODAL -->
+    <!-- EDIT POSITION MODAL -->
+    <div class="hr-org-modal-backdrop"
+         id="hrOrgEditPositionModal"
+         aria-hidden="true">
+
+        <section class="hr-org-modal"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="hrOrgEditPositionTitle">
+
+            <div class="hr-org-modal-header">
+                <div>
+                    <span class="hr-org-modal-eyebrow">POSITION MANAGEMENT</span>
+                    <h2 id="hrOrgEditPositionTitle">Sửa chức vụ</h2>
+                    <p>Cập nhật thông tin chức vụ trong hệ thống.</p>
+                </div>
+
+                <button class="hr-org-modal-close"
+                        type="button"
+                        data-org-close="edit-position"
+                        aria-label="Đóng">
+                    &times;
+                </button>
+            </div>
+
+            <div class="hr-org-modal-body">
+                <input type="hidden" id="hrOrgEditPositionId" />
+
+                <div class="hr-org-form-grid">
+
+                    <div class="hr-org-field">
+                        <label for="hrOrgEditPositionCode">
+                            Mã chức vụ <span>*</span>
+                        </label>
+                        <input id="hrOrgEditPositionCode"
+                               type="text"
+                               maxlength="20"
+                               placeholder="Nhập mã chức vụ" />
+                    </div>
+
+                    <div class="hr-org-field">
+                        <label for="hrOrgEditPositionName">
+                            Tên chức vụ <span>*</span>
+                        </label>
+                        <input id="hrOrgEditPositionName"
+                               type="text"
+                               maxlength="150"
+                               placeholder="Nhập tên chức vụ" />
+                    </div>
+
+                    <div class="hr-org-field hr-org-field-full">
+                        <label for="hrOrgEditPositionDescription">
+                            Mô tả
+                        </label>
+                        <textarea id="hrOrgEditPositionDescription"
+                                  rows="3"
+                                  maxlength="500"
+                                  placeholder="Mô tả chức năng và nhiệm vụ"></textarea>
+                    </div>
+
+                    <div class="hr-org-field">
+                        <label for="hrOrgEditPositionStatus">
+                            Trạng thái
+                        </label>
+                        <select id="hrOrgEditPositionStatus">
+                            <option value="active">Đang hoạt động</option>
+                            <option value="inactive">Ngừng hoạt động</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <p class="hr-org-modal-hint">
+                    <i class="bi bi-info-circle"></i>
+                    Kiểm tra thông tin trước khi lưu thay đổi.
+                </p>
+            </div>
+
+            <div class="hr-org-modal-footer">
+                <button type="button"
+                        class="hr-org-modal-cancel"
+                        data-org-close="edit-position">
+                    Hủy
+                </button>
+
+                <button type="button"
+                        class="hr-org-modal-submit"
+                        id="hrOrgUpdatePosition">
+                    <i class="bi bi-check2"></i>
+                    Cập nhật chức vụ
+                </button>
+            </div>
+
+        </section>
+    </div>
+    <!-- END EDIT POSITION MODAL -->
+    <!-- CREATE POSITION MODAL -->
+    <div class="hr-org-modal-backdrop"
+         id="hrOrgPositionModal"
+         aria-hidden="true">
+
+        <section class="hr-org-modal"
+                 role="dialog"
+                 aria-modal="true"
+                 aria-labelledby="hrOrgPositionTitle">
+
+            <div class="hr-org-modal-header">
+                <div>
+                    <span class="hr-org-modal-eyebrow">POSITION MANAGEMENT</span>
+                    <h2 id="hrOrgPositionTitle">Thêm chức vụ</h2>
+                    <p>Khai báo thông tin chức vụ mới.</p>
+                </div>
+
+                <button class="hr-org-modal-close"
+                        type="button"
+                        data-org-close="position"
+                        aria-label="Đóng">
+                    &times;
+                </button>
+            </div>
+
+            <div class="hr-org-modal-body">
+                <div class="hr-org-form-grid">
+
+                    <div class="hr-org-field">
+                        <label for="hrOrgPositionCode">
+                            Mã chức vụ <span>*</span>
+                        </label>
+                        <input id="hrOrgPositionCode"
+                               type="text"
+                               maxlength="20"
+                               placeholder="Ví dụ: TP, PTP, TK, NV" />
+                    </div>
+
+                    <div class="hr-org-field">
+                        <label for="hrOrgPositionName">
+                            Tên chức vụ <span>*</span>
+                        </label>
+                        <input id="hrOrgPositionName"
+                               type="text"
+                               maxlength="150"
+                               placeholder="Nhập tên chức vụ" />
+                    </div>
+
+                    <div class="hr-org-field hr-org-field-full">
+                        <label for="hrOrgPositionDescription">
+                            Mô tả
+                        </label>
+                        <textarea id="hrOrgPositionDescription"
+                                  rows="3"
+                                  maxlength="500"
+                                  placeholder="Mô tả chức năng và nhiệm vụ của chức vụ"></textarea>
+                    </div>
+
+                    <div class="hr-org-field">
+                        <label for="hrOrgPositionStatus">
+                            Trạng thái
+                        </label>
+                        <select id="hrOrgPositionStatus">
+                            <option value="active">Đang hoạt động</option>
+                            <option value="inactive">Ngừng hoạt động</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <p class="hr-org-modal-hint">
+                    <i class="bi bi-info-circle"></i>
+                    Nhập mã và tên chức vụ để thêm mới vào hệ thống.
+                </p>
+            </div>
+
+            <div class="hr-org-modal-footer">
+                <button type="button"
+                        class="hr-org-modal-cancel"
+                        data-org-close="position">
+                    Hủy
+                </button>
+
+                <button type="button"
+                        class="hr-org-modal-submit"
+                        id="hrOrgSavePosition">
+                    <i class="bi bi-check2"></i> Lưu chức vụ
+                </button>
+            </div>
+
+        </section>
+    </div>
+    <!-- END CREATE POSITION MODAL -->
+
+    <div class="hr-org-note">
+        <i class="bi bi-info-circle"></i>
+        <span>Thông tin phòng ban và chức vụ sẽ được quản lý tập trung và liên kết với hồ sơ nhân viên.</span>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="~/js/mba_hr-organization.js" asp-append-version="true" ></script>
+}
